@@ -1,0 +1,229 @@
+{
+  "kind": "service",
+  "id": "runware.canvas.bytedance-seedream-5-5-route",
+  "modelId": "runware.canvas.bytedance-seedream-5-5",
+  "label": "Seedream 5.5",
+  "category": "image-generator",
+  "mediaRequirements": {
+    "image": "data-url"
+  },
+  "maxImageSlots": 10,
+  "paramShape": {
+    "promptRequired": false,
+    "maxPromptLength": 10000
+  },
+  "capabilities": [
+    "txt2img",
+    "img2img"
+  ],
+  "defaultCapability": "txt2img",
+  "capabilitySelector": {
+    "kind": "fieldPresence",
+    "rules": [
+      {
+        "anyOf": [
+          "image"
+        ],
+        "use": "img2img"
+      }
+    ]
+  },
+  "auth": "runware.canvas.key",
+  "provider": "runware.canvas.runware",
+  "params": [
+    {
+      "type": "number",
+      "key": "width",
+      "label": "Width",
+      "integer": true,
+      "default": 1024,
+      "min": 256,
+      "max": 16383
+    },
+    {
+      "type": "number",
+      "key": "height",
+      "label": "Height",
+      "integer": true,
+      "default": 1024,
+      "min": 256,
+      "max": 16383
+    },
+    {
+      "type": "select",
+      "key": "resolutionTier",
+      "label": "Resolution",
+      "options": [
+        {
+          "value": "1K",
+          "label": "1K"
+        },
+        {
+          "value": "1.5K",
+          "label": "1.5K"
+        },
+        {
+          "value": "2K",
+          "label": "2K"
+        },
+        {
+          "value": "3K",
+          "label": "3K"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "key": "settings_background",
+      "label": "Background",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Decided by the model from the prompt and `outputFormat`, always opaque for JPG output"
+        },
+        {
+          "value": "transparent",
+          "label": "Transparent background"
+        },
+        {
+          "value": "opaque",
+          "label": "Solid background, no transparency"
+        }
+      ]
+    },
+    {
+      "type": "toggle",
+      "key": "settings_layerDecomposition",
+      "label": "Layer Decomposition",
+      "default": false
+    },
+    {
+      "type": "number",
+      "key": "settings_layerDecompositionMaxImages",
+      "label": "Layer Decomposition Max Images",
+      "min": 2,
+      "max": 100,
+      "integer": true
+    },
+    {
+      "type": "toggle",
+      "key": "settings_layerDecompositionTextRecognition",
+      "label": "Layer Decomposition Text Recognition",
+      "default": false
+    },
+    {
+      "type": "text",
+      "key": "settings_safetyIdentifier",
+      "label": "Safety Identifier"
+    }
+  ],
+  "outputMediaRequirements": {
+    "image": "runware-url:image"
+  },
+  "transport": {
+    "kind": "rest-sync",
+    "timeoutMs": 300000,
+    "request": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "imageInference",
+          "taskUUID": "983030c2-f8d0-47b5-ab15-f2d1bb4383ab",
+          "model": "bytedance:seedream@5.5",
+          "positivePrompt": {
+            "$if": "{{params.prompt}}",
+            "value": "{{params.prompt}}"
+          },
+          "width": "{{params.width}}",
+          "height": "{{params.height}}",
+          "resolution": {
+            "$if": "{{params.resolutionTier}}",
+            "value": "{{params.resolutionTier}}"
+          },
+          "settings": {
+            "background": {
+              "$if": "{{params.settings_background}}",
+              "value": "{{params.settings_background}}"
+            },
+            "layerDecomposition": {
+              "$if": "{{params.settings_layerDecomposition}}",
+              "value": "{{params.settings_layerDecomposition}}"
+            },
+            "layerDecompositionMaxImages": {
+              "$if": "{{params.settings_layerDecompositionMaxImages}}",
+              "value": "{{params.settings_layerDecompositionMaxImages}}"
+            },
+            "layerDecompositionTextRecognition": {
+              "$if": "{{params.settings_layerDecompositionTextRecognition}}",
+              "value": "{{params.settings_layerDecompositionTextRecognition}}"
+            },
+            "safetyIdentifier": {
+              "$if": "{{params.settings_safetyIdentifier}}",
+              "value": "{{params.settings_safetyIdentifier}}"
+            }
+          },
+          "numberResults": 1,
+          "outputType": "URL",
+          "outputFormat": "PNG"
+        }
+      ],
+      "variants": {
+        "img2img": {
+          "body": [
+            {
+              "taskType": "imageInference",
+              "taskUUID": "983030c2-f8d0-47b5-ab15-f2d1bb4383ab",
+              "model": "bytedance:seedream@5.5",
+              "positivePrompt": {
+                "$if": "{{params.prompt}}",
+                "value": "{{params.prompt}}"
+              },
+              "inputs": {
+                "referenceImages": "{{inputs.image}}"
+              },
+              "width": "{{params.width}}",
+              "height": "{{params.height}}",
+              "resolution": {
+                "$if": "{{params.resolutionTier}}",
+                "value": "{{params.resolutionTier}}"
+              },
+              "settings": {
+                "background": {
+                  "$if": "{{params.settings_background}}",
+                  "value": "{{params.settings_background}}"
+                },
+                "layerDecomposition": {
+                  "$if": "{{params.settings_layerDecomposition}}",
+                  "value": "{{params.settings_layerDecomposition}}"
+                },
+                "layerDecompositionMaxImages": {
+                  "$if": "{{params.settings_layerDecompositionMaxImages}}",
+                  "value": "{{params.settings_layerDecompositionMaxImages}}"
+                },
+                "layerDecompositionTextRecognition": {
+                  "$if": "{{params.settings_layerDecompositionTextRecognition}}",
+                  "value": "{{params.settings_layerDecompositionTextRecognition}}"
+                },
+                "safetyIdentifier": {
+                  "$if": "{{params.settings_safetyIdentifier}}",
+                  "value": "{{params.settings_safetyIdentifier}}"
+                }
+              },
+              "numberResults": 1,
+              "outputType": "URL",
+              "outputFormat": "PNG"
+            }
+          ]
+        }
+      }
+    },
+    "outputs": {
+      "image": "data.0.imageURL"
+    }
+  },
+  "version": 1
+}

@@ -1,0 +1,10 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.google-gemini-nano-banana-3",
+  "displayName": "Gemini Nano Banana 3",
+  "category": "image-generator",
+  "capabilities": [
+    "txt2img",
+    "img2img"
+  ]
+}

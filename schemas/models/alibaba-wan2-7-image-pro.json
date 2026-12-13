@@ -1,0 +1,10 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.alibaba-wan2-7-image-pro",
+  "displayName": "Wan2.7 Image Pro",
+  "category": "image-generator",
+  "capabilities": [
+    "txt2img",
+    "img2img"
+  ]
+}

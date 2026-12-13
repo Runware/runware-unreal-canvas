@@ -1,0 +1,223 @@
+{
+  "kind": "service",
+  "id": "runware.canvas.klingai-video-3-0-omni-standard-route",
+  "modelId": "runware.canvas.klingai-video-3-0-omni-standard",
+  "label": "Kling VIDEO 3.0 Omni Standard",
+  "category": "video-generator",
+  "pins": [
+    {
+      "id": "start_frame",
+      "label": "First Frame",
+      "dataType": "image",
+      "semantic": "start_frame"
+    },
+    {
+      "id": "reference",
+      "label": "Reference",
+      "dataType": "image",
+      "semantic": "reference",
+      "variadic": {
+        "min": 0,
+        "max": 7,
+        "defaultCount": 1
+      },
+      "apiKey": "referenceImages"
+    }
+  ],
+  "mediaRequirements": {
+    "start_frame": "data-url",
+    "referenceImages": "data-url"
+  },
+  "paramShape": {
+    "promptRequired": false,
+    "maxPromptLength": 2500
+  },
+  "capabilities": [
+    "txt2video",
+    "img2video",
+    "vid2vid"
+  ],
+  "defaultCapability": "txt2video",
+  "capabilitySelector": {
+    "kind": "fieldPresence",
+    "rules": [
+      {
+        "anyOf": [
+          "start_frame"
+        ],
+        "use": "img2video"
+      },
+      {
+        "anyOf": [
+          "referenceImages"
+        ],
+        "use": "vid2vid"
+      }
+    ]
+  },
+  "durations": [
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15"
+  ],
+  "defaultDuration": "5",
+  "supportsLoop": false,
+  "supportsAudio": false,
+  "auth": "runware.canvas.key",
+  "provider": "runware.canvas.runware",
+  "params": [
+    {
+      "type": "number",
+      "key": "width",
+      "label": "Width",
+      "min": 720,
+      "max": 1280,
+      "integer": true,
+      "default": 1280
+    },
+    {
+      "type": "number",
+      "key": "height",
+      "label": "Height",
+      "min": 720,
+      "max": 1280,
+      "integer": true,
+      "default": 720
+    },
+    {
+      "type": "select",
+      "key": "resolutionTier",
+      "label": "Resolution",
+      "options": [
+        {
+          "value": "720p",
+          "label": "720p"
+        }
+      ]
+    }
+  ],
+  "outputMediaRequirements": {
+    "video": "runware-url:video"
+  },
+  "transport": {
+    "kind": "rest-sync",
+    "timeoutMs": 1200000,
+    "request": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "videoInference",
+          "taskUUID": "20e57488-67c8-4774-a7aa-49a8221d0f3c",
+          "model": "klingai:kling-video@o3-standard",
+          "deliveryMethod": "sync",
+          "positivePrompt": {
+            "$if": "{{params.prompt}}",
+            "value": "{{params.prompt}}"
+          },
+          "width": "{{params.width}}",
+          "height": "{{params.height}}",
+          "resolution": {
+            "$if": "{{params.resolutionTier}}",
+            "value": "{{params.resolutionTier}}"
+          },
+          "duration": "{{params.duration}}",
+          "numberResults": 1,
+          "outputType": "URL",
+          "outputFormat": "MP4"
+        }
+      ],
+      "variants": {
+        "img2video": {
+          "body": [
+            {
+              "taskType": "videoInference",
+              "taskUUID": "20e57488-67c8-4774-a7aa-49a8221d0f3c",
+              "model": "klingai:kling-video@o3-standard",
+              "deliveryMethod": "sync",
+              "positivePrompt": {
+                "$if": "{{params.prompt}}",
+                "value": "{{params.prompt}}"
+              },
+              "inputs": {
+                "frameImages": {
+                  "$if": "{{inputs.start_frame}}",
+                  "value": [
+                    {
+                      "image": "{{inputs.start_frame}}",
+                      "frame": "first"
+                    }
+                  ]
+                },
+                "referenceImages": {
+                  "$if": "{{inputs.referenceImages}}",
+                  "value": "{{inputs.referenceImages}}"
+                }
+              },
+              "duration": "{{params.duration}}",
+              "numberResults": 1,
+              "outputType": "URL",
+              "outputFormat": "MP4"
+            }
+          ]
+        },
+        "vid2vid": {
+          "body": [
+            {
+              "taskType": "videoInference",
+              "taskUUID": "20e57488-67c8-4774-a7aa-49a8221d0f3c",
+              "model": "klingai:kling-video@o3-standard",
+              "deliveryMethod": "sync",
+              "positivePrompt": {
+                "$if": "{{params.prompt}}",
+                "value": "{{params.prompt}}"
+              },
+              "inputs": {
+                "frameImages": {
+                  "$if": "{{inputs.start_frame}}",
+                  "value": [
+                    {
+                      "image": "{{inputs.start_frame}}",
+                      "frame": "first"
+                    }
+                  ]
+                },
+                "referenceImages": {
+                  "$if": "{{inputs.referenceImages}}",
+                  "value": "{{inputs.referenceImages}}"
+                }
+              },
+              "width": "{{params.width}}",
+              "height": "{{params.height}}",
+              "resolution": {
+                "$if": "{{params.resolutionTier}}",
+                "value": "{{params.resolutionTier}}"
+              },
+              "duration": "{{params.duration}}",
+              "numberResults": 1,
+              "outputType": "URL",
+              "outputFormat": "MP4"
+            }
+          ]
+        }
+      }
+    },
+    "outputs": {
+      "video": "data.0.videoURL"
+    }
+  },
+  "version": 1
+}

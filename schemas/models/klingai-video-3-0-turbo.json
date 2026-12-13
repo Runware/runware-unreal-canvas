@@ -1,0 +1,10 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.klingai-video-3-0-turbo",
+  "displayName": "Kling 3.0 Turbo",
+  "category": "video-generator",
+  "capabilities": [
+    "txt2video",
+    "img2video"
+  ]
+}

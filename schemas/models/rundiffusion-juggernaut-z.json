@@ -1,0 +1,10 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.rundiffusion-juggernaut-z",
+  "displayName": "Juggernaut Z",
+  "category": "image-generator",
+  "capabilities": [
+    "txt2img",
+    "img2img"
+  ]
+}

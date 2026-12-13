@@ -1,0 +1,127 @@
+{
+  "kind": "service",
+  "id": "runware.canvas.klingai-image-3-0-route",
+  "modelId": "runware.canvas.klingai-image-3-0",
+  "label": "Kling IMAGE 3.0",
+  "category": "image-generator",
+  "mediaRequirements": {
+    "image": "data-url"
+  },
+  "maxImageSlots": 1,
+  "paramShape": {
+    "promptRequired": true,
+    "maxPromptLength": 2500
+  },
+  "capabilities": [
+    "txt2img",
+    "img2img"
+  ],
+  "defaultCapability": "txt2img",
+  "capabilitySelector": {
+    "kind": "fieldPresence",
+    "rules": [
+      {
+        "anyOf": [
+          "image"
+        ],
+        "use": "img2img"
+      }
+    ]
+  },
+  "auth": "runware.canvas.key",
+  "provider": "runware.canvas.runware",
+  "params": [
+    {
+      "type": "number",
+      "key": "width",
+      "label": "Width",
+      "min": 768,
+      "max": 3104,
+      "integer": true,
+      "default": 1024
+    },
+    {
+      "type": "number",
+      "key": "height",
+      "label": "Height",
+      "min": 656,
+      "max": 2720,
+      "integer": true,
+      "default": 1024
+    },
+    {
+      "type": "select",
+      "key": "resolutionTier",
+      "label": "Resolution",
+      "options": [
+        {
+          "value": "1K",
+          "label": "1K"
+        },
+        {
+          "value": "2K",
+          "label": "2K"
+        }
+      ]
+    }
+  ],
+  "outputMediaRequirements": {
+    "image": "runware-url:image"
+  },
+  "transport": {
+    "kind": "rest-sync",
+    "timeoutMs": 300000,
+    "request": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "imageInference",
+          "taskUUID": "576bc8c5-4a89-44f7-a7dc-915c854ee991",
+          "model": "klingai:kling-image@3",
+          "positivePrompt": "{{params.prompt}}",
+          "width": "{{params.width}}",
+          "height": "{{params.height}}",
+          "resolution": {
+            "$if": "{{params.resolutionTier}}",
+            "value": "{{params.resolutionTier}}"
+          },
+          "numberResults": 1,
+          "outputType": "URL",
+          "outputFormat": "PNG"
+        }
+      ],
+      "variants": {
+        "img2img": {
+          "body": [
+            {
+              "taskType": "imageInference",
+              "taskUUID": "576bc8c5-4a89-44f7-a7dc-915c854ee991",
+              "model": "klingai:kling-image@3",
+              "positivePrompt": "{{params.prompt}}",
+              "inputs": {
+                "referenceImages": "{{inputs.image}}"
+              },
+              "width": "{{params.width}}",
+              "height": "{{params.height}}",
+              "resolution": {
+                "$if": "{{params.resolutionTier}}",
+                "value": "{{params.resolutionTier}}"
+              },
+              "numberResults": 1,
+              "outputType": "URL",
+              "outputFormat": "PNG"
+            }
+          ]
+        }
+      }
+    },
+    "outputs": {
+      "image": "data.0.imageURL"
+    }
+  },
+  "version": 1
+}

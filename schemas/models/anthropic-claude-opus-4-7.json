@@ -1,0 +1,10 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.anthropic-claude-opus-4-7",
+  "displayName": "Claude Opus 4.7",
+  "category": "text-generator",
+  "capabilities": [
+    "txt2text",
+    "img2text"
+  ]
+}

@@ -1,0 +1,227 @@
+{
+  "kind": "service",
+  "id": "runware.canvas.prunaai-p-video-2-route",
+  "modelId": "runware.canvas.prunaai-p-video-2",
+  "label": "P-Video-2",
+  "category": "video-generator",
+  "pins": [
+    {
+      "id": "start_frame",
+      "label": "First Frame",
+      "dataType": "image",
+      "semantic": "start_frame"
+    }
+  ],
+  "mediaRequirements": {
+    "start_frame": "data-url"
+  },
+  "paramShape": {
+    "promptRequired": true,
+    "maxPromptLength": 2048
+  },
+  "capabilities": [
+    "txt2video",
+    "img2video"
+  ],
+  "defaultCapability": "txt2video",
+  "capabilitySelector": {
+    "kind": "fieldPresence",
+    "rules": [
+      {
+        "anyOf": [
+          "start_frame"
+        ],
+        "use": "img2video"
+      }
+    ]
+  },
+  "durations": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20"
+  ],
+  "supportsLoop": false,
+  "supportsAudio": false,
+  "auth": "runware.canvas.key",
+  "provider": "runware.canvas.runware",
+  "params": [
+    {
+      "type": "number",
+      "key": "width",
+      "label": "Width",
+      "min": 704,
+      "max": 1920,
+      "integer": true,
+      "default": 1280
+    },
+    {
+      "type": "number",
+      "key": "height",
+      "label": "Height",
+      "min": 704,
+      "max": 1920,
+      "integer": true,
+      "default": 704
+    },
+    {
+      "type": "select",
+      "key": "resolutionTier",
+      "label": "Resolution",
+      "options": [
+        {
+          "value": "720p",
+          "label": "720p"
+        },
+        {
+          "value": "1080p",
+          "label": "1080p"
+        }
+      ]
+    },
+    {
+      "type": "number",
+      "key": "fps",
+      "label": "FPS (24, 48)",
+      "min": 24,
+      "max": 48,
+      "integer": true,
+      "default": 24
+    },
+    {
+      "type": "toggle",
+      "key": "settings_audio",
+      "label": "Generate Audio",
+      "default": false
+    },
+    {
+      "type": "toggle",
+      "key": "settings_draft",
+      "label": "Draft Mode",
+      "default": false
+    },
+    {
+      "type": "toggle",
+      "key": "settings_promptUpsampling",
+      "label": "Prompt Upsampling",
+      "default": true
+    },
+    {
+      "type": "seed",
+      "key": "seed"
+    }
+  ],
+  "outputMediaRequirements": {
+    "video": "runware-url:video"
+  },
+  "transport": {
+    "kind": "rest-sync",
+    "timeoutMs": 1200000,
+    "request": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "videoInference",
+          "taskUUID": "7136b619-ff6d-4807-ad82-578618ac7d10",
+          "model": "prunaai:p-video@2",
+          "deliveryMethod": "sync",
+          "positivePrompt": "{{params.prompt}}",
+          "width": "{{params.width}}",
+          "height": "{{params.height}}",
+          "resolution": {
+            "$if": "{{params.resolutionTier}}",
+            "value": "{{params.resolutionTier}}"
+          },
+          "duration": "{{params.duration}}",
+          "fps": "{{params.fps}}",
+          "settings": {
+            "audio": {
+              "$if": "{{params.settings_audio}}",
+              "value": "{{params.settings_audio}}"
+            },
+            "draft": {
+              "$if": "{{params.settings_draft}}",
+              "value": "{{params.settings_draft}}"
+            },
+            "promptUpsampling": "{{params.settings_promptUpsampling}}"
+          },
+          "seed": {
+            "$if": "{{params.seed}}",
+            "value": "{{params.seed}}"
+          },
+          "numberResults": 1,
+          "outputType": "URL",
+          "outputFormat": "MP4"
+        }
+      ],
+      "variants": {
+        "img2video": {
+          "body": [
+            {
+              "taskType": "videoInference",
+              "taskUUID": "7136b619-ff6d-4807-ad82-578618ac7d10",
+              "model": "prunaai:p-video@2",
+              "deliveryMethod": "sync",
+              "positivePrompt": "{{params.prompt}}",
+              "inputs": {
+                "frameImages": {
+                  "$if": "{{inputs.start_frame}}",
+                  "value": [
+                    {
+                      "image": "{{inputs.start_frame}}",
+                      "frame": "first"
+                    }
+                  ]
+                }
+              },
+              "duration": "{{params.duration}}",
+              "fps": "{{params.fps}}",
+              "settings": {
+                "audio": {
+                  "$if": "{{params.settings_audio}}",
+                  "value": "{{params.settings_audio}}"
+                },
+                "draft": {
+                  "$if": "{{params.settings_draft}}",
+                  "value": "{{params.settings_draft}}"
+                },
+                "promptUpsampling": "{{params.settings_promptUpsampling}}"
+              },
+              "seed": {
+                "$if": "{{params.seed}}",
+                "value": "{{params.seed}}"
+              },
+              "numberResults": 1,
+              "outputType": "URL",
+              "outputFormat": "MP4"
+            }
+          ]
+        }
+      }
+    },
+    "outputs": {
+      "video": "data.0.videoURL"
+    }
+  },
+  "version": 1
+}

@@ -1,0 +1,10 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.google-gemini-3-1-pro",
+  "displayName": "Gemini 3.1 Pro",
+  "category": "text-generator",
+  "capabilities": [
+    "txt2text",
+    "img2text"
+  ]
+}

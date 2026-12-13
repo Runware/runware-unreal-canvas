@@ -1,0 +1,273 @@
+{
+  "kind": "service",
+  "id": "runware.canvas.google-nano-banana-2-1-route",
+  "modelId": "runware.canvas.google-nano-banana-2-1",
+  "label": "Nano Banana 2.1",
+  "category": "image-generator",
+  "mediaRequirements": {
+    "image": "data-url"
+  },
+  "maxImageSlots": 14,
+  "paramShape": {
+    "promptRequired": true,
+    "maxPromptLength": 45000
+  },
+  "capabilities": [
+    "txt2img",
+    "img2img"
+  ],
+  "defaultCapability": "txt2img",
+  "capabilitySelector": {
+    "kind": "fieldPresence",
+    "rules": [
+      {
+        "anyOf": [
+          "image"
+        ],
+        "use": "img2img"
+      }
+    ]
+  },
+  "auth": "runware.canvas.key",
+  "provider": "runware.canvas.runware",
+  "params": [
+    {
+      "type": "number",
+      "key": "width",
+      "label": "Width",
+      "min": 352,
+      "max": 11712,
+      "integer": true,
+      "default": 1024
+    },
+    {
+      "type": "number",
+      "key": "height",
+      "label": "Height",
+      "min": 352,
+      "max": 11712,
+      "integer": true,
+      "default": 1024
+    },
+    {
+      "type": "select",
+      "key": "resolutionTier",
+      "label": "Resolution",
+      "options": [
+        {
+          "value": "1K",
+          "label": "1K"
+        },
+        {
+          "value": "2K",
+          "label": "2K"
+        },
+        {
+          "value": "4K",
+          "label": "4K"
+        }
+      ]
+    },
+    {
+      "type": "textArea",
+      "key": "settings_systemPrompt",
+      "label": "System Prompt",
+      "minHeight": 80
+    },
+    {
+      "type": "number",
+      "key": "settings_temperature",
+      "label": "Temperature",
+      "min": 0,
+      "max": 2,
+      "step": 0.01
+    },
+    {
+      "type": "number",
+      "key": "settings_topP",
+      "label": "Top-P",
+      "min": 0,
+      "max": 1,
+      "step": 0.01
+    },
+    {
+      "type": "toggle",
+      "key": "settings_imageSearch",
+      "label": "Image Search Grounding",
+      "default": false
+    },
+    {
+      "type": "select",
+      "key": "settings_safetyTolerance",
+      "label": "Safety Tolerance",
+      "options": [
+        {
+          "value": "high",
+          "label": "high"
+        },
+        {
+          "value": "medium",
+          "label": "medium"
+        },
+        {
+          "value": "low",
+          "label": "low"
+        },
+        {
+          "value": "none",
+          "label": "none"
+        },
+        {
+          "value": "off",
+          "label": "off"
+        }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "select",
+      "key": "settings_thinkingLevel",
+      "label": "Thinking Level",
+      "options": [
+        {
+          "value": "minimal",
+          "label": "minimal"
+        },
+        {
+          "value": "medium",
+          "label": "medium"
+        },
+        {
+          "value": "high",
+          "label": "high"
+        }
+      ],
+      "default": "minimal"
+    },
+    {
+      "type": "toggle",
+      "key": "settings_webSearch",
+      "label": "Web Search Grounding",
+      "default": false
+    },
+    {
+      "type": "seed",
+      "key": "seed"
+    }
+  ],
+  "outputMediaRequirements": {
+    "image": "runware-url:image"
+  },
+  "transport": {
+    "kind": "rest-sync",
+    "timeoutMs": 300000,
+    "request": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "imageInference",
+          "taskUUID": "df5fc156-b99f-4a8c-8d84-aa80df982178",
+          "model": "google:nano-banana@2.1",
+          "positivePrompt": "{{params.prompt}}",
+          "width": "{{params.width}}",
+          "height": "{{params.height}}",
+          "resolution": {
+            "$if": "{{params.resolutionTier}}",
+            "value": "{{params.resolutionTier}}"
+          },
+          "settings": {
+            "systemPrompt": {
+              "$if": "{{params.settings_systemPrompt}}",
+              "value": "{{params.settings_systemPrompt}}"
+            },
+            "temperature": {
+              "$if": "{{params.settings_temperature}}",
+              "value": "{{params.settings_temperature}}"
+            },
+            "topP": {
+              "$if": "{{params.settings_topP}}",
+              "value": "{{params.settings_topP}}"
+            },
+            "imageSearch": {
+              "$if": "{{params.settings_imageSearch}}",
+              "value": "{{params.settings_imageSearch}}"
+            },
+            "safetyTolerance": "{{params.settings_safetyTolerance}}",
+            "thinkingLevel": "{{params.settings_thinkingLevel}}",
+            "webSearch": {
+              "$if": "{{params.settings_webSearch}}",
+              "value": "{{params.settings_webSearch}}"
+            }
+          },
+          "seed": {
+            "$if": "{{params.seed}}",
+            "value": "{{params.seed}}"
+          },
+          "numberResults": 1,
+          "outputType": "URL",
+          "outputFormat": "PNG"
+        }
+      ],
+      "variants": {
+        "img2img": {
+          "body": [
+            {
+              "taskType": "imageInference",
+              "taskUUID": "df5fc156-b99f-4a8c-8d84-aa80df982178",
+              "model": "google:nano-banana@2.1",
+              "positivePrompt": "{{params.prompt}}",
+              "inputs": {
+                "referenceImages": "{{inputs.image}}"
+              },
+              "width": "{{params.width}}",
+              "height": "{{params.height}}",
+              "resolution": {
+                "$if": "{{params.resolutionTier}}",
+                "value": "{{params.resolutionTier}}"
+              },
+              "settings": {
+                "systemPrompt": {
+                  "$if": "{{params.settings_systemPrompt}}",
+                  "value": "{{params.settings_systemPrompt}}"
+                },
+                "temperature": {
+                  "$if": "{{params.settings_temperature}}",
+                  "value": "{{params.settings_temperature}}"
+                },
+                "topP": {
+                  "$if": "{{params.settings_topP}}",
+                  "value": "{{params.settings_topP}}"
+                },
+                "imageSearch": {
+                  "$if": "{{params.settings_imageSearch}}",
+                  "value": "{{params.settings_imageSearch}}"
+                },
+                "safetyTolerance": "{{params.settings_safetyTolerance}}",
+                "thinkingLevel": "{{params.settings_thinkingLevel}}",
+                "webSearch": {
+                  "$if": "{{params.settings_webSearch}}",
+                  "value": "{{params.settings_webSearch}}"
+                }
+              },
+              "seed": {
+                "$if": "{{params.seed}}",
+                "value": "{{params.seed}}"
+              },
+              "numberResults": 1,
+              "outputType": "URL",
+              "outputFormat": "PNG"
+            }
+          ]
+        }
+      }
+    },
+    "outputs": {
+      "image": "data.0.imageURL"
+    }
+  },
+  "version": 1
+}

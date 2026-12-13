@@ -1,0 +1,11 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.google-veo-3-1-fast",
+  "displayName": "Veo 3.1 Fast",
+  "category": "video-generator",
+  "capabilities": [
+    "txt2video",
+    "img2video",
+    "vid2vid"
+  ]
+}

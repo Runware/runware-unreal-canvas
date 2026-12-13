@@ -1,0 +1,261 @@
+{
+  "kind": "service",
+  "id": "runware.canvas.minimax-h3-max-route",
+  "modelId": "runware.canvas.minimax-h3-max",
+  "label": "MiniMax H3 Max",
+  "category": "video-generator",
+  "pins": [
+    {
+      "id": "start_frame",
+      "label": "First Frame",
+      "dataType": "image",
+      "semantic": "start_frame"
+    },
+    {
+      "id": "reference",
+      "label": "Reference",
+      "dataType": "image",
+      "semantic": "reference",
+      "variadic": {
+        "min": 0,
+        "max": 9,
+        "defaultCount": 1
+      },
+      "apiKey": "referenceImages"
+    }
+  ],
+  "mediaRequirements": {
+    "start_frame": "data-url",
+    "referenceImages": "data-url"
+  },
+  "paramShape": {
+    "promptRequired": true,
+    "maxPromptLength": 7000
+  },
+  "capabilities": [
+    "txt2video",
+    "img2video",
+    "vid2vid"
+  ],
+  "defaultCapability": "txt2video",
+  "capabilitySelector": {
+    "kind": "fieldPresence",
+    "rules": [
+      {
+        "anyOf": [
+          "start_frame"
+        ],
+        "use": "img2video"
+      },
+      {
+        "anyOf": [
+          "referenceImages"
+        ],
+        "use": "vid2vid"
+      }
+    ]
+  },
+  "durations": [
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15"
+  ],
+  "defaultDuration": "5",
+  "supportsLoop": false,
+  "supportsAudio": false,
+  "auth": "runware.canvas.key",
+  "provider": "runware.canvas.runware",
+  "params": [
+    {
+      "type": "number",
+      "key": "width",
+      "label": "Width",
+      "min": 480,
+      "max": 1536,
+      "integer": true,
+      "default": 1344
+    },
+    {
+      "type": "number",
+      "key": "height",
+      "label": "Height",
+      "min": 416,
+      "max": 1344,
+      "integer": true,
+      "default": 768
+    },
+    {
+      "type": "select",
+      "key": "resolutionTier",
+      "label": "Resolution",
+      "options": [
+        {
+          "value": "480p",
+          "label": "480p"
+        },
+        {
+          "value": "768p",
+          "label": "768p"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "key": "settings_promptExpansion",
+      "label": "Prompt Expansion",
+      "options": [
+        {
+          "value": "disabled",
+          "label": "No prompt rewriting"
+        },
+        {
+          "value": "balanced",
+          "label": "Balanced rewriting"
+        },
+        {
+          "value": "quality",
+          "label": "Quality-first rewriting, at the cost of longer generation time"
+        }
+      ],
+      "default": "balanced"
+    },
+    {
+      "type": "seed",
+      "key": "seed"
+    }
+  ],
+  "outputMediaRequirements": {
+    "video": "runware-url:video"
+  },
+  "transport": {
+    "kind": "rest-sync",
+    "timeoutMs": 1200000,
+    "request": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "videoInference",
+          "taskUUID": "0b1c1a30-8998-4212-a1a9-6a5eeb7930b5",
+          "model": "minimax:h3@max",
+          "deliveryMethod": "sync",
+          "positivePrompt": "{{params.prompt}}",
+          "width": "{{params.width}}",
+          "height": "{{params.height}}",
+          "resolution": {
+            "$if": "{{params.resolutionTier}}",
+            "value": "{{params.resolutionTier}}"
+          },
+          "duration": "{{params.duration}}",
+          "settings": {
+            "promptExpansion": "{{params.settings_promptExpansion}}"
+          },
+          "seed": {
+            "$if": "{{params.seed}}",
+            "value": "{{params.seed}}"
+          },
+          "numberResults": 1,
+          "outputType": "URL",
+          "outputFormat": "MP4"
+        }
+      ],
+      "variants": {
+        "img2video": {
+          "body": [
+            {
+              "taskType": "videoInference",
+              "taskUUID": "0b1c1a30-8998-4212-a1a9-6a5eeb7930b5",
+              "model": "minimax:h3@max",
+              "deliveryMethod": "sync",
+              "positivePrompt": "{{params.prompt}}",
+              "inputs": {
+                "frameImages": {
+                  "$if": "{{inputs.start_frame}}",
+                  "value": [
+                    {
+                      "image": "{{inputs.start_frame}}",
+                      "frame": "first"
+                    }
+                  ]
+                },
+                "referenceImages": {
+                  "$if": "{{inputs.referenceImages}}",
+                  "value": "{{inputs.referenceImages}}"
+                }
+              },
+              "duration": "{{params.duration}}",
+              "settings": {
+                "promptExpansion": "{{params.settings_promptExpansion}}"
+              },
+              "seed": {
+                "$if": "{{params.seed}}",
+                "value": "{{params.seed}}"
+              },
+              "numberResults": 1,
+              "outputType": "URL",
+              "outputFormat": "MP4"
+            }
+          ]
+        },
+        "vid2vid": {
+          "body": [
+            {
+              "taskType": "videoInference",
+              "taskUUID": "0b1c1a30-8998-4212-a1a9-6a5eeb7930b5",
+              "model": "minimax:h3@max",
+              "deliveryMethod": "sync",
+              "positivePrompt": "{{params.prompt}}",
+              "inputs": {
+                "frameImages": {
+                  "$if": "{{inputs.start_frame}}",
+                  "value": [
+                    {
+                      "image": "{{inputs.start_frame}}",
+                      "frame": "first"
+                    }
+                  ]
+                },
+                "referenceImages": {
+                  "$if": "{{inputs.referenceImages}}",
+                  "value": "{{inputs.referenceImages}}"
+                }
+              },
+              "width": "{{params.width}}",
+              "height": "{{params.height}}",
+              "resolution": {
+                "$if": "{{params.resolutionTier}}",
+                "value": "{{params.resolutionTier}}"
+              },
+              "duration": "{{params.duration}}",
+              "settings": {
+                "promptExpansion": "{{params.settings_promptExpansion}}"
+              },
+              "seed": {
+                "$if": "{{params.seed}}",
+                "value": "{{params.seed}}"
+              },
+              "numberResults": 1,
+              "outputType": "URL",
+              "outputFormat": "MP4"
+            }
+          ]
+        }
+      }
+    },
+    "outputs": {
+      "video": "data.0.videoURL"
+    }
+  },
+  "version": 1
+}

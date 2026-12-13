@@ -1,0 +1,9 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.ideogram-3-0-remix",
+  "displayName": "Ideogram 3.0 Remix",
+  "category": "image-generator",
+  "capabilities": [
+    "img2img"
+  ]
+}

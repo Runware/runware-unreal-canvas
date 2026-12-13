@@ -1,0 +1,712 @@
+{
+  "kind": "service",
+  "id": "runware.canvas.inworld-tts-2-route",
+  "modelId": "runware.canvas.inworld-tts-2",
+  "label": "Inworld Realtime TTS-2",
+  "category": "audio-generator",
+  "paramShape": {
+    "promptRequired": true,
+    "maxPromptLength": 2000
+  },
+  "capabilities": [
+    "txt2audio"
+  ],
+  "auth": "runware.canvas.key",
+  "provider": "runware.canvas.runware",
+  "params": [
+    {
+      "type": "toggle",
+      "key": "settings_textNormalization",
+      "label": "Text Normalization",
+      "default": false
+    },
+    {
+      "type": "select",
+      "key": "speech_voice",
+      "label": "Voice",
+      "options": [
+        {
+          "value": "Loretta",
+          "label": "Loretta"
+        },
+        {
+          "value": "Darlene",
+          "label": "Darlene"
+        },
+        {
+          "value": "Marlene",
+          "label": "Marlene"
+        },
+        {
+          "value": "Hank",
+          "label": "Hank"
+        },
+        {
+          "value": "Evelyn",
+          "label": "Evelyn"
+        },
+        {
+          "value": "Celeste",
+          "label": "Celeste"
+        },
+        {
+          "value": "Pippa",
+          "label": "Pippa"
+        },
+        {
+          "value": "Tessa",
+          "label": "Tessa"
+        },
+        {
+          "value": "Liam",
+          "label": "Liam"
+        },
+        {
+          "value": "Callum",
+          "label": "Callum"
+        },
+        {
+          "value": "Hamish",
+          "label": "Hamish"
+        },
+        {
+          "value": "Abby",
+          "label": "Abby"
+        },
+        {
+          "value": "Graham",
+          "label": "Graham"
+        },
+        {
+          "value": "Rupert",
+          "label": "Rupert"
+        },
+        {
+          "value": "Mortimer",
+          "label": "Mortimer"
+        },
+        {
+          "value": "Snik",
+          "label": "Snik"
+        },
+        {
+          "value": "Anjali",
+          "label": "Anjali"
+        },
+        {
+          "value": "Saanvi",
+          "label": "Saanvi"
+        },
+        {
+          "value": "Arjun",
+          "label": "Arjun"
+        },
+        {
+          "value": "Claire",
+          "label": "Claire"
+        },
+        {
+          "value": "Oliver",
+          "label": "Oliver"
+        },
+        {
+          "value": "Simon",
+          "label": "Simon"
+        },
+        {
+          "value": "Elliot",
+          "label": "Elliot"
+        },
+        {
+          "value": "James",
+          "label": "James"
+        },
+        {
+          "value": "Serena",
+          "label": "Serena"
+        },
+        {
+          "value": "Gareth",
+          "label": "Gareth"
+        },
+        {
+          "value": "Vinny",
+          "label": "Vinny"
+        },
+        {
+          "value": "Lauren",
+          "label": "Lauren"
+        },
+        {
+          "value": "Jessica",
+          "label": "Jessica"
+        },
+        {
+          "value": "Ethan",
+          "label": "Ethan"
+        },
+        {
+          "value": "Tyler",
+          "label": "Tyler"
+        },
+        {
+          "value": "Jason",
+          "label": "Jason"
+        },
+        {
+          "value": "Chloe",
+          "label": "Chloe"
+        },
+        {
+          "value": "Veronica",
+          "label": "Veronica"
+        },
+        {
+          "value": "Victoria",
+          "label": "Victoria"
+        },
+        {
+          "value": "Miranda",
+          "label": "Miranda"
+        },
+        {
+          "value": "Sebastian",
+          "label": "Sebastian"
+        },
+        {
+          "value": "Victor",
+          "label": "Victor"
+        },
+        {
+          "value": "Malcolm",
+          "label": "Malcolm"
+        },
+        {
+          "value": "Nate",
+          "label": "Nate"
+        },
+        {
+          "value": "Brian",
+          "label": "Brian"
+        },
+        {
+          "value": "Amina",
+          "label": "Amina"
+        },
+        {
+          "value": "Kelsey",
+          "label": "Kelsey"
+        },
+        {
+          "value": "Derek",
+          "label": "Derek"
+        },
+        {
+          "value": "Evan",
+          "label": "Evan"
+        },
+        {
+          "value": "Kayla",
+          "label": "Kayla"
+        },
+        {
+          "value": "Jake",
+          "label": "Jake"
+        },
+        {
+          "value": "Grant",
+          "label": "Grant"
+        },
+        {
+          "value": "Tristan",
+          "label": "Tristan"
+        },
+        {
+          "value": "Nadia",
+          "label": "Nadia"
+        },
+        {
+          "value": "Selene",
+          "label": "Selene"
+        },
+        {
+          "value": "Marcus",
+          "label": "Marcus"
+        },
+        {
+          "value": "Riley",
+          "label": "Riley"
+        },
+        {
+          "value": "Damon",
+          "label": "Damon"
+        },
+        {
+          "value": "Cedric",
+          "label": "Cedric"
+        },
+        {
+          "value": "Mia",
+          "label": "Mia"
+        },
+        {
+          "value": "Naomi",
+          "label": "Naomi"
+        },
+        {
+          "value": "Jonah",
+          "label": "Jonah"
+        },
+        {
+          "value": "Levi",
+          "label": "Levi"
+        },
+        {
+          "value": "Avery",
+          "label": "Avery"
+        },
+        {
+          "value": "Brandon",
+          "label": "Brandon"
+        },
+        {
+          "value": "Conrad",
+          "label": "Conrad"
+        },
+        {
+          "value": "Bianca",
+          "label": "Bianca"
+        },
+        {
+          "value": "Lucian",
+          "label": "Lucian"
+        },
+        {
+          "value": "Trevor",
+          "label": "Trevor"
+        },
+        {
+          "value": "Alex",
+          "label": "Alex"
+        },
+        {
+          "value": "Ashley",
+          "label": "Ashley"
+        },
+        {
+          "value": "Craig",
+          "label": "Craig"
+        },
+        {
+          "value": "Deborah",
+          "label": "Deborah"
+        },
+        {
+          "value": "Dennis",
+          "label": "Dennis"
+        },
+        {
+          "value": "Edward",
+          "label": "Edward"
+        },
+        {
+          "value": "Elizabeth",
+          "label": "Elizabeth"
+        },
+        {
+          "value": "Hades",
+          "label": "Hades"
+        },
+        {
+          "value": "Julia",
+          "label": "Julia"
+        },
+        {
+          "value": "Pixie",
+          "label": "Pixie"
+        },
+        {
+          "value": "Mark",
+          "label": "Mark"
+        },
+        {
+          "value": "Olivia",
+          "label": "Olivia"
+        },
+        {
+          "value": "Priya",
+          "label": "Priya"
+        },
+        {
+          "value": "Ronald",
+          "label": "Ronald"
+        },
+        {
+          "value": "Sarah",
+          "label": "Sarah"
+        },
+        {
+          "value": "Shaun",
+          "label": "Shaun"
+        },
+        {
+          "value": "Theodore",
+          "label": "Theodore"
+        },
+        {
+          "value": "Timothy",
+          "label": "Timothy"
+        },
+        {
+          "value": "Wendy",
+          "label": "Wendy"
+        },
+        {
+          "value": "Dominus",
+          "label": "Dominus"
+        },
+        {
+          "value": "Hana",
+          "label": "Hana"
+        },
+        {
+          "value": "Clive",
+          "label": "Clive"
+        },
+        {
+          "value": "Carter",
+          "label": "Carter"
+        },
+        {
+          "value": "Blake",
+          "label": "Blake"
+        },
+        {
+          "value": "Luna",
+          "label": "Luna"
+        },
+        {
+          "value": "Reed",
+          "label": "Reed"
+        },
+        {
+          "value": "Duncan",
+          "label": "Duncan"
+        },
+        {
+          "value": "Felix",
+          "label": "Felix"
+        },
+        {
+          "value": "Eleanor",
+          "label": "Eleanor"
+        },
+        {
+          "value": "Sophie",
+          "label": "Sophie"
+        },
+        {
+          "value": "Asuka",
+          "label": "Asuka"
+        },
+        {
+          "value": "Satoshi",
+          "label": "Satoshi"
+        },
+        {
+          "value": "Yichen",
+          "label": "Yichen"
+        },
+        {
+          "value": "Xiaoyin",
+          "label": "Xiaoyin"
+        },
+        {
+          "value": "Xinyi",
+          "label": "Xinyi"
+        },
+        {
+          "value": "Jing",
+          "label": "Jing"
+        },
+        {
+          "value": "Hyunwoo",
+          "label": "Hyunwoo"
+        },
+        {
+          "value": "Minji",
+          "label": "Minji"
+        },
+        {
+          "value": "Seojun",
+          "label": "Seojun"
+        },
+        {
+          "value": "Yoona",
+          "label": "Yoona"
+        },
+        {
+          "value": "Svetlana",
+          "label": "Svetlana"
+        },
+        {
+          "value": "Elena",
+          "label": "Elena"
+        },
+        {
+          "value": "Dmitry",
+          "label": "Dmitry"
+        },
+        {
+          "value": "Nikolai",
+          "label": "Nikolai"
+        },
+        {
+          "value": "Gianni",
+          "label": "Gianni"
+        },
+        {
+          "value": "Orietta",
+          "label": "Orietta"
+        },
+        {
+          "value": "Diego",
+          "label": "Diego"
+        },
+        {
+          "value": "Lupita",
+          "label": "Lupita"
+        },
+        {
+          "value": "Miguel",
+          "label": "Miguel"
+        },
+        {
+          "value": "Rafael",
+          "label": "Rafael"
+        },
+        {
+          "value": "Johanna",
+          "label": "Johanna"
+        },
+        {
+          "value": "Josef",
+          "label": "Josef"
+        },
+        {
+          "value": "Alain",
+          "label": "Alain"
+        },
+        {
+          "value": "Hélène",
+          "label": "Hélène"
+        },
+        {
+          "value": "Mathieu",
+          "label": "Mathieu"
+        },
+        {
+          "value": "Étienne",
+          "label": "Étienne"
+        },
+        {
+          "value": "Nour",
+          "label": "Nour"
+        },
+        {
+          "value": "Omar",
+          "label": "Omar"
+        },
+        {
+          "value": "Szymon",
+          "label": "Szymon"
+        },
+        {
+          "value": "Wojciech",
+          "label": "Wojciech"
+        },
+        {
+          "value": "Erik",
+          "label": "Erik"
+        },
+        {
+          "value": "Katrien",
+          "label": "Katrien"
+        },
+        {
+          "value": "Lennart",
+          "label": "Lennart"
+        },
+        {
+          "value": "Lore",
+          "label": "Lore"
+        },
+        {
+          "value": "Riya",
+          "label": "Riya"
+        },
+        {
+          "value": "Manoj",
+          "label": "Manoj"
+        },
+        {
+          "value": "Yael",
+          "label": "Yael"
+        },
+        {
+          "value": "Oren",
+          "label": "Oren"
+        }
+      ],
+      "default": "Loretta"
+    },
+    {
+      "type": "select",
+      "key": "speech_language",
+      "label": "Language",
+      "options": [
+        {
+          "value": "en",
+          "label": "en"
+        },
+        {
+          "value": "ja",
+          "label": "ja"
+        },
+        {
+          "value": "zh",
+          "label": "zh"
+        },
+        {
+          "value": "ko",
+          "label": "ko"
+        },
+        {
+          "value": "ru",
+          "label": "ru"
+        },
+        {
+          "value": "it",
+          "label": "it"
+        },
+        {
+          "value": "es",
+          "label": "es"
+        },
+        {
+          "value": "de",
+          "label": "de"
+        },
+        {
+          "value": "fr",
+          "label": "fr"
+        },
+        {
+          "value": "ar",
+          "label": "ar"
+        },
+        {
+          "value": "pl",
+          "label": "pl"
+        },
+        {
+          "value": "nl",
+          "label": "nl"
+        },
+        {
+          "value": "hi",
+          "label": "hi"
+        },
+        {
+          "value": "he",
+          "label": "he"
+        }
+      ]
+    },
+    {
+      "type": "number",
+      "key": "speech_speed",
+      "label": "Speed",
+      "min": 0.5,
+      "max": 1.5,
+      "step": 0.1,
+      "default": 1
+    },
+    {
+      "type": "number",
+      "key": "audioSettings_bitrate",
+      "label": "Bitrate",
+      "min": 8,
+      "integer": true
+    },
+    {
+      "type": "number",
+      "key": "audioSettings_channels",
+      "label": "Channels",
+      "min": 1,
+      "max": 2,
+      "integer": true,
+      "default": 2
+    },
+    {
+      "type": "number",
+      "key": "audioSettings_sampleRate",
+      "label": "Sample Rate",
+      "integer": true
+    }
+  ],
+  "outputMediaRequirements": {
+    "audio": "runware-url:audio"
+  },
+  "transport": {
+    "kind": "rest-sync",
+    "timeoutMs": 600000,
+    "request": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "audioInference",
+          "taskUUID": "f7d1a832-c989-411b-b78c-9f0b3496a8fb",
+          "model": "inworld:tts@2",
+          "speech": {
+            "text": "{{params.prompt}}",
+            "voice": "{{params.speech_voice}}",
+            "language": {
+              "$if": "{{params.speech_language}}",
+              "value": "{{params.speech_language}}"
+            },
+            "speed": "{{params.speech_speed}}"
+          },
+          "settings": {
+            "textNormalization": {
+              "$if": "{{params.settings_textNormalization}}",
+              "value": "{{params.settings_textNormalization}}"
+            }
+          },
+          "audioSettings": {
+            "bitrate": {
+              "$if": "{{params.audioSettings_bitrate}}",
+              "value": "{{params.audioSettings_bitrate}}"
+            },
+            "channels": "{{params.audioSettings_channels}}",
+            "sampleRate": {
+              "$if": "{{params.audioSettings_sampleRate}}",
+              "value": "{{params.audioSettings_sampleRate}}"
+            }
+          },
+          "numberResults": 1,
+          "outputType": "URL",
+          "outputFormat": "MP3"
+        }
+      ]
+    },
+    "outputs": {
+      "audio": "data.0.audioURL"
+    }
+  },
+  "version": 1
+}

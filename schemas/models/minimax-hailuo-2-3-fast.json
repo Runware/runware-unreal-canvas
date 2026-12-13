@@ -1,0 +1,9 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.minimax-hailuo-2-3-fast",
+  "displayName": "MiniMax Hailuo 2.3 Fast",
+  "category": "video-generator",
+  "capabilities": [
+    "img2video"
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "kind": "service",
+  "id": "runware.canvas.recraft-v4-styles-pro-route",
+  "modelId": "runware.canvas.recraft-v4-styles-pro",
+  "label": "Recraft V4 Styles Pro",
+  "category": "image-generator",
+  "mediaRequirements": {
+    "image": "data-url"
+  },
+  "maxImageSlots": 10,
+  "paramShape": {
+    "promptRequired": true,
+    "maxPromptLength": 10000
+  },
+  "capabilities": [
+    "img2img"
+  ],
+  "auth": "runware.canvas.key",
+  "provider": "runware.canvas.runware",
+  "params": [
+    {
+      "type": "number",
+      "key": "width",
+      "label": "Width",
+      "min": 1536,
+      "max": 3072,
+      "integer": true,
+      "default": 2048
+    },
+    {
+      "type": "number",
+      "key": "height",
+      "label": "Height",
+      "min": 1536,
+      "max": 3072,
+      "integer": true,
+      "default": 2048
+    },
+    {
+      "type": "select",
+      "key": "settings_styleMatch",
+      "label": "Style Match",
+      "options": [
+        {
+          "value": "precise",
+          "label": "Follows the style meticulously"
+        },
+        {
+          "value": "flexible",
+          "label": "Matches the general look of the style"
+        }
+      ],
+      "default": "precise"
+    }
+  ],
+  "outputMediaRequirements": {
+    "image": "runware-url:image"
+  },
+  "transport": {
+    "kind": "rest-sync",
+    "timeoutMs": 300000,
+    "request": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "imageInference",
+          "taskUUID": "7cc0d038-4206-4954-8328-2cc962a52a21",
+          "model": "recraft:v4@styles-pro",
+          "positivePrompt": "{{params.prompt}}",
+          "inputs": {
+            "referenceImages": "{{inputs.image}}"
+          },
+          "width": "{{params.width}}",
+          "height": "{{params.height}}",
+          "settings": {
+            "styleMatch": "{{params.settings_styleMatch}}"
+          },
+          "numberResults": 1,
+          "outputType": "URL",
+          "outputFormat": "PNG"
+        }
+      ]
+    },
+    "outputs": {
+      "image": "data.0.imageURL"
+    }
+  },
+  "version": 1
+}

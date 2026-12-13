@@ -1,0 +1,10 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.runway-gen-4-5",
+  "displayName": "Runway Gen-4.5",
+  "category": "video-generator",
+  "capabilities": [
+    "txt2video",
+    "img2video"
+  ]
+}

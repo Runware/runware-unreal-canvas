@@ -1,0 +1,9 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.recraft-v4-1-flash",
+  "displayName": "Recraft V4.1 Flash v2",
+  "category": "image-generator",
+  "capabilities": [
+    "txt2img"
+  ]
+}

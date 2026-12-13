@@ -1,0 +1,10 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.xai-grok-imagine-image",
+  "displayName": "Grok Imagine Image",
+  "category": "image-generator",
+  "capabilities": [
+    "txt2img",
+    "img2img"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.sourceful-riverflow-2-5-fast",
+  "displayName": "Riverflow 2.5 Fast",
+  "category": "image-generator",
+  "capabilities": [
+    "txt2img",
+    "img2img"
+  ]
+}

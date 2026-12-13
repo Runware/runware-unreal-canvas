@@ -1,0 +1,10 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.klingai-image-o3",
+  "displayName": "Kling IMAGE O3",
+  "category": "image-generator",
+  "capabilities": [
+    "txt2img",
+    "img2img"
+  ]
+}

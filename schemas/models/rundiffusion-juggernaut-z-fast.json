@@ -1,0 +1,10 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.rundiffusion-juggernaut-z-fast",
+  "displayName": "Juggernaut Z Fast",
+  "category": "image-generator",
+  "capabilities": [
+    "txt2img",
+    "img2img"
+  ]
+}

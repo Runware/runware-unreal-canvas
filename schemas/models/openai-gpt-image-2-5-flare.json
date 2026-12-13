@@ -1,0 +1,10 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.openai-gpt-image-2-5-flare",
+  "displayName": "GPT-Image-2.5 Flare",
+  "category": "image-generator",
+  "capabilities": [
+    "txt2img",
+    "img2img"
+  ]
+}

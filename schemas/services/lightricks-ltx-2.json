@@ -1,0 +1,204 @@
+{
+  "kind": "service",
+  "id": "runware.canvas.lightricks-ltx-2-route",
+  "modelId": "runware.canvas.lightricks-ltx-2",
+  "label": "LTX-2",
+  "category": "video-generator",
+  "pins": [
+    {
+      "id": "start_frame",
+      "label": "First Frame",
+      "dataType": "image",
+      "semantic": "start_frame"
+    }
+  ],
+  "mediaRequirements": {
+    "start_frame": "data-url"
+  },
+  "paramShape": {
+    "promptRequired": true
+  },
+  "capabilities": [
+    "txt2video",
+    "img2video"
+  ],
+  "defaultCapability": "txt2video",
+  "capabilitySelector": {
+    "kind": "fieldPresence",
+    "rules": [
+      {
+        "anyOf": [
+          "start_frame"
+        ],
+        "use": "img2video"
+      }
+    ]
+  },
+  "durations": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19"
+  ],
+  "supportsLoop": false,
+  "supportsAudio": false,
+  "auth": "runware.canvas.key",
+  "provider": "runware.canvas.runware",
+  "params": [
+    {
+      "type": "negativePrompt",
+      "key": "negativePrompt"
+    },
+    {
+      "type": "number",
+      "key": "width",
+      "label": "Width",
+      "integer": true,
+      "default": 1024,
+      "min": 128,
+      "max": 2048,
+      "step": 64
+    },
+    {
+      "type": "number",
+      "key": "height",
+      "label": "Height",
+      "integer": true,
+      "default": 576,
+      "min": 128,
+      "max": 2048,
+      "step": 64
+    },
+    {
+      "type": "number",
+      "key": "fps",
+      "label": "FPS",
+      "min": 1,
+      "max": 120,
+      "integer": true,
+      "default": 25
+    },
+    {
+      "type": "number",
+      "key": "steps",
+      "label": "Steps",
+      "min": 1,
+      "max": 100,
+      "integer": true,
+      "default": 40
+    },
+    {
+      "type": "number",
+      "key": "CFGScale",
+      "label": "CFG Scale",
+      "min": 1,
+      "max": 20,
+      "step": 0.01,
+      "default": 4
+    },
+    {
+      "type": "toggle",
+      "key": "settings_enhancePrompt",
+      "label": "Enhance Prompt",
+      "default": true
+    }
+  ],
+  "outputMediaRequirements": {
+    "video": "runware-url:video"
+  },
+  "transport": {
+    "kind": "rest-sync",
+    "timeoutMs": 1200000,
+    "request": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "videoInference",
+          "taskUUID": "61423729-55a3-4a8f-aac5-97cc1b98427e",
+          "model": "lightricks:ltx@2",
+          "deliveryMethod": "sync",
+          "positivePrompt": "{{params.prompt}}",
+          "negativePrompt": {
+            "$if": "{{params.negativePrompt}}",
+            "value": "{{params.negativePrompt}}"
+          },
+          "width": "{{params.width}}",
+          "height": "{{params.height}}",
+          "duration": "{{params.duration}}",
+          "fps": "{{params.fps}}",
+          "steps": "{{params.steps}}",
+          "CFGScale": "{{params.CFGScale}}",
+          "settings": {
+            "enhancePrompt": "{{params.settings_enhancePrompt}}"
+          },
+          "numberResults": 1,
+          "outputType": "URL",
+          "outputFormat": "MP4"
+        }
+      ],
+      "variants": {
+        "img2video": {
+          "body": [
+            {
+              "taskType": "videoInference",
+              "taskUUID": "61423729-55a3-4a8f-aac5-97cc1b98427e",
+              "model": "lightricks:ltx@2",
+              "deliveryMethod": "sync",
+              "positivePrompt": "{{params.prompt}}",
+              "negativePrompt": {
+                "$if": "{{params.negativePrompt}}",
+                "value": "{{params.negativePrompt}}"
+              },
+              "inputs": {
+                "frameImages": {
+                  "$if": "{{inputs.start_frame}}",
+                  "value": [
+                    {
+                      "image": "{{inputs.start_frame}}",
+                      "frame": "first"
+                    }
+                  ]
+                }
+              },
+              "width": "{{params.width}}",
+              "height": "{{params.height}}",
+              "duration": "{{params.duration}}",
+              "fps": "{{params.fps}}",
+              "steps": "{{params.steps}}",
+              "CFGScale": "{{params.CFGScale}}",
+              "settings": {
+                "enhancePrompt": "{{params.settings_enhancePrompt}}"
+              },
+              "numberResults": 1,
+              "outputType": "URL",
+              "outputFormat": "MP4"
+            }
+          ]
+        }
+      }
+    },
+    "outputs": {
+      "video": "data.0.videoURL"
+    }
+  },
+  "version": 1
+}

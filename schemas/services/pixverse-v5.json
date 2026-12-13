@@ -1,0 +1,178 @@
+{
+  "kind": "service",
+  "id": "runware.canvas.pixverse-v5-route",
+  "modelId": "runware.canvas.pixverse-v5",
+  "label": "PixVerse V5",
+  "category": "video-generator",
+  "pins": [
+    {
+      "id": "start_frame",
+      "label": "First Frame",
+      "dataType": "image",
+      "semantic": "start_frame"
+    }
+  ],
+  "mediaRequirements": {
+    "start_frame": "data-url"
+  },
+  "paramShape": {
+    "promptRequired": true,
+    "maxPromptLength": 2048
+  },
+  "capabilities": [
+    "txt2video",
+    "img2video"
+  ],
+  "defaultCapability": "txt2video",
+  "capabilitySelector": {
+    "kind": "fieldPresence",
+    "rules": [
+      {
+        "anyOf": [
+          "start_frame"
+        ],
+        "use": "img2video"
+      }
+    ]
+  },
+  "durations": [
+    "5",
+    "8"
+  ],
+  "supportsLoop": false,
+  "supportsAudio": false,
+  "auth": "runware.canvas.key",
+  "provider": "runware.canvas.runware",
+  "params": [
+    {
+      "type": "negativePrompt",
+      "key": "negativePrompt"
+    },
+    {
+      "type": "number",
+      "key": "width",
+      "label": "Width",
+      "min": 360,
+      "max": 1920,
+      "integer": true,
+      "default": 1280
+    },
+    {
+      "type": "number",
+      "key": "height",
+      "label": "Height",
+      "min": 360,
+      "max": 1920,
+      "integer": true,
+      "default": 720
+    },
+    {
+      "type": "select",
+      "key": "resolutionTier",
+      "label": "Resolution",
+      "options": [
+        {
+          "value": "360p",
+          "label": "360p"
+        },
+        {
+          "value": "540p",
+          "label": "540p"
+        },
+        {
+          "value": "720p",
+          "label": "720p"
+        },
+        {
+          "value": "1080p",
+          "label": "1080p"
+        }
+      ]
+    },
+    {
+      "type": "seed",
+      "key": "seed"
+    }
+  ],
+  "outputMediaRequirements": {
+    "video": "runware-url:video"
+  },
+  "transport": {
+    "kind": "rest-sync",
+    "timeoutMs": 1200000,
+    "request": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "videoInference",
+          "taskUUID": "2626183b-7478-4668-a523-0d7f11dcdcf3",
+          "model": "pixverse:1@5",
+          "deliveryMethod": "sync",
+          "positivePrompt": "{{params.prompt}}",
+          "negativePrompt": {
+            "$if": "{{params.negativePrompt}}",
+            "value": "{{params.negativePrompt}}"
+          },
+          "width": "{{params.width}}",
+          "height": "{{params.height}}",
+          "resolution": {
+            "$if": "{{params.resolutionTier}}",
+            "value": "{{params.resolutionTier}}"
+          },
+          "duration": "{{params.duration}}",
+          "seed": {
+            "$if": "{{params.seed}}",
+            "value": "{{params.seed}}"
+          },
+          "numberResults": 1,
+          "outputType": "URL",
+          "outputFormat": "MP4"
+        }
+      ],
+      "variants": {
+        "img2video": {
+          "body": [
+            {
+              "taskType": "videoInference",
+              "taskUUID": "2626183b-7478-4668-a523-0d7f11dcdcf3",
+              "model": "pixverse:1@5",
+              "deliveryMethod": "sync",
+              "positivePrompt": "{{params.prompt}}",
+              "negativePrompt": {
+                "$if": "{{params.negativePrompt}}",
+                "value": "{{params.negativePrompt}}"
+              },
+              "inputs": {
+                "frameImages": {
+                  "$if": "{{inputs.start_frame}}",
+                  "value": [
+                    {
+                      "image": "{{inputs.start_frame}}",
+                      "frame": "first"
+                    }
+                  ]
+                }
+              },
+              "duration": "{{params.duration}}",
+              "seed": {
+                "$if": "{{params.seed}}",
+                "value": "{{params.seed}}"
+              },
+              "numberResults": 1,
+              "outputType": "URL",
+              "outputFormat": "MP4"
+            }
+          ]
+        }
+      }
+    },
+    "outputs": {
+      "video": "data.0.videoURL"
+    }
+  },
+  "version": 1
+}

@@ -1,0 +1,10 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.bytedance-seedream-5-0-flash",
+  "displayName": "Seedream 5.0 Flash",
+  "category": "image-generator",
+  "capabilities": [
+    "txt2img",
+    "img2img"
+  ]
+}

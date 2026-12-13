@@ -1,0 +1,10 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.heygen-video-agent",
+  "displayName": "HeyGen Video Agent",
+  "category": "video-generator",
+  "capabilities": [
+    "txt2video",
+    "img2video"
+  ]
+}

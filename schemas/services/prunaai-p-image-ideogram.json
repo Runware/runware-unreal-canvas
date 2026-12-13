@@ -1,0 +1,112 @@
+{
+  "kind": "service",
+  "id": "runware.canvas.prunaai-p-image-ideogram-route",
+  "modelId": "runware.canvas.prunaai-p-image-ideogram",
+  "label": "P-Image-Ideogram",
+  "category": "image-generator",
+  "maxImageSlots": 0,
+  "paramShape": {
+    "promptRequired": true,
+    "maxPromptLength": 7000
+  },
+  "capabilities": [
+    "txt2img"
+  ],
+  "auth": "runware.canvas.key",
+  "provider": "runware.canvas.runware",
+  "params": [
+    {
+      "type": "number",
+      "key": "width",
+      "label": "Width",
+      "integer": true,
+      "default": 1024,
+      "min": 64,
+      "max": 2560,
+      "step": 16
+    },
+    {
+      "type": "number",
+      "key": "height",
+      "label": "Height",
+      "integer": true,
+      "default": 1024,
+      "min": 64,
+      "max": 2560,
+      "step": 16
+    },
+    {
+      "type": "toggle",
+      "key": "settings_enhancePrompt",
+      "label": "Enhance Prompt",
+      "default": true
+    },
+    {
+      "type": "select",
+      "key": "settings_thinkingLevel",
+      "label": "Thinking Level",
+      "options": [
+        {
+          "value": "very low",
+          "label": "very low"
+        },
+        {
+          "value": "low",
+          "label": "low"
+        },
+        {
+          "value": "medium",
+          "label": "medium"
+        },
+        {
+          "value": "high",
+          "label": "high"
+        }
+      ],
+      "default": "high"
+    },
+    {
+      "type": "seed",
+      "key": "seed"
+    }
+  ],
+  "outputMediaRequirements": {
+    "image": "runware-url:image"
+  },
+  "transport": {
+    "kind": "rest-sync",
+    "timeoutMs": 300000,
+    "request": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "imageInference",
+          "taskUUID": "eadea9a9-9fc1-41cb-9e9c-1529a5615887",
+          "model": "prunaai:p-image@ideogram",
+          "positivePrompt": "{{params.prompt}}",
+          "width": "{{params.width}}",
+          "height": "{{params.height}}",
+          "settings": {
+            "enhancePrompt": "{{params.settings_enhancePrompt}}",
+            "thinkingLevel": "{{params.settings_thinkingLevel}}"
+          },
+          "seed": {
+            "$if": "{{params.seed}}",
+            "value": "{{params.seed}}"
+          },
+          "numberResults": 1,
+          "outputType": "URL",
+          "outputFormat": "PNG"
+        }
+      ]
+    },
+    "outputs": {
+      "image": "data.0.imageURL"
+    }
+  },
+  "version": 1
+}

@@ -1,0 +1,10 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.vidu-q2-pro",
+  "displayName": "Vidu Q2 Pro",
+  "category": "video-generator",
+  "capabilities": [
+    "img2video",
+    "vid2vid"
+  ]
+}

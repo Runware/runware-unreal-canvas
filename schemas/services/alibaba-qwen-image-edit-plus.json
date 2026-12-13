@@ -1,0 +1,434 @@
+{
+  "kind": "service",
+  "id": "runware.canvas.alibaba-qwen-image-edit-plus-route",
+  "modelId": "runware.canvas.alibaba-qwen-image-edit-plus",
+  "label": "Qwen-Image-Edit-Plus",
+  "category": "image-generator",
+  "mediaRequirements": {
+    "image": "data-url"
+  },
+  "maxImageSlots": 3,
+  "paramShape": {
+    "promptRequired": true,
+    "maxPromptLength": 32000
+  },
+  "capabilities": [
+    "img2img"
+  ],
+  "auth": "runware.canvas.key",
+  "provider": "runware.canvas.runware",
+  "params": [
+    {
+      "type": "negativePrompt",
+      "key": "negativePrompt"
+    },
+    {
+      "type": "number",
+      "key": "width",
+      "label": "Width",
+      "integer": true,
+      "default": 1024,
+      "min": 512,
+      "max": 2048
+    },
+    {
+      "type": "number",
+      "key": "height",
+      "label": "Height",
+      "integer": true,
+      "default": 1024,
+      "min": 512,
+      "max": 2048
+    },
+    {
+      "type": "number",
+      "key": "steps",
+      "label": "Steps",
+      "min": 5,
+      "max": 50,
+      "integer": true,
+      "default": 20
+    },
+    {
+      "type": "select",
+      "key": "scheduler",
+      "label": "Scheduler",
+      "options": [
+        {
+          "value": "DDIM",
+          "label": "DDIM"
+        },
+        {
+          "value": "DDIMScheduler",
+          "label": "DDIMScheduler"
+        },
+        {
+          "value": "DDPMScheduler",
+          "label": "DDPMScheduler"
+        },
+        {
+          "value": "DEISMultistepScheduler",
+          "label": "DEISMultistepScheduler"
+        },
+        {
+          "value": "Default",
+          "label": "Default"
+        },
+        {
+          "value": "DPM++",
+          "label": "DPM++"
+        },
+        {
+          "value": "DPM++ 2M",
+          "label": "DPM++ 2M"
+        },
+        {
+          "value": "DPM++ 2M Beta",
+          "label": "DPM++ 2M Beta"
+        },
+        {
+          "value": "DPM++ 2M Exponential",
+          "label": "DPM++ 2M Exponential"
+        },
+        {
+          "value": "DPM++ 2M Karras",
+          "label": "DPM++ 2M Karras"
+        },
+        {
+          "value": "DPM++ 2M SDE",
+          "label": "DPM++ 2M SDE"
+        },
+        {
+          "value": "DPM++ 2M SDE Beta",
+          "label": "DPM++ 2M SDE Beta"
+        },
+        {
+          "value": "DPM++ 2M SDE Exponential",
+          "label": "DPM++ 2M SDE Exponential"
+        },
+        {
+          "value": "DPM++ 2M SDE Karras",
+          "label": "DPM++ 2M SDE Karras"
+        },
+        {
+          "value": "DPM++ 2M SDE Uniform",
+          "label": "DPM++ 2M SDE Uniform"
+        },
+        {
+          "value": "DPM++ 2M Uniform",
+          "label": "DPM++ 2M Uniform"
+        },
+        {
+          "value": "DPM++ 3M",
+          "label": "DPM++ 3M"
+        },
+        {
+          "value": "DPM++ 3M Beta",
+          "label": "DPM++ 3M Beta"
+        },
+        {
+          "value": "DPM++ 3M Exponential",
+          "label": "DPM++ 3M Exponential"
+        },
+        {
+          "value": "DPM++ 3M Karras",
+          "label": "DPM++ 3M Karras"
+        },
+        {
+          "value": "DPM++ 3M SDE Uniform",
+          "label": "DPM++ 3M SDE Uniform"
+        },
+        {
+          "value": "DPM++ 3M Uniform",
+          "label": "DPM++ 3M Uniform"
+        },
+        {
+          "value": "DPM++ Beta",
+          "label": "DPM++ Beta"
+        },
+        {
+          "value": "DPM++ Exponential",
+          "label": "DPM++ Exponential"
+        },
+        {
+          "value": "DPM++ Karras",
+          "label": "DPM++ Karras"
+        },
+        {
+          "value": "DPM++ SDE",
+          "label": "DPM++ SDE"
+        },
+        {
+          "value": "DPM++ SDE Beta",
+          "label": "DPM++ SDE Beta"
+        },
+        {
+          "value": "DPM++ SDE Exponential",
+          "label": "DPM++ SDE Exponential"
+        },
+        {
+          "value": "DPM++ SDE Karras",
+          "label": "DPM++ SDE Karras"
+        },
+        {
+          "value": "DPM++ Uniform",
+          "label": "DPM++ Uniform"
+        },
+        {
+          "value": "DPM++ Uniform Beta",
+          "label": "DPM++ Uniform Beta"
+        },
+        {
+          "value": "DPM++ Uniform Exponential",
+          "label": "DPM++ Uniform Exponential"
+        },
+        {
+          "value": "DPM++ Uniform Karras",
+          "label": "DPM++ Uniform Karras"
+        },
+        {
+          "value": "DPMSolverMultistepInverse",
+          "label": "DPMSolverMultistepInverse"
+        },
+        {
+          "value": "DPMSolverMultistepScheduler",
+          "label": "DPMSolverMultistepScheduler"
+        },
+        {
+          "value": "DPMSolverSinglestepScheduler",
+          "label": "DPMSolverSinglestepScheduler"
+        },
+        {
+          "value": "EDMDPMSolverMultistepScheduler",
+          "label": "EDMDPMSolverMultistepScheduler"
+        },
+        {
+          "value": "EDMEulerScheduler",
+          "label": "EDMEulerScheduler"
+        },
+        {
+          "value": "Euler",
+          "label": "Euler"
+        },
+        {
+          "value": "Euler a",
+          "label": "Euler a"
+        },
+        {
+          "value": "Euler Beta",
+          "label": "Euler Beta"
+        },
+        {
+          "value": "Euler Exponential",
+          "label": "Euler Exponential"
+        },
+        {
+          "value": "Euler Karras",
+          "label": "Euler Karras"
+        },
+        {
+          "value": "EulerAncestralDiscreteScheduler",
+          "label": "EulerAncestralDiscreteScheduler"
+        },
+        {
+          "value": "EulerDiscreteScheduler",
+          "label": "EulerDiscreteScheduler"
+        },
+        {
+          "value": "FlowMatchEulerDiscreteScheduler",
+          "label": "FlowMatchEulerDiscreteScheduler"
+        },
+        {
+          "value": "Heun",
+          "label": "Heun"
+        },
+        {
+          "value": "HeunDiscreteScheduler",
+          "label": "HeunDiscreteScheduler"
+        },
+        {
+          "value": "Heun Karras",
+          "label": "Heun Karras"
+        },
+        {
+          "value": "IPNDMScheduler",
+          "label": "IPNDMScheduler"
+        },
+        {
+          "value": "IPNDM Uniform",
+          "label": "IPNDM Uniform"
+        },
+        {
+          "value": "IPNDM Uniform Beta",
+          "label": "IPNDM Uniform Beta"
+        },
+        {
+          "value": "IPNDM Uniform Exponential",
+          "label": "IPNDM Uniform Exponential"
+        },
+        {
+          "value": "IPNDM Uniform Karras",
+          "label": "IPNDM Uniform Karras"
+        },
+        {
+          "value": "KDPM2AncestralDiscreteScheduler",
+          "label": "KDPM2AncestralDiscreteScheduler"
+        },
+        {
+          "value": "KDPM2DiscreteScheduler",
+          "label": "KDPM2DiscreteScheduler"
+        },
+        {
+          "value": "LCM",
+          "label": "LCM"
+        },
+        {
+          "value": "LCMScheduler",
+          "label": "LCMScheduler"
+        },
+        {
+          "value": "LMS",
+          "label": "LMS"
+        },
+        {
+          "value": "LMSDiscreteScheduler",
+          "label": "LMSDiscreteScheduler"
+        },
+        {
+          "value": "LMS Karras",
+          "label": "LMS Karras"
+        },
+        {
+          "value": "PNDMScheduler",
+          "label": "PNDMScheduler"
+        },
+        {
+          "value": "TCDScheduler",
+          "label": "TCDScheduler"
+        },
+        {
+          "value": "UniPC",
+          "label": "UniPC"
+        },
+        {
+          "value": "UniPC 2M",
+          "label": "UniPC 2M"
+        },
+        {
+          "value": "UniPC 2M Karras",
+          "label": "UniPC 2M Karras"
+        },
+        {
+          "value": "UniPC 2M Uniform",
+          "label": "UniPC 2M Uniform"
+        },
+        {
+          "value": "UniPC 3M",
+          "label": "UniPC 3M"
+        },
+        {
+          "value": "UniPC 3M Karras",
+          "label": "UniPC 3M Karras"
+        },
+        {
+          "value": "UniPC 3M Uniform",
+          "label": "UniPC 3M Uniform"
+        },
+        {
+          "value": "UniPC Karras",
+          "label": "UniPC Karras"
+        },
+        {
+          "value": "UniPC Uniform",
+          "label": "UniPC Uniform"
+        },
+        {
+          "value": "UniPC Uniform Beta",
+          "label": "UniPC Uniform Beta"
+        },
+        {
+          "value": "UniPC Uniform Exponential",
+          "label": "UniPC Uniform Exponential"
+        },
+        {
+          "value": "UniPC Uniform Karras",
+          "label": "UniPC Uniform Karras"
+        }
+      ]
+    },
+    {
+      "type": "number",
+      "key": "CFGScale",
+      "label": "CFG Scale",
+      "min": 1,
+      "max": 20,
+      "step": 0.01
+    },
+    {
+      "type": "number",
+      "key": "settings_trueCFGScale",
+      "label": "True CFG Scale"
+    },
+    {
+      "type": "seed",
+      "key": "seed"
+    }
+  ],
+  "outputMediaRequirements": {
+    "image": "runware-url:image"
+  },
+  "transport": {
+    "kind": "rest-sync",
+    "timeoutMs": 300000,
+    "request": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "imageInference",
+          "taskUUID": "b6704164-dd06-4c1b-a48d-1402136a72c7",
+          "model": "runware:108@22",
+          "positivePrompt": "{{params.prompt}}",
+          "negativePrompt": {
+            "$if": "{{params.negativePrompt}}",
+            "value": "{{params.negativePrompt}}"
+          },
+          "inputs": {
+            "referenceImages": "{{inputs.image}}"
+          },
+          "width": "{{params.width}}",
+          "height": "{{params.height}}",
+          "steps": "{{params.steps}}",
+          "scheduler": {
+            "$if": "{{params.scheduler}}",
+            "value": "{{params.scheduler}}"
+          },
+          "CFGScale": {
+            "$if": "{{params.CFGScale}}",
+            "value": "{{params.CFGScale}}"
+          },
+          "settings": {
+            "trueCFGScale": {
+              "$if": "{{params.settings_trueCFGScale}}",
+              "value": "{{params.settings_trueCFGScale}}"
+            }
+          },
+          "seed": {
+            "$if": "{{params.seed}}",
+            "value": "{{params.seed}}"
+          },
+          "numberResults": 1,
+          "outputType": "URL",
+          "outputFormat": "PNG"
+        }
+      ]
+    },
+    "outputs": {
+      "image": "data.0.imageURL"
+    }
+  },
+  "version": 1
+}

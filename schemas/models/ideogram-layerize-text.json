@@ -1,0 +1,9 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.ideogram-layerize-text",
+  "displayName": "Ideogram Layerize Text",
+  "category": "image-generator",
+  "capabilities": [
+    "img2img"
+  ]
+}

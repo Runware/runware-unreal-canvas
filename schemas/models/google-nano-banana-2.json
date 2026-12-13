@@ -1,0 +1,10 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.google-nano-banana-2",
+  "displayName": "Nano Banana 2",
+  "category": "image-generator",
+  "capabilities": [
+    "txt2img",
+    "img2img"
+  ]
+}

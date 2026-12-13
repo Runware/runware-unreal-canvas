@@ -1,0 +1,10 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.minimax-m3",
+  "displayName": "MiniMax M3",
+  "category": "text-generator",
+  "capabilities": [
+    "txt2text",
+    "img2text"
+  ]
+}

@@ -1,0 +1,206 @@
+{
+  "kind": "service",
+  "id": "runware.canvas.openai-gpt-image-2-6-flare-route",
+  "modelId": "runware.canvas.openai-gpt-image-2-6-flare",
+  "label": "GPT-Image-2.6 Flare",
+  "category": "image-generator",
+  "mediaRequirements": {
+    "image": "data-url"
+  },
+  "maxImageSlots": 16,
+  "paramShape": {
+    "promptRequired": true,
+    "maxPromptLength": 32000
+  },
+  "capabilities": [
+    "txt2img",
+    "img2img"
+  ],
+  "defaultCapability": "txt2img",
+  "capabilitySelector": {
+    "kind": "fieldPresence",
+    "rules": [
+      {
+        "anyOf": [
+          "image"
+        ],
+        "use": "img2img"
+      }
+    ]
+  },
+  "auth": "runware.canvas.key",
+  "provider": "runware.canvas.runware",
+  "params": [
+    {
+      "type": "number",
+      "key": "width",
+      "label": "Width",
+      "integer": true,
+      "default": 1024,
+      "min": 16,
+      "max": 3840,
+      "step": 16
+    },
+    {
+      "type": "number",
+      "key": "height",
+      "label": "Height",
+      "integer": true,
+      "default": 1024,
+      "min": 16,
+      "max": 3840,
+      "step": 16
+    },
+    {
+      "type": "select",
+      "key": "settings_background",
+      "label": "Background",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Automatically determines the most appropriate background based on content"
+        },
+        {
+          "value": "opaque",
+          "label": "Solid background, no transparency"
+        },
+        {
+          "value": "transparent",
+          "label": "Transparent background areas where applicable"
+        }
+      ],
+      "default": "auto"
+    },
+    {
+      "type": "select",
+      "key": "settings_moderation",
+      "label": "Moderation",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Standard filtering that limits creating certain categories of potentially age-inappropriate content"
+        },
+        {
+          "value": "low",
+          "label": "Less restrictive filtering"
+        }
+      ],
+      "default": "auto"
+    },
+    {
+      "type": "select",
+      "key": "settings_quality",
+      "label": "Quality",
+      "options": [
+        {
+          "value": "auto",
+          "label": "auto"
+        },
+        {
+          "value": "max",
+          "label": "max"
+        },
+        {
+          "value": "xhigh",
+          "label": "xhigh"
+        },
+        {
+          "value": "high",
+          "label": "high"
+        },
+        {
+          "value": "medium",
+          "label": "medium"
+        },
+        {
+          "value": "low",
+          "label": "low"
+        }
+      ],
+      "default": "auto"
+    },
+    {
+      "type": "select",
+      "key": "settings_thinkingLevel",
+      "label": "Thinking Level",
+      "options": [
+        {
+          "value": "low",
+          "label": "low"
+        },
+        {
+          "value": "medium",
+          "label": "medium"
+        },
+        {
+          "value": "high",
+          "label": "high"
+        }
+      ],
+      "default": "high"
+    }
+  ],
+  "outputMediaRequirements": {
+    "image": "runware-url:image"
+  },
+  "transport": {
+    "kind": "rest-sync",
+    "timeoutMs": 300000,
+    "request": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "imageInference",
+          "taskUUID": "b73f0a44-390b-43e9-9cc7-d795dae94f46",
+          "model": "openai:gpt-image@2.6-flare",
+          "positivePrompt": "{{params.prompt}}",
+          "width": "{{params.width}}",
+          "height": "{{params.height}}",
+          "settings": {
+            "background": "{{params.settings_background}}",
+            "moderation": "{{params.settings_moderation}}",
+            "quality": "{{params.settings_quality}}",
+            "thinkingLevel": "{{params.settings_thinkingLevel}}"
+          },
+          "numberResults": 1,
+          "outputType": "URL",
+          "outputFormat": "PNG"
+        }
+      ],
+      "variants": {
+        "img2img": {
+          "body": [
+            {
+              "taskType": "imageInference",
+              "taskUUID": "b73f0a44-390b-43e9-9cc7-d795dae94f46",
+              "model": "openai:gpt-image@2.6-flare",
+              "positivePrompt": "{{params.prompt}}",
+              "inputs": {
+                "referenceImages": "{{inputs.image}}"
+              },
+              "width": "{{params.width}}",
+              "height": "{{params.height}}",
+              "settings": {
+                "background": "{{params.settings_background}}",
+                "moderation": "{{params.settings_moderation}}",
+                "quality": "{{params.settings_quality}}",
+                "thinkingLevel": "{{params.settings_thinkingLevel}}"
+              },
+              "numberResults": 1,
+              "outputType": "URL",
+              "outputFormat": "PNG"
+            }
+          ]
+        }
+      }
+    },
+    "outputs": {
+      "image": "data.0.imageURL"
+    }
+  },
+  "version": 1
+}

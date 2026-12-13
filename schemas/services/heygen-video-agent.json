@@ -1,0 +1,159 @@
+{
+  "kind": "service",
+  "id": "runware.canvas.heygen-video-agent-route",
+  "modelId": "runware.canvas.heygen-video-agent",
+  "label": "HeyGen Video Agent",
+  "category": "video-generator",
+  "pins": [
+    {
+      "id": "start_frame",
+      "label": "First Frame",
+      "dataType": "image",
+      "semantic": "start_frame"
+    }
+  ],
+  "mediaRequirements": {
+    "start_frame": "data-url"
+  },
+  "paramShape": {
+    "promptRequired": true,
+    "maxPromptLength": 10000
+  },
+  "capabilities": [
+    "txt2video",
+    "img2video"
+  ],
+  "defaultCapability": "txt2video",
+  "capabilitySelector": {
+    "kind": "fieldPresence",
+    "rules": [
+      {
+        "anyOf": [
+          "start_frame"
+        ],
+        "use": "img2video"
+      }
+    ]
+  },
+  "durations": [
+    "5",
+    "13",
+    "21",
+    "29",
+    "37",
+    "45",
+    "53",
+    "61",
+    "69",
+    "77",
+    "85",
+    "93",
+    "101",
+    "109",
+    "117",
+    "125",
+    "133",
+    "141",
+    "149",
+    "157",
+    "165",
+    "173",
+    "181",
+    "189",
+    "197",
+    "205",
+    "213",
+    "221",
+    "229",
+    "237",
+    "245",
+    "253",
+    "261",
+    "269",
+    "277",
+    "285",
+    "293"
+  ],
+  "supportsLoop": false,
+  "supportsAudio": false,
+  "auth": "runware.canvas.key",
+  "provider": "runware.canvas.runware",
+  "params": [
+    {
+      "type": "number",
+      "key": "width",
+      "label": "Width",
+      "min": 720,
+      "max": 1280,
+      "integer": true,
+      "default": 1280
+    },
+    {
+      "type": "number",
+      "key": "height",
+      "label": "Height",
+      "min": 720,
+      "max": 1280,
+      "integer": true,
+      "default": 720
+    }
+  ],
+  "outputMediaRequirements": {
+    "video": "runware-url:video"
+  },
+  "transport": {
+    "kind": "rest-sync",
+    "timeoutMs": 1200000,
+    "request": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "videoInference",
+          "taskUUID": "b0704043-6f56-49ec-9e47-2b7384560e04",
+          "model": "heygen:video-agent@0",
+          "deliveryMethod": "sync",
+          "positivePrompt": "{{params.prompt}}",
+          "width": "{{params.width}}",
+          "height": "{{params.height}}",
+          "duration": "{{params.duration}}",
+          "numberResults": 1,
+          "outputType": "URL",
+          "outputFormat": "MP4"
+        }
+      ],
+      "variants": {
+        "img2video": {
+          "body": [
+            {
+              "taskType": "videoInference",
+              "taskUUID": "b0704043-6f56-49ec-9e47-2b7384560e04",
+              "model": "heygen:video-agent@0",
+              "deliveryMethod": "sync",
+              "positivePrompt": "{{params.prompt}}",
+              "inputs": {
+                "image": {
+                  "$if": "{{inputs.start_frame}}",
+                  "value": "{{inputs.start_frame}}"
+                }
+              },
+              "width": "{{params.width}}",
+              "height": "{{params.height}}",
+              "duration": "{{params.duration}}",
+              "numberResults": 1,
+              "outputType": "URL",
+              "outputFormat": "MP4"
+            }
+          ]
+        }
+      }
+    },
+    "outputs": {
+      "video": "data.0.videoURL"
+    }
+  },
+  "version": 1
+}

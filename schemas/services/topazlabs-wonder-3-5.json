@@ -1,0 +1,88 @@
+{
+  "kind": "service",
+  "id": "runware.canvas.topazlabs-wonder-3-5-route",
+  "modelId": "runware.canvas.topazlabs-wonder-3-5",
+  "label": "Topaz Labs Wonder 3.5",
+  "category": "image-upscaler",
+  "mediaRequirements": {
+    "image": "data-url"
+  },
+  "imageSlots": [
+    {
+      "key": "image",
+      "label": "Image",
+      "required": true
+    }
+  ],
+  "maxImageSlots": 1,
+  "capabilities": [
+    "img2img"
+  ],
+  "auth": "runware.canvas.key",
+  "provider": "runware.canvas.runware",
+  "params": [
+    {
+      "type": "number",
+      "key": "upscaleFactor",
+      "label": "Upscale Factor",
+      "min": 2,
+      "max": 6,
+      "integer": true,
+      "default": 2
+    },
+    {
+      "type": "select",
+      "key": "settings_enhancementStrength",
+      "label": "Enhancement Strength",
+      "options": [
+        {
+          "value": "low",
+          "label": "low"
+        },
+        {
+          "value": "medium",
+          "label": "medium"
+        },
+        {
+          "value": "high",
+          "label": "high"
+        }
+      ],
+      "default": "high"
+    }
+  ],
+  "outputMediaRequirements": {
+    "image": "runware-url:image"
+  },
+  "transport": {
+    "kind": "rest-sync",
+    "timeoutMs": 300000,
+    "request": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "upscale",
+          "taskUUID": "c5e45b45-972b-4487-a1cd-a8157e24b6e2",
+          "model": "topazlabs:wonder@3.5",
+          "inputs": {
+            "image": "{{inputs.image.0}}"
+          },
+          "upscaleFactor": "{{params.upscaleFactor}}",
+          "settings": {
+            "enhancementStrength": "{{params.settings_enhancementStrength}}"
+          },
+          "outputType": "URL",
+          "outputFormat": "PNG"
+        }
+      ]
+    },
+    "outputs": {
+      "image": "data.0.imageURL"
+    }
+  },
+  "version": 1
+}

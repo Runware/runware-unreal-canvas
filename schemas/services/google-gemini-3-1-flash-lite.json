@@ -1,0 +1,173 @@
+{
+  "kind": "service",
+  "id": "runware.canvas.google-gemini-3-1-flash-lite-route",
+  "modelId": "runware.canvas.google-gemini-3-1-flash-lite",
+  "label": "Gemini 3.1 Flash Lite",
+  "category": "text-generator",
+  "mediaRequirements": {
+    "image": "data-url"
+  },
+  "maxImageSlots": 8,
+  "paramShape": {
+    "supportsCount": false
+  },
+  "capabilities": [
+    "txt2text",
+    "img2text"
+  ],
+  "defaultCapability": "txt2text",
+  "capabilitySelector": {
+    "kind": "fieldPresence",
+    "rules": [
+      {
+        "anyOf": [
+          "image"
+        ],
+        "use": "img2text"
+      }
+    ]
+  },
+  "auth": "runware.canvas.key",
+  "provider": "runware.canvas.runware",
+  "params": [
+    {
+      "type": "textArea",
+      "key": "settings_systemPrompt",
+      "label": "System Prompt",
+      "minHeight": 80
+    },
+    {
+      "type": "number",
+      "key": "settings_temperature",
+      "label": "Temperature",
+      "min": 0,
+      "max": 2,
+      "step": 0.01,
+      "default": 1
+    },
+    {
+      "type": "number",
+      "key": "settings_topP",
+      "label": "Top-P",
+      "min": 0,
+      "max": 1,
+      "step": 0.01,
+      "default": 0.95
+    },
+    {
+      "type": "number",
+      "key": "settings_maxTokens",
+      "label": "Max Tokens",
+      "min": 1,
+      "max": 65536,
+      "integer": true,
+      "default": 4096
+    },
+    {
+      "type": "select",
+      "key": "settings_thinkingLevel",
+      "label": "Thinking Level",
+      "options": [
+        {
+          "value": "minimal",
+          "label": "minimal"
+        },
+        {
+          "value": "low",
+          "label": "low"
+        },
+        {
+          "value": "medium",
+          "label": "medium"
+        },
+        {
+          "value": "high",
+          "label": "high"
+        }
+      ],
+      "default": "high"
+    },
+    {
+      "type": "seed",
+      "key": "seed"
+    }
+  ],
+  "transport": {
+    "kind": "rest-sync",
+    "timeoutMs": 300000,
+    "request": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "textInference",
+          "taskUUID": "f109c64d-5611-418f-bee9-28fa2a03bd33",
+          "model": "google:gemini@3.1-flash-lite",
+          "messages": [
+            {
+              "role": "user",
+              "content": "{{params.prompt}}"
+            }
+          ],
+          "settings": {
+            "systemPrompt": {
+              "$if": "{{params.settings_systemPrompt}}",
+              "value": "{{params.settings_systemPrompt}}"
+            },
+            "temperature": "{{params.settings_temperature}}",
+            "topP": "{{params.settings_topP}}",
+            "maxTokens": "{{params.settings_maxTokens}}",
+            "thinkingLevel": "{{params.settings_thinkingLevel}}"
+          },
+          "seed": {
+            "$if": "{{params.seed}}",
+            "value": "{{params.seed}}"
+          },
+          "numberResults": 1
+        }
+      ],
+      "variants": {
+        "img2text": {
+          "body": [
+            {
+              "taskType": "textInference",
+              "taskUUID": "f109c64d-5611-418f-bee9-28fa2a03bd33",
+              "model": "google:gemini@3.1-flash-lite",
+              "messages": [
+                {
+                  "role": "user",
+                  "content": "{{params.prompt}}"
+                }
+              ],
+              "inputs": {
+                "images": "{{inputs.image}}"
+              },
+              "settings": {
+                "systemPrompt": {
+                  "$if": "{{params.settings_systemPrompt}}",
+                  "value": "{{params.settings_systemPrompt}}"
+                },
+                "temperature": "{{params.settings_temperature}}",
+                "topP": "{{params.settings_topP}}",
+                "maxTokens": "{{params.settings_maxTokens}}",
+                "thinkingLevel": "{{params.settings_thinkingLevel}}"
+              },
+              "seed": {
+                "$if": "{{params.seed}}",
+                "value": "{{params.seed}}"
+              },
+              "numberResults": 1
+            }
+          ]
+        }
+      }
+    },
+    "outputs": {
+      "text": "data.0.text"
+    }
+  },
+  "version": 1
+}

@@ -1,0 +1,10 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.alibaba-z-image-turbo",
+  "displayName": "Z-Image-Turbo",
+  "category": "image-generator",
+  "capabilities": [
+    "txt2img",
+    "img2img"
+  ]
+}

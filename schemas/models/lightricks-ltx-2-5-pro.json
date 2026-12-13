@@ -1,0 +1,10 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.lightricks-ltx-2-5-pro",
+  "displayName": "LTX-2.5 Pro",
+  "category": "video-generator",
+  "capabilities": [
+    "txt2video",
+    "img2video"
+  ]
+}

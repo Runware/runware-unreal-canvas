@@ -1,0 +1,14 @@
+{
+  "kind": "media-out",
+  "id": "runware.canvas.mesh-download",
+  "consumes": "runware-url:mesh",
+  "produces": "mesh",
+  "auth": "runware.canvas.key",
+  "transport": {
+    "kind": "url-and-fetch",
+    "download": {
+      "signedUrl": true
+    }
+  },
+  "version": 1
+}

@@ -1,0 +1,116 @@
+{
+  "kind": "service",
+  "id": "runware.canvas.runway-gen-4-turbo-route",
+  "modelId": "runware.canvas.runway-gen-4-turbo",
+  "label": "Runway Gen-4 Turbo",
+  "category": "video-generator",
+  "pins": [
+    {
+      "id": "start_frame",
+      "label": "First Frame",
+      "dataType": "image",
+      "semantic": "start_frame"
+    }
+  ],
+  "mediaRequirements": {
+    "start_frame": "data-url"
+  },
+  "paramShape": {
+    "promptRequired": false,
+    "maxPromptLength": 1000
+  },
+  "capabilities": [
+    "img2video"
+  ],
+  "durations": [
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10"
+  ],
+  "defaultDuration": "10",
+  "supportsLoop": false,
+  "supportsAudio": false,
+  "auth": "runware.canvas.key",
+  "provider": "runware.canvas.runware",
+  "params": [
+    {
+      "type": "number",
+      "key": "width",
+      "label": "Width",
+      "min": 720,
+      "max": 1584,
+      "integer": true,
+      "default": 1280
+    },
+    {
+      "type": "number",
+      "key": "height",
+      "label": "Height",
+      "min": 672,
+      "max": 1280,
+      "integer": true,
+      "default": 720
+    },
+    {
+      "type": "seed",
+      "key": "seed"
+    }
+  ],
+  "outputMediaRequirements": {
+    "video": "runware-url:video"
+  },
+  "transport": {
+    "kind": "rest-sync",
+    "timeoutMs": 1200000,
+    "request": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "videoInference",
+          "taskUUID": "514ab014-ce4c-4de6-a0d9-9d499f5efcb6",
+          "model": "runway:1@1",
+          "deliveryMethod": "sync",
+          "positivePrompt": {
+            "$if": "{{params.prompt}}",
+            "value": "{{params.prompt}}"
+          },
+          "inputs": {
+            "frameImages": {
+              "$if": "{{inputs.start_frame}}",
+              "value": [
+                {
+                  "image": "{{inputs.start_frame}}",
+                  "frame": "first"
+                }
+              ]
+            }
+          },
+          "width": "{{params.width}}",
+          "height": "{{params.height}}",
+          "duration": "{{params.duration}}",
+          "seed": {
+            "$if": "{{params.seed}}",
+            "value": "{{params.seed}}"
+          },
+          "numberResults": 1,
+          "outputType": "URL",
+          "outputFormat": "MP4"
+        }
+      ]
+    },
+    "outputs": {
+      "video": "data.0.videoURL"
+    }
+  },
+  "version": 1
+}

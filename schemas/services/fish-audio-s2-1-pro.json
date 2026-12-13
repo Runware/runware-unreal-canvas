@@ -1,0 +1,255 @@
+{
+  "kind": "service",
+  "id": "runware.canvas.fish-audio-s2-1-pro-route",
+  "modelId": "runware.canvas.fish-audio-s2-1-pro",
+  "label": "Fish Audio S2.1 Pro",
+  "category": "audio-generator",
+  "paramShape": {
+    "promptRequired": true,
+    "maxPromptLength": 3000
+  },
+  "capabilities": [
+    "txt2audio"
+  ],
+  "auth": "runware.canvas.key",
+  "provider": "runware.canvas.runware",
+  "params": [
+    {
+      "type": "number",
+      "key": "settings_temperature",
+      "label": "Temperature",
+      "min": 0,
+      "max": 1,
+      "step": 0.01,
+      "default": 0.7
+    },
+    {
+      "type": "number",
+      "key": "settings_topP",
+      "label": "Top-P",
+      "min": 0.0001,
+      "max": 1,
+      "step": 0.01,
+      "default": 0.7
+    },
+    {
+      "type": "number",
+      "key": "settings_chunkLength",
+      "label": "Chunk Length",
+      "min": 100,
+      "max": 300,
+      "integer": true,
+      "default": 300
+    },
+    {
+      "type": "toggle",
+      "key": "settings_conditionOnPreviousChunks",
+      "label": "Condition On Previous Chunks",
+      "default": true
+    },
+    {
+      "type": "number",
+      "key": "settings_earlyStopThreshold",
+      "label": "Early Stop Threshold",
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "type": "select",
+      "key": "settings_latency",
+      "label": "Latency",
+      "options": [
+        {
+          "value": "low",
+          "label": "Fastest response, lower quality"
+        },
+        {
+          "value": "normal",
+          "label": "Balanced default"
+        },
+        {
+          "value": "balanced",
+          "label": "Highest quality, slower"
+        }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "number",
+      "key": "settings_maxTokens",
+      "label": "Max Tokens",
+      "min": 1,
+      "max": 4294967295,
+      "integer": true,
+      "default": 1024
+    },
+    {
+      "type": "number",
+      "key": "settings_minChunkLength",
+      "label": "Min Chunk Length",
+      "min": 0,
+      "max": 100,
+      "integer": true,
+      "default": 50
+    },
+    {
+      "type": "toggle",
+      "key": "settings_normalize",
+      "label": "Normalize",
+      "default": true
+    },
+    {
+      "type": "toggle",
+      "key": "settings_normalizeLoudness",
+      "label": "Normalize Loudness",
+      "default": true
+    },
+    {
+      "type": "number",
+      "key": "settings_repetitionPenalty",
+      "label": "Repetition Penalty",
+      "min": 0,
+      "max": 2,
+      "step": 0.01,
+      "default": 1.2
+    },
+    {
+      "type": "select",
+      "key": "speech_voice",
+      "label": "Voice",
+      "options": [
+        {
+          "value": "98655a12fa944e26b274c535e5e03842",
+          "label": "Egirl, a cute e-girl to chat with you"
+        },
+        {
+          "value": "b347db033a6549378b48d00acb0d06cd",
+          "label": "Selene, a meditative female voice"
+        },
+        {
+          "value": "bf322df2096a46f18c579d0baa36f41d",
+          "label": "Adrian, a steady and reliable narrator"
+        },
+        {
+          "value": "933563129e564b19a115bedd57b7406a",
+          "label": "Sarah, an engaged speaker"
+        },
+        {
+          "value": "536d3a5e000945adb7038665781a4aca",
+          "label": "Ethan, a curious explainer"
+        },
+        {
+          "value": "e3cd384158934cc9a01029cd7d278634",
+          "label": "Laura, a confident female narrator"
+        },
+        {
+          "value": "79d0bd3e4e5444b18f7b6d89b5927bf1",
+          "label": "Jordan, a motivational speaker"
+        },
+        {
+          "value": "9a9cf47702da476aa4629e2506d4a857",
+          "label": "Hannah, a conversation specialist"
+        }
+      ]
+    },
+    {
+      "type": "number",
+      "key": "speech_volume",
+      "label": "Volume",
+      "default": 0
+    },
+    {
+      "type": "number",
+      "key": "speech_speed",
+      "label": "Speed",
+      "min": 0.5,
+      "max": 2,
+      "step": 0.01,
+      "default": 1
+    },
+    {
+      "type": "number",
+      "key": "audioSettings_bitrate",
+      "label": "Bitrate",
+      "min": 8,
+      "integer": true
+    },
+    {
+      "type": "number",
+      "key": "audioSettings_channels",
+      "label": "Channels",
+      "min": 1,
+      "max": 2,
+      "integer": true,
+      "default": 2
+    },
+    {
+      "type": "number",
+      "key": "audioSettings_sampleRate",
+      "label": "Sample Rate",
+      "integer": true
+    }
+  ],
+  "outputMediaRequirements": {
+    "audio": "runware-url:audio"
+  },
+  "transport": {
+    "kind": "rest-sync",
+    "timeoutMs": 600000,
+    "request": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "audioInference",
+          "taskUUID": "253fe6a5-2843-472f-a78c-797fe4280149",
+          "model": "fishaudio:s2.1@pro",
+          "speech": {
+            "text": "{{params.prompt}}",
+            "voice": {
+              "$if": "{{params.speech_voice}}",
+              "value": "{{params.speech_voice}}"
+            },
+            "volume": "{{params.speech_volume}}",
+            "speed": "{{params.speech_speed}}"
+          },
+          "settings": {
+            "temperature": "{{params.settings_temperature}}",
+            "topP": "{{params.settings_topP}}",
+            "chunkLength": "{{params.settings_chunkLength}}",
+            "conditionOnPreviousChunks": "{{params.settings_conditionOnPreviousChunks}}",
+            "earlyStopThreshold": "{{params.settings_earlyStopThreshold}}",
+            "latency": "{{params.settings_latency}}",
+            "maxTokens": "{{params.settings_maxTokens}}",
+            "minChunkLength": "{{params.settings_minChunkLength}}",
+            "normalize": "{{params.settings_normalize}}",
+            "normalizeLoudness": "{{params.settings_normalizeLoudness}}",
+            "repetitionPenalty": "{{params.settings_repetitionPenalty}}"
+          },
+          "audioSettings": {
+            "bitrate": {
+              "$if": "{{params.audioSettings_bitrate}}",
+              "value": "{{params.audioSettings_bitrate}}"
+            },
+            "channels": "{{params.audioSettings_channels}}",
+            "sampleRate": {
+              "$if": "{{params.audioSettings_sampleRate}}",
+              "value": "{{params.audioSettings_sampleRate}}"
+            }
+          },
+          "numberResults": 1,
+          "outputType": "URL",
+          "outputFormat": "MP3"
+        }
+      ]
+    },
+    "outputs": {
+      "audio": "data.0.audioURL"
+    }
+  },
+  "version": 1
+}

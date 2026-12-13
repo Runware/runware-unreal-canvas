@@ -1,0 +1,10 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.anthropic-claude-fable-5",
+  "displayName": "Claude Fable 5",
+  "category": "text-generator",
+  "capabilities": [
+    "txt2text",
+    "img2text"
+  ]
+}

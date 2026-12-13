@@ -1,0 +1,10 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.google-veo-3-1-lite",
+  "displayName": "Veo 3.1 Lite",
+  "category": "video-generator",
+  "capabilities": [
+    "txt2video",
+    "img2video"
+  ]
+}

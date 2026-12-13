@@ -1,0 +1,110 @@
+{
+  "kind": "service",
+  "id": "runware.canvas.minimax-hailuo-2-3-fast-route",
+  "modelId": "runware.canvas.minimax-hailuo-2-3-fast",
+  "label": "MiniMax Hailuo 2.3 Fast",
+  "category": "video-generator",
+  "pins": [
+    {
+      "id": "start_frame",
+      "label": "First Frame",
+      "dataType": "image",
+      "semantic": "start_frame"
+    }
+  ],
+  "mediaRequirements": {
+    "start_frame": "data-url"
+  },
+  "paramShape": {
+    "promptRequired": false,
+    "maxPromptLength": 2000
+  },
+  "capabilities": [
+    "img2video"
+  ],
+  "durations": [
+    "6",
+    "10"
+  ],
+  "supportsLoop": false,
+  "supportsAudio": false,
+  "auth": "runware.canvas.key",
+  "provider": "runware.canvas.runware",
+  "params": [
+    {
+      "type": "number",
+      "key": "width",
+      "label": "Width",
+      "min": 768,
+      "max": 1920,
+      "integer": true,
+      "default": 1366
+    },
+    {
+      "type": "number",
+      "key": "height",
+      "label": "Height",
+      "min": 768,
+      "max": 1920,
+      "integer": true,
+      "default": 768
+    },
+    {
+      "type": "number",
+      "key": "fps",
+      "label": "FPS",
+      "integer": true
+    }
+  ],
+  "outputMediaRequirements": {
+    "video": "runware-url:video"
+  },
+  "transport": {
+    "kind": "rest-sync",
+    "timeoutMs": 1200000,
+    "request": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "videoInference",
+          "taskUUID": "778c8ab7-65e3-4cd0-88fc-0e334b4f47b3",
+          "model": "minimax:4@2",
+          "deliveryMethod": "sync",
+          "positivePrompt": {
+            "$if": "{{params.prompt}}",
+            "value": "{{params.prompt}}"
+          },
+          "inputs": {
+            "frameImages": {
+              "$if": "{{inputs.start_frame}}",
+              "value": [
+                {
+                  "image": "{{inputs.start_frame}}",
+                  "frame": "first"
+                }
+              ]
+            }
+          },
+          "width": "{{params.width}}",
+          "height": "{{params.height}}",
+          "duration": "{{params.duration}}",
+          "fps": {
+            "$if": "{{params.fps}}",
+            "value": "{{params.fps}}"
+          },
+          "numberResults": 1,
+          "outputType": "URL",
+          "outputFormat": "MP4"
+        }
+      ]
+    },
+    "outputs": {
+      "video": "data.0.videoURL"
+    }
+  },
+  "version": 1
+}

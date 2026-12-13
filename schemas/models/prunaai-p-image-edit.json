@@ -1,0 +1,9 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.prunaai-p-image-edit",
+  "displayName": "P-Image-Edit",
+  "category": "image-generator",
+  "capabilities": [
+    "img2img"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.runway-gen-4-image",
+  "displayName": "Runway Gen-4 Image",
+  "category": "image-generator",
+  "capabilities": [
+    "txt2img",
+    "img2img"
+  ]
+}

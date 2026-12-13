@@ -1,0 +1,10 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.openai-gpt-5-4-mini",
+  "displayName": "GPT-5.4 Mini",
+  "category": "text-generator",
+  "capabilities": [
+    "txt2text",
+    "img2text"
+  ]
+}

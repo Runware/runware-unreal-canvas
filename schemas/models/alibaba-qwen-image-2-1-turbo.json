@@ -1,0 +1,10 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.alibaba-qwen-image-2-1-turbo",
+  "displayName": "Qwen-Image-2.1-Turbo",
+  "category": "image-generator",
+  "capabilities": [
+    "txt2img",
+    "img2img"
+  ]
+}

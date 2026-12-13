@@ -1,0 +1,124 @@
+{
+  "kind": "service",
+  "id": "runware.canvas.mirelo-sfx-1-5-route",
+  "modelId": "runware.canvas.mirelo-sfx-1-5",
+  "label": "Mirelo SFX 1.5",
+  "category": "audio-generator",
+  "paramShape": {
+    "promptRequired": false,
+    "maxPromptLength": 3000
+  },
+  "capabilities": [
+    "txt2audio"
+  ],
+  "auth": "runware.canvas.key",
+  "provider": "runware.canvas.runware",
+  "params": [
+    {
+      "type": "number",
+      "key": "audioDuration",
+      "label": "Duration",
+      "min": 1,
+      "max": 10,
+      "default": 10
+    },
+    {
+      "type": "number",
+      "key": "steps",
+      "label": "Steps",
+      "min": 5,
+      "max": 30,
+      "integer": true,
+      "default": 25
+    },
+    {
+      "type": "number",
+      "key": "settings_startOffset",
+      "label": "Start Offset",
+      "min": 0,
+      "max": 10,
+      "integer": true
+    },
+    {
+      "type": "number",
+      "key": "audioSettings_bitrate",
+      "label": "Bitrate",
+      "min": 8,
+      "integer": true
+    },
+    {
+      "type": "number",
+      "key": "audioSettings_channels",
+      "label": "Channels",
+      "min": 1,
+      "max": 2,
+      "integer": true,
+      "default": 2
+    },
+    {
+      "type": "number",
+      "key": "audioSettings_sampleRate",
+      "label": "Sample Rate",
+      "integer": true
+    },
+    {
+      "type": "seed",
+      "key": "seed"
+    }
+  ],
+  "outputMediaRequirements": {
+    "audio": "runware-url:audio"
+  },
+  "transport": {
+    "kind": "rest-sync",
+    "timeoutMs": 600000,
+    "request": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "audioInference",
+          "taskUUID": "9b1e4c72-4e21-4f17-89ce-f3936bd14300",
+          "model": "mirelo:1@1",
+          "positivePrompt": {
+            "$if": "{{params.prompt}}",
+            "value": "{{params.prompt}}"
+          },
+          "duration": "{{params.audioDuration}}",
+          "steps": "{{params.steps}}",
+          "settings": {
+            "startOffset": {
+              "$if": "{{params.settings_startOffset}}",
+              "value": "{{params.settings_startOffset}}"
+            }
+          },
+          "audioSettings": {
+            "bitrate": {
+              "$if": "{{params.audioSettings_bitrate}}",
+              "value": "{{params.audioSettings_bitrate}}"
+            },
+            "channels": "{{params.audioSettings_channels}}",
+            "sampleRate": {
+              "$if": "{{params.audioSettings_sampleRate}}",
+              "value": "{{params.audioSettings_sampleRate}}"
+            }
+          },
+          "seed": {
+            "$if": "{{params.seed}}",
+            "value": "{{params.seed}}"
+          },
+          "numberResults": 1,
+          "outputType": "URL",
+          "outputFormat": "MP3"
+        }
+      ]
+    },
+    "outputs": {
+      "audio": "data.0.audioURL"
+    }
+  },
+  "version": 1
+}

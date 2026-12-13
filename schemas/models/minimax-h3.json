@@ -1,0 +1,11 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.minimax-h3",
+  "displayName": "MiniMax H3",
+  "category": "video-generator",
+  "capabilities": [
+    "txt2video",
+    "img2video",
+    "vid2vid"
+  ]
+}

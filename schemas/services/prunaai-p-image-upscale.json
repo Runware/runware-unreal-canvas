@@ -1,0 +1,101 @@
+{
+  "kind": "service",
+  "id": "runware.canvas.prunaai-p-image-upscale-route",
+  "modelId": "runware.canvas.prunaai-p-image-upscale",
+  "label": "P-Image Upscale",
+  "category": "image-upscaler",
+  "mediaRequirements": {
+    "image": "data-url"
+  },
+  "imageSlots": [
+    {
+      "key": "image",
+      "label": "Image",
+      "required": true
+    }
+  ],
+  "maxImageSlots": 1,
+  "capabilities": [
+    "img2img"
+  ],
+  "auth": "runware.canvas.key",
+  "provider": "runware.canvas.runware",
+  "params": [
+    {
+      "type": "number",
+      "key": "upscaleFactor",
+      "label": "Upscale Factor",
+      "min": 2,
+      "max": 16,
+      "integer": true
+    },
+    {
+      "type": "number",
+      "key": "targetMegapixels",
+      "label": "Target Megapixels",
+      "min": 1,
+      "max": 128,
+      "integer": true
+    },
+    {
+      "type": "toggle",
+      "key": "settings_enhanceDetails",
+      "label": "Enhance Details",
+      "default": false
+    },
+    {
+      "type": "toggle",
+      "key": "settings_realism",
+      "label": "Realism",
+      "default": false
+    }
+  ],
+  "outputMediaRequirements": {
+    "image": "runware-url:image"
+  },
+  "transport": {
+    "kind": "rest-sync",
+    "timeoutMs": 300000,
+    "request": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "upscale",
+          "taskUUID": "90ce34de-b147-4614-acaa-63e3e217b512",
+          "model": "prunaai:p-image@upscale",
+          "inputs": {
+            "image": "{{inputs.image.0}}"
+          },
+          "upscaleFactor": {
+            "$if": "{{params.upscaleFactor}}",
+            "value": "{{params.upscaleFactor}}"
+          },
+          "targetMegapixels": {
+            "$if": "{{params.targetMegapixels}}",
+            "value": "{{params.targetMegapixels}}"
+          },
+          "settings": {
+            "enhanceDetails": {
+              "$if": "{{params.settings_enhanceDetails}}",
+              "value": "{{params.settings_enhanceDetails}}"
+            },
+            "realism": {
+              "$if": "{{params.settings_realism}}",
+              "value": "{{params.settings_realism}}"
+            }
+          },
+          "outputType": "URL",
+          "outputFormat": "PNG"
+        }
+      ]
+    },
+    "outputs": {
+      "image": "data.0.imageURL"
+    }
+  },
+  "version": 1
+}

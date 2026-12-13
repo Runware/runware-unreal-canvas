@@ -1,0 +1,9 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.heygen-voice-1-0-turbo-free",
+  "displayName": "HeyGen Voice 1.0 Turbo Free",
+  "category": "audio-generator",
+  "capabilities": [
+    "txt2audio"
+  ]
+}

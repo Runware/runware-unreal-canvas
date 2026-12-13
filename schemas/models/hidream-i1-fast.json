@@ -1,0 +1,9 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.hidream-i1-fast",
+  "displayName": "HiDream-I1 Fast",
+  "category": "image-generator",
+  "capabilities": [
+    "txt2img"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "kind": "media-out",
+  "id": "runware.canvas.image-download",
+  "consumes": "runware-url:image",
+  "produces": "image",
+  "auth": "runware.canvas.key",
+  "transport": {
+    "kind": "url-and-fetch",
+    "download": {
+      "signedUrl": true
+    }
+  },
+  "version": 1
+}

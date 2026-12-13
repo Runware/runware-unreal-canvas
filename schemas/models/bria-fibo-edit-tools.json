@@ -1,0 +1,9 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.bria-fibo-edit-tools",
+  "displayName": "Bria Fibo Edit Tools",
+  "category": "image-generator",
+  "capabilities": [
+    "img2img"
+  ]
+}

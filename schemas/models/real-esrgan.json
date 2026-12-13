@@ -1,0 +1,9 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.real-esrgan",
+  "displayName": "Real-ESRGAN",
+  "category": "image-upscaler",
+  "capabilities": [
+    "img2img"
+  ]
+}

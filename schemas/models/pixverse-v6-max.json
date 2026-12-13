@@ -1,0 +1,10 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.pixverse-v6-max",
+  "displayName": "PixVerse V6 Max",
+  "category": "video-generator",
+  "capabilities": [
+    "txt2video",
+    "img2video"
+  ]
+}

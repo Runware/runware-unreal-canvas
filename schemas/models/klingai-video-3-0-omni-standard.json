@@ -1,0 +1,11 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.klingai-video-3-0-omni-standard",
+  "displayName": "Kling VIDEO 3.0 Omni Standard",
+  "category": "video-generator",
+  "capabilities": [
+    "txt2video",
+    "img2video",
+    "vid2vid"
+  ]
+}

@@ -1,0 +1,352 @@
+{
+  "kind": "service",
+  "id": "runware.canvas.meshy-6-route",
+  "modelId": "runware.canvas.meshy-6",
+  "label": "Meshy-6",
+  "category": "mesh-generator",
+  "mediaRequirements": {
+    "image": "data-url"
+  },
+  "meshMetadata": {
+    "segmentation": false,
+    "multiview": false
+  },
+  "imageSlots": [
+    {
+      "key": "image",
+      "label": "Image",
+      "semantic": "source_image",
+      "required": false
+    }
+  ],
+  "paramShape": {
+    "promptRequired": false,
+    "maxPromptLength": 600
+  },
+  "capabilities": [
+    "txt2mesh",
+    "img2mesh"
+  ],
+  "defaultCapability": "txt2mesh",
+  "capabilitySelector": {
+    "kind": "fieldPresence",
+    "rules": [
+      {
+        "anyOf": [
+          "image"
+        ],
+        "use": "img2mesh"
+      }
+    ]
+  },
+  "auth": "runware.canvas.key",
+  "provider": "runware.canvas.runware",
+  "params": [
+    {
+      "type": "toggle",
+      "key": "settings_autoSize",
+      "label": "Auto Size",
+      "default": false
+    },
+    {
+      "type": "number",
+      "key": "settings_decimation",
+      "label": "Decimation",
+      "integer": true
+    },
+    {
+      "type": "toggle",
+      "key": "settings_hdTexture",
+      "label": "HD Texture",
+      "default": false
+    },
+    {
+      "type": "toggle",
+      "key": "settings_imageEnhancement",
+      "label": "Image Enhancement",
+      "default": false
+    },
+    {
+      "type": "select",
+      "key": "settings_meshType",
+      "label": "Mesh Type",
+      "options": [
+        {
+          "value": "standard",
+          "label": "standard"
+        },
+        {
+          "value": "lowpoly",
+          "label": "lowpoly"
+        }
+      ],
+      "default": "standard"
+    },
+    {
+      "type": "toggle",
+      "key": "settings_moderation",
+      "label": "Moderation",
+      "default": false
+    },
+    {
+      "type": "select",
+      "key": "settings_origin",
+      "label": "Origin",
+      "options": [
+        {
+          "value": "bottom",
+          "label": "bottom"
+        },
+        {
+          "value": "center",
+          "label": "center"
+        }
+      ]
+    },
+    {
+      "type": "toggle",
+      "key": "settings_pbr",
+      "label": "PBR",
+      "default": false
+    },
+    {
+      "type": "number",
+      "key": "settings_polyCount",
+      "label": "Poly Count",
+      "min": 100,
+      "max": 300000,
+      "integer": true
+    },
+    {
+      "type": "select",
+      "key": "settings_pose",
+      "label": "Pose",
+      "options": [
+        {
+          "value": "none",
+          "label": "none"
+        },
+        {
+          "value": "a-pose",
+          "label": "a-pose"
+        },
+        {
+          "value": "t-pose",
+          "label": "t-pose"
+        }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "toggle",
+      "key": "settings_remesh",
+      "label": "Remesh",
+      "default": false
+    },
+    {
+      "type": "toggle",
+      "key": "settings_removeLighting",
+      "label": "Remove Lighting",
+      "default": true
+    },
+    {
+      "type": "select",
+      "key": "settings_symmetry",
+      "label": "Symmetry",
+      "options": [
+        {
+          "value": "off",
+          "label": "off"
+        },
+        {
+          "value": "auto",
+          "label": "auto"
+        },
+        {
+          "value": "on",
+          "label": "on"
+        }
+      ],
+      "default": "auto"
+    },
+    {
+      "type": "toggle",
+      "key": "settings_texture",
+      "label": "Texture",
+      "default": true
+    },
+    {
+      "type": "text",
+      "key": "settings_texturePrompt",
+      "label": "Texture Prompt"
+    },
+    {
+      "type": "select",
+      "key": "settings_topology",
+      "label": "Topology",
+      "options": [
+        {
+          "value": "triangle",
+          "label": "triangle"
+        },
+        {
+          "value": "quad",
+          "label": "quad"
+        }
+      ]
+    }
+  ],
+  "outputMediaRequirements": {
+    "mesh": "runware-url:mesh"
+  },
+  "transport": {
+    "kind": "rest-sync",
+    "timeoutMs": 900000,
+    "request": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "3dInference",
+          "taskUUID": "06d5a215-835e-409f-8c3a-9cbe2a3e37f2",
+          "model": "meshy:meshy@6",
+          "positivePrompt": {
+            "$if": "{{params.prompt}}",
+            "value": "{{params.prompt}}"
+          },
+          "settings": {
+            "autoSize": {
+              "$if": "{{params.settings_autoSize}}",
+              "value": "{{params.settings_autoSize}}"
+            },
+            "decimation": {
+              "$if": "{{params.settings_decimation}}",
+              "value": "{{params.settings_decimation}}"
+            },
+            "hdTexture": {
+              "$if": "{{params.settings_hdTexture}}",
+              "value": "{{params.settings_hdTexture}}"
+            },
+            "imageEnhancement": {
+              "$if": "{{params.settings_imageEnhancement}}",
+              "value": "{{params.settings_imageEnhancement}}"
+            },
+            "meshType": "{{params.settings_meshType}}",
+            "moderation": {
+              "$if": "{{params.settings_moderation}}",
+              "value": "{{params.settings_moderation}}"
+            },
+            "origin": {
+              "$if": "{{params.settings_origin}}",
+              "value": "{{params.settings_origin}}"
+            },
+            "pbr": {
+              "$if": "{{params.settings_pbr}}",
+              "value": "{{params.settings_pbr}}"
+            },
+            "polyCount": {
+              "$if": "{{params.settings_polyCount}}",
+              "value": "{{params.settings_polyCount}}"
+            },
+            "pose": "{{params.settings_pose}}",
+            "remesh": {
+              "$if": "{{params.settings_remesh}}",
+              "value": "{{params.settings_remesh}}"
+            },
+            "removeLighting": "{{params.settings_removeLighting}}",
+            "symmetry": "{{params.settings_symmetry}}",
+            "texture": "{{params.settings_texture}}",
+            "texturePrompt": {
+              "$if": "{{params.settings_texturePrompt}}",
+              "value": "{{params.settings_texturePrompt}}"
+            },
+            "topology": {
+              "$if": "{{params.settings_topology}}",
+              "value": "{{params.settings_topology}}"
+            }
+          },
+          "numberResults": 1,
+          "outputType": "URL",
+          "outputFormat": "GLB"
+        }
+      ],
+      "variants": {
+        "img2mesh": {
+          "body": [
+            {
+              "taskType": "3dInference",
+              "taskUUID": "06d5a215-835e-409f-8c3a-9cbe2a3e37f2",
+              "model": "meshy:meshy@6",
+              "inputs": {
+                "images": [
+                  "{{inputs.image}}"
+                ]
+              },
+              "settings": {
+                "autoSize": {
+                  "$if": "{{params.settings_autoSize}}",
+                  "value": "{{params.settings_autoSize}}"
+                },
+                "decimation": {
+                  "$if": "{{params.settings_decimation}}",
+                  "value": "{{params.settings_decimation}}"
+                },
+                "hdTexture": {
+                  "$if": "{{params.settings_hdTexture}}",
+                  "value": "{{params.settings_hdTexture}}"
+                },
+                "imageEnhancement": {
+                  "$if": "{{params.settings_imageEnhancement}}",
+                  "value": "{{params.settings_imageEnhancement}}"
+                },
+                "meshType": "{{params.settings_meshType}}",
+                "moderation": {
+                  "$if": "{{params.settings_moderation}}",
+                  "value": "{{params.settings_moderation}}"
+                },
+                "origin": {
+                  "$if": "{{params.settings_origin}}",
+                  "value": "{{params.settings_origin}}"
+                },
+                "pbr": {
+                  "$if": "{{params.settings_pbr}}",
+                  "value": "{{params.settings_pbr}}"
+                },
+                "polyCount": {
+                  "$if": "{{params.settings_polyCount}}",
+                  "value": "{{params.settings_polyCount}}"
+                },
+                "pose": "{{params.settings_pose}}",
+                "remesh": {
+                  "$if": "{{params.settings_remesh}}",
+                  "value": "{{params.settings_remesh}}"
+                },
+                "removeLighting": "{{params.settings_removeLighting}}",
+                "symmetry": "{{params.settings_symmetry}}",
+                "texture": "{{params.settings_texture}}",
+                "texturePrompt": {
+                  "$if": "{{params.settings_texturePrompt}}",
+                  "value": "{{params.settings_texturePrompt}}"
+                },
+                "topology": {
+                  "$if": "{{params.settings_topology}}",
+                  "value": "{{params.settings_topology}}"
+                }
+              },
+              "numberResults": 1,
+              "outputType": "URL",
+              "outputFormat": "GLB"
+            }
+          ]
+        }
+      }
+    },
+    "outputs": {
+      "mesh": "data.0.outputs.files.0.url"
+    }
+  },
+  "version": 1
+}

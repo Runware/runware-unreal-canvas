@@ -1,0 +1,10 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.minimax-h3-max-turbo",
+  "displayName": "MiniMax H3 Max Turbo",
+  "category": "video-generator",
+  "capabilities": [
+    "txt2video",
+    "img2video"
+  ]
+}

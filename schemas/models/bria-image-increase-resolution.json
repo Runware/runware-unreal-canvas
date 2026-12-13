@@ -1,0 +1,9 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.bria-image-increase-resolution",
+  "displayName": "Bria Image Increase Resolution",
+  "category": "image-upscaler",
+  "capabilities": [
+    "img2img"
+  ]
+}

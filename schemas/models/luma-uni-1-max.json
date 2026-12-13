@@ -1,0 +1,10 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.luma-uni-1-max",
+  "displayName": "UNI-1 Max",
+  "category": "image-generator",
+  "capabilities": [
+    "txt2img",
+    "img2img"
+  ]
+}

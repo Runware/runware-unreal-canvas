@@ -1,0 +1,10 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.sourceful-riverflow-2-5-pro",
+  "displayName": "Riverflow 2.5 Pro",
+  "category": "image-generator",
+  "capabilities": [
+    "txt2img",
+    "img2img"
+  ]
+}

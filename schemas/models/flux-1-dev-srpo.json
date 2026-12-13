@@ -1,0 +1,10 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.flux-1-dev-srpo",
+  "displayName": "FLUX.1 [dev] SRPO",
+  "category": "image-generator",
+  "capabilities": [
+    "txt2img",
+    "img2img"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "kind": "auth",
+  "id": "runware.canvas.key",
+  "scheme": "bearer",
+  "credentialKey": "runware.canvas.api-key",
+  "label": "Runware API key"
+}

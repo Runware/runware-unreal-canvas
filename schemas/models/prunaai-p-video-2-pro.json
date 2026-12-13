@@ -1,0 +1,11 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.prunaai-p-video-2-pro",
+  "displayName": "P-Video-2-Pro",
+  "category": "video-generator",
+  "capabilities": [
+    "txt2video",
+    "img2video",
+    "vid2vid"
+  ]
+}

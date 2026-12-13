@@ -1,0 +1,9 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.alibaba-qwen-image-layered",
+  "displayName": "Qwen-Image-Layered",
+  "category": "image-generator",
+  "capabilities": [
+    "img2img"
+  ]
+}

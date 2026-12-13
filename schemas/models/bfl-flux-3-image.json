@@ -1,0 +1,10 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.bfl-flux-3-image",
+  "displayName": "FLUX 3 Image",
+  "category": "image-generator",
+  "capabilities": [
+    "txt2img",
+    "img2img"
+  ]
+}

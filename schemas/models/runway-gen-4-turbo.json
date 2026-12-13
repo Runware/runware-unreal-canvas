@@ -1,0 +1,9 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.runway-gen-4-turbo",
+  "displayName": "Runway Gen-4 Turbo",
+  "category": "video-generator",
+  "capabilities": [
+    "img2video"
+  ]
+}

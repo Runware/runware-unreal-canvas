@@ -1,0 +1,9 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.dia2-2b",
+  "displayName": "Dia2 2B",
+  "category": "audio-generator",
+  "capabilities": [
+    "txt2audio"
+  ]
+}

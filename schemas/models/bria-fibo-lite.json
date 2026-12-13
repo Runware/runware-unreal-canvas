@@ -1,0 +1,10 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.bria-fibo-lite",
+  "displayName": "Bria FIBO Lite",
+  "category": "image-generator",
+  "capabilities": [
+    "txt2img",
+    "img2img"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.ace-step-v1-5-turbo",
+  "displayName": "ACE-Step v1.5 Turbo",
+  "category": "audio-generator",
+  "capabilities": [
+    "txt2audio"
+  ]
+}

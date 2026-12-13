@@ -1,0 +1,10 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.vidu-2-0",
+  "displayName": "Vidu 2.0",
+  "category": "video-generator",
+  "capabilities": [
+    "img2video",
+    "vid2vid"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.twinflow-z-image-turbo",
+  "displayName": "TwinFlow Z-Image-Turbo",
+  "category": "image-generator",
+  "capabilities": [
+    "txt2img"
+  ]
+}

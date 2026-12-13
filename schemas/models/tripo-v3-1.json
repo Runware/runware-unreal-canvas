@@ -1,0 +1,10 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.tripo-v3-1",
+  "displayName": "Tripo 3D v3.1",
+  "category": "mesh-generator",
+  "capabilities": [
+    "txt2mesh",
+    "img2mesh"
+  ]
+}

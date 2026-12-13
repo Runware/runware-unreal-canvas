@@ -1,0 +1,10 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.krea-2-large",
+  "displayName": "Krea 2 Large",
+  "category": "image-generator",
+  "capabilities": [
+    "txt2img",
+    "img2img"
+  ]
+}

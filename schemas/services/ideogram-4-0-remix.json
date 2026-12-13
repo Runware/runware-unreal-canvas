@@ -1,0 +1,119 @@
+{
+  "kind": "service",
+  "id": "runware.canvas.ideogram-4-0-remix-route",
+  "modelId": "runware.canvas.ideogram-4-0-remix",
+  "label": "Ideogram 4.0 Remix",
+  "category": "image-generator",
+  "mediaRequirements": {
+    "image": "data-url"
+  },
+  "maxImageSlots": 1,
+  "paramShape": {
+    "promptRequired": true,
+    "maxPromptLength": 2048
+  },
+  "capabilities": [
+    "img2img"
+  ],
+  "auth": "runware.canvas.key",
+  "provider": "runware.canvas.runware",
+  "params": [
+    {
+      "type": "number",
+      "key": "width",
+      "label": "Width",
+      "min": 1024,
+      "max": 3328,
+      "integer": true,
+      "default": 2048
+    },
+    {
+      "type": "number",
+      "key": "height",
+      "label": "Height",
+      "min": 1024,
+      "max": 3328,
+      "integer": true,
+      "default": 2048
+    },
+    {
+      "type": "number",
+      "key": "strength",
+      "label": "Strength",
+      "min": 0,
+      "max": 1,
+      "step": 0.01
+    },
+    {
+      "type": "toggle",
+      "key": "settings_copyrightDetection",
+      "label": "Copyright Detection",
+      "default": false
+    },
+    {
+      "type": "select",
+      "key": "settings_renderingSpeed",
+      "label": "Rendering Speed",
+      "options": [
+        {
+          "value": "TURBO",
+          "label": "Fastest generation"
+        },
+        {
+          "value": "DEFAULT",
+          "label": "Balanced speed and quality"
+        },
+        {
+          "value": "QUALITY",
+          "label": "Best quality"
+        }
+      ],
+      "default": "DEFAULT"
+    }
+  ],
+  "outputMediaRequirements": {
+    "image": "runware-url:image"
+  },
+  "transport": {
+    "kind": "rest-sync",
+    "timeoutMs": 300000,
+    "request": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "imageInference",
+          "taskUUID": "d7dbd766-912d-4a4d-8f64-baab008d6b66",
+          "model": "ideogram:4@remix",
+          "positivePrompt": "{{params.prompt}}",
+          "inputs": {
+            "seedImage": "{{inputs.image.0}}"
+          },
+          "width": "{{params.width}}",
+          "height": "{{params.height}}",
+          "strength": {
+            "$if": "{{params.strength}}",
+            "value": "{{params.strength}}"
+          },
+          "settings": {
+            "copyrightDetection": {
+              "$if": "{{params.settings_copyrightDetection}}",
+              "value": "{{params.settings_copyrightDetection}}"
+            },
+            "renderingSpeed": "{{params.settings_renderingSpeed}}"
+          },
+          "numberResults": 1,
+          "outputType": "URL",
+          "outputFormat": "PNG"
+        }
+      ]
+    },
+    "outputs": {
+      "image": "data.0.imageURL"
+    }
+  },
+  "version": 1
+}

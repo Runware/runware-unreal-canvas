@@ -1,0 +1,9 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.inworld-tts-2",
+  "displayName": "Inworld Realtime TTS-2",
+  "category": "audio-generator",
+  "capabilities": [
+    "txt2audio"
+  ]
+}

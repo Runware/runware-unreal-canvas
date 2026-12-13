@@ -1,0 +1,10 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.bfl-flux-1-kontext-dev",
+  "displayName": "FLUX.1 Kontext [dev]",
+  "category": "image-generator",
+  "capabilities": [
+    "txt2img",
+    "img2img"
+  ]
+}

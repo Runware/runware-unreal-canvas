@@ -1,0 +1,242 @@
+{
+  "kind": "service",
+  "id": "runware.canvas.hyper3d-rodin-gen-2-route",
+  "modelId": "runware.canvas.hyper3d-rodin-gen-2",
+  "label": "Rodin Gen-2",
+  "category": "mesh-generator",
+  "mediaRequirements": {
+    "image": "data-url"
+  },
+  "meshMetadata": {
+    "segmentation": false,
+    "multiview": false
+  },
+  "imageSlots": [
+    {
+      "key": "image",
+      "label": "Image",
+      "semantic": "source_image",
+      "required": false
+    }
+  ],
+  "paramShape": {
+    "promptRequired": false,
+    "maxPromptLength": 1024
+  },
+  "capabilities": [
+    "txt2mesh",
+    "img2mesh"
+  ],
+  "defaultCapability": "txt2mesh",
+  "capabilitySelector": {
+    "kind": "fieldPresence",
+    "rules": [
+      {
+        "anyOf": [
+          "image"
+        ],
+        "use": "img2mesh"
+      }
+    ]
+  },
+  "auth": "runware.canvas.key",
+  "provider": "runware.canvas.runware",
+  "params": [
+    {
+      "type": "toggle",
+      "key": "settings_hdTexture",
+      "label": "HD Texture",
+      "default": false
+    },
+    {
+      "type": "select",
+      "key": "settings_material",
+      "label": "Material",
+      "options": [
+        {
+          "value": "PBR",
+          "label": "Physically-based rendering materials"
+        },
+        {
+          "value": "Shaded",
+          "label": "Baked lighting materials"
+        },
+        {
+          "value": "All",
+          "label": "Both PBR and Shaded materials"
+        }
+      ],
+      "default": "PBR"
+    },
+    {
+      "type": "select",
+      "key": "settings_meshMode",
+      "label": "Mesh Mode",
+      "options": [
+        {
+          "value": "Raw",
+          "label": "Triangular mesh"
+        },
+        {
+          "value": "Quad",
+          "label": "Quadrilateral mesh"
+        }
+      ],
+      "default": "Quad"
+    },
+    {
+      "type": "number",
+      "key": "settings_polyCount",
+      "label": "Poly Count",
+      "min": 500,
+      "max": 1000000,
+      "integer": true
+    },
+    {
+      "type": "select",
+      "key": "settings_quality",
+      "label": "Quality",
+      "options": [
+        {
+          "value": "high",
+          "label": "Raw: 500k faces, Quad: 50k faces"
+        },
+        {
+          "value": "medium",
+          "label": "Raw: 150k faces, Quad: 18k faces"
+        },
+        {
+          "value": "low",
+          "label": "Raw: 20k faces, Quad: 8k faces"
+        },
+        {
+          "value": "extra-low",
+          "label": "Raw: 2k faces, Quad: 4k faces"
+        }
+      ]
+    },
+    {
+      "type": "toggle",
+      "key": "settings_taPose",
+      "label": "T/A Pose",
+      "default": false
+    },
+    {
+      "type": "toggle",
+      "key": "settings_useOriginalAlpha",
+      "label": "Use Original Alpha",
+      "default": false
+    },
+    {
+      "type": "seed",
+      "key": "seed"
+    }
+  ],
+  "outputMediaRequirements": {
+    "mesh": "runware-url:mesh"
+  },
+  "transport": {
+    "kind": "rest-sync",
+    "timeoutMs": 900000,
+    "request": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "3dInference",
+          "taskUUID": "9b3fe83a-683d-4ae2-ae7a-ad9ec9450177",
+          "model": "hyper3d:rodin@gen-2",
+          "positivePrompt": {
+            "$if": "{{params.prompt}}",
+            "value": "{{params.prompt}}"
+          },
+          "settings": {
+            "hdTexture": {
+              "$if": "{{params.settings_hdTexture}}",
+              "value": "{{params.settings_hdTexture}}"
+            },
+            "material": "{{params.settings_material}}",
+            "meshMode": "{{params.settings_meshMode}}",
+            "polyCount": {
+              "$if": "{{params.settings_polyCount}}",
+              "value": "{{params.settings_polyCount}}"
+            },
+            "quality": {
+              "$if": "{{params.settings_quality}}",
+              "value": "{{params.settings_quality}}"
+            },
+            "taPose": {
+              "$if": "{{params.settings_taPose}}",
+              "value": "{{params.settings_taPose}}"
+            },
+            "useOriginalAlpha": {
+              "$if": "{{params.settings_useOriginalAlpha}}",
+              "value": "{{params.settings_useOriginalAlpha}}"
+            }
+          },
+          "seed": {
+            "$if": "{{params.seed}}",
+            "value": "{{params.seed}}"
+          },
+          "numberResults": 1,
+          "outputType": "URL",
+          "outputFormat": "GLB"
+        }
+      ],
+      "variants": {
+        "img2mesh": {
+          "body": [
+            {
+              "taskType": "3dInference",
+              "taskUUID": "9b3fe83a-683d-4ae2-ae7a-ad9ec9450177",
+              "model": "hyper3d:rodin@gen-2",
+              "inputs": {
+                "images": [
+                  "{{inputs.image}}"
+                ]
+              },
+              "settings": {
+                "hdTexture": {
+                  "$if": "{{params.settings_hdTexture}}",
+                  "value": "{{params.settings_hdTexture}}"
+                },
+                "material": "{{params.settings_material}}",
+                "meshMode": "{{params.settings_meshMode}}",
+                "polyCount": {
+                  "$if": "{{params.settings_polyCount}}",
+                  "value": "{{params.settings_polyCount}}"
+                },
+                "quality": {
+                  "$if": "{{params.settings_quality}}",
+                  "value": "{{params.settings_quality}}"
+                },
+                "taPose": {
+                  "$if": "{{params.settings_taPose}}",
+                  "value": "{{params.settings_taPose}}"
+                },
+                "useOriginalAlpha": {
+                  "$if": "{{params.settings_useOriginalAlpha}}",
+                  "value": "{{params.settings_useOriginalAlpha}}"
+                }
+              },
+              "seed": {
+                "$if": "{{params.seed}}",
+                "value": "{{params.seed}}"
+              },
+              "numberResults": 1,
+              "outputType": "URL",
+              "outputFormat": "GLB"
+            }
+          ]
+        }
+      }
+    },
+    "outputs": {
+      "mesh": "data.0.outputs.files.0.url"
+    }
+  },
+  "version": 1
+}

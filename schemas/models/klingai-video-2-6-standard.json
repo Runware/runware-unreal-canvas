@@ -1,0 +1,9 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.klingai-video-2-6-standard",
+  "displayName": "Kling VIDEO 2.6 Standard",
+  "category": "video-generator",
+  "capabilities": [
+    "txt2video"
+  ]
+}
