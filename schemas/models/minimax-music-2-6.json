@@ -1,0 +1,9 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.minimax-music-2-6",
+  "displayName": "MiniMax Music 2.6",
+  "category": "audio-generator",
+  "capabilities": [
+    "txt2audio"
+  ]
+}

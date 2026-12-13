@@ -1,0 +1,10 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.alibaba-qwen-image-3-0-pro",
+  "displayName": "Qwen-Image-3.0-Pro",
+  "category": "image-generator",
+  "capabilities": [
+    "txt2img",
+    "img2img"
+  ]
+}

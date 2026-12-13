@@ -1,0 +1,96 @@
+{
+  "kind": "service",
+  "id": "runware.canvas.ideogram-3-0-route",
+  "modelId": "runware.canvas.ideogram-3-0",
+  "label": "Ideogram 3.0",
+  "category": "image-generator",
+  "maxImageSlots": 0,
+  "paramShape": {
+    "promptRequired": true,
+    "maxPromptLength": 2000
+  },
+  "capabilities": [
+    "txt2img"
+  ],
+  "auth": "runware.canvas.key",
+  "provider": "runware.canvas.runware",
+  "params": [
+    {
+      "type": "negativePrompt",
+      "key": "negativePrompt"
+    },
+    {
+      "type": "number",
+      "key": "width",
+      "label": "Width",
+      "min": 512,
+      "max": 1536,
+      "integer": true,
+      "default": 1024
+    },
+    {
+      "type": "number",
+      "key": "height",
+      "label": "Height",
+      "min": 512,
+      "max": 1536,
+      "integer": true,
+      "default": 1024
+    },
+    {
+      "type": "number",
+      "key": "upscaleFactor",
+      "label": "Upscale Factor (1, 2, 4)",
+      "min": 1,
+      "max": 4,
+      "integer": true
+    },
+    {
+      "type": "seed",
+      "key": "seed"
+    }
+  ],
+  "outputMediaRequirements": {
+    "image": "runware-url:image"
+  },
+  "transport": {
+    "kind": "rest-sync",
+    "timeoutMs": 300000,
+    "request": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "imageInference",
+          "taskUUID": "2defae61-2be8-457b-8375-a5e487ef52ef",
+          "model": "ideogram:4@1",
+          "positivePrompt": "{{params.prompt}}",
+          "negativePrompt": {
+            "$if": "{{params.negativePrompt}}",
+            "value": "{{params.negativePrompt}}"
+          },
+          "width": "{{params.width}}",
+          "height": "{{params.height}}",
+          "upscaleFactor": {
+            "$if": "{{params.upscaleFactor}}",
+            "value": "{{params.upscaleFactor}}"
+          },
+          "seed": {
+            "$if": "{{params.seed}}",
+            "value": "{{params.seed}}"
+          },
+          "numberResults": 1,
+          "outputType": "URL",
+          "outputFormat": "PNG"
+        }
+      ]
+    },
+    "outputs": {
+      "image": "data.0.imageURL"
+    }
+  },
+  "version": 1
+}

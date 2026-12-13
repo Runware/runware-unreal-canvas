@@ -1,0 +1,160 @@
+{
+  "kind": "service",
+  "id": "runware.canvas.alibaba-qwen-image-2-1-turbo-route",
+  "modelId": "runware.canvas.alibaba-qwen-image-2-1-turbo",
+  "label": "Qwen-Image-2.1-Turbo",
+  "category": "image-generator",
+  "mediaRequirements": {
+    "image": "data-url"
+  },
+  "maxImageSlots": 10,
+  "paramShape": {
+    "promptRequired": true,
+    "maxPromptLength": 3000
+  },
+  "capabilities": [
+    "txt2img",
+    "img2img"
+  ],
+  "defaultCapability": "txt2img",
+  "capabilitySelector": {
+    "kind": "fieldPresence",
+    "rules": [
+      {
+        "anyOf": [
+          "image"
+        ],
+        "use": "img2img"
+      }
+    ]
+  },
+  "auth": "runware.canvas.key",
+  "provider": "runware.canvas.runware",
+  "params": [
+    {
+      "type": "number",
+      "key": "width",
+      "label": "Width",
+      "integer": true,
+      "default": 1024,
+      "min": 192,
+      "max": 4096
+    },
+    {
+      "type": "number",
+      "key": "height",
+      "label": "Height",
+      "integer": true,
+      "default": 1024,
+      "min": 192,
+      "max": 4096
+    },
+    {
+      "type": "toggle",
+      "key": "settings_promptExtend",
+      "label": "Prompt Extend",
+      "default": true
+    },
+    {
+      "type": "select",
+      "key": "settings_promptExtendMode",
+      "label": "Prompt Extend Mode",
+      "options": [
+        {
+          "value": "direct",
+          "label": "Direct prompt expansion"
+        },
+        {
+          "value": "agent",
+          "label": "Agent-based rewrite"
+        }
+      ],
+      "default": "direct"
+    },
+    {
+      "type": "toggle",
+      "key": "settings_thinking",
+      "label": "Thinking",
+      "default": false
+    },
+    {
+      "type": "seed",
+      "key": "seed"
+    }
+  ],
+  "outputMediaRequirements": {
+    "image": "runware-url:image"
+  },
+  "transport": {
+    "kind": "rest-sync",
+    "timeoutMs": 300000,
+    "request": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "imageInference",
+          "taskUUID": "4f87f0b0-17cf-4468-9924-4bf8f9f1f2f4",
+          "model": "alibaba:qwen-image@2.1-turbo",
+          "positivePrompt": "{{params.prompt}}",
+          "width": "{{params.width}}",
+          "height": "{{params.height}}",
+          "settings": {
+            "promptExtend": "{{params.settings_promptExtend}}",
+            "promptExtendMode": "{{params.settings_promptExtendMode}}",
+            "thinking": {
+              "$if": "{{params.settings_thinking}}",
+              "value": "{{params.settings_thinking}}"
+            }
+          },
+          "seed": {
+            "$if": "{{params.seed}}",
+            "value": "{{params.seed}}"
+          },
+          "numberResults": 1,
+          "outputType": "URL",
+          "outputFormat": "PNG"
+        }
+      ],
+      "variants": {
+        "img2img": {
+          "body": [
+            {
+              "taskType": "imageInference",
+              "taskUUID": "4f87f0b0-17cf-4468-9924-4bf8f9f1f2f4",
+              "model": "alibaba:qwen-image@2.1-turbo",
+              "positivePrompt": "{{params.prompt}}",
+              "inputs": {
+                "referenceImages": "{{inputs.image}}"
+              },
+              "width": "{{params.width}}",
+              "height": "{{params.height}}",
+              "settings": {
+                "promptExtend": "{{params.settings_promptExtend}}",
+                "promptExtendMode": "{{params.settings_promptExtendMode}}",
+                "thinking": {
+                  "$if": "{{params.settings_thinking}}",
+                  "value": "{{params.settings_thinking}}"
+                }
+              },
+              "seed": {
+                "$if": "{{params.seed}}",
+                "value": "{{params.seed}}"
+              },
+              "numberResults": 1,
+              "outputType": "URL",
+              "outputFormat": "PNG"
+            }
+          ]
+        }
+      }
+    },
+    "outputs": {
+      "image": "data.0.imageURL"
+    }
+  },
+  "version": 1
+}

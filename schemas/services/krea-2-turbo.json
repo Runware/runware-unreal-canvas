@@ -1,0 +1,155 @@
+{
+  "kind": "service",
+  "id": "runware.canvas.krea-2-turbo-route",
+  "modelId": "runware.canvas.krea-2-turbo",
+  "label": "Krea 2 Turbo",
+  "category": "image-generator",
+  "mediaRequirements": {
+    "image": "data-url"
+  },
+  "maxImageSlots": 4,
+  "paramShape": {
+    "promptRequired": true,
+    "maxPromptLength": 10000
+  },
+  "capabilities": [
+    "txt2img",
+    "img2img"
+  ],
+  "defaultCapability": "txt2img",
+  "capabilitySelector": {
+    "kind": "fieldPresence",
+    "rules": [
+      {
+        "anyOf": [
+          "image"
+        ],
+        "use": "img2img"
+      }
+    ]
+  },
+  "auth": "runware.canvas.key",
+  "provider": "runware.canvas.runware",
+  "params": [
+    {
+      "type": "number",
+      "key": "width",
+      "label": "Width",
+      "integer": true,
+      "default": 1024,
+      "min": 64,
+      "max": 2048,
+      "step": 16
+    },
+    {
+      "type": "number",
+      "key": "height",
+      "label": "Height",
+      "integer": true,
+      "default": 1024,
+      "min": 64,
+      "max": 2048,
+      "step": 16
+    },
+    {
+      "type": "number",
+      "key": "steps",
+      "label": "Steps",
+      "min": 1,
+      "max": 100,
+      "integer": true,
+      "default": 8
+    },
+    {
+      "type": "select",
+      "key": "acceleration",
+      "label": "Acceleration Option",
+      "options": [
+        {
+          "value": "none",
+          "label": "none"
+        },
+        {
+          "value": "low",
+          "label": "low"
+        },
+        {
+          "value": "medium",
+          "label": "medium"
+        },
+        {
+          "value": "high",
+          "label": "high"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "seed",
+      "key": "seed"
+    }
+  ],
+  "outputMediaRequirements": {
+    "image": "runware-url:image"
+  },
+  "transport": {
+    "kind": "rest-sync",
+    "timeoutMs": 300000,
+    "request": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "imageInference",
+          "taskUUID": "e87326f5-caad-44bc-9419-56c992810940",
+          "model": "krea:krea@2-turbo",
+          "positivePrompt": "{{params.prompt}}",
+          "width": "{{params.width}}",
+          "height": "{{params.height}}",
+          "steps": "{{params.steps}}",
+          "acceleration": "{{params.acceleration}}",
+          "seed": {
+            "$if": "{{params.seed}}",
+            "value": "{{params.seed}}"
+          },
+          "numberResults": 1,
+          "outputType": "URL",
+          "outputFormat": "PNG"
+        }
+      ],
+      "variants": {
+        "img2img": {
+          "body": [
+            {
+              "taskType": "imageInference",
+              "taskUUID": "e87326f5-caad-44bc-9419-56c992810940",
+              "model": "krea:krea@2-turbo",
+              "positivePrompt": "{{params.prompt}}",
+              "inputs": {
+                "referenceImages": "{{inputs.image}}"
+              },
+              "width": "{{params.width}}",
+              "height": "{{params.height}}",
+              "steps": "{{params.steps}}",
+              "acceleration": "{{params.acceleration}}",
+              "seed": {
+                "$if": "{{params.seed}}",
+                "value": "{{params.seed}}"
+              },
+              "numberResults": 1,
+              "outputType": "URL",
+              "outputFormat": "PNG"
+            }
+          ]
+        }
+      }
+    },
+    "outputs": {
+      "image": "data.0.imageURL"
+    }
+  },
+  "version": 1
+}

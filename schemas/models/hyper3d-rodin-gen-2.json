@@ -1,0 +1,10 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.hyper3d-rodin-gen-2",
+  "displayName": "Rodin Gen-2",
+  "category": "mesh-generator",
+  "capabilities": [
+    "txt2mesh",
+    "img2mesh"
+  ]
+}

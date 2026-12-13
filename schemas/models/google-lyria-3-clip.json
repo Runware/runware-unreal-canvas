@@ -1,0 +1,9 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.google-lyria-3-clip",
+  "displayName": "Lyria 3 Clip",
+  "category": "audio-generator",
+  "capabilities": [
+    "txt2audio"
+  ]
+}

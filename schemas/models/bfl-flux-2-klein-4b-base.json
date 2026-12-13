@@ -1,0 +1,10 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.bfl-flux-2-klein-4b-base",
+  "displayName": "FLUX.2 [klein] 4B Base",
+  "category": "image-generator",
+  "capabilities": [
+    "txt2img",
+    "img2img"
+  ]
+}

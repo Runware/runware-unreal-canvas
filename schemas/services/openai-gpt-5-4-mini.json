@@ -1,0 +1,178 @@
+{
+  "kind": "service",
+  "id": "runware.canvas.openai-gpt-5-4-mini-route",
+  "modelId": "runware.canvas.openai-gpt-5-4-mini",
+  "label": "GPT-5.4 Mini",
+  "category": "text-generator",
+  "mediaRequirements": {
+    "image": "data-url"
+  },
+  "maxImageSlots": 8,
+  "paramShape": {
+    "supportsCount": false
+  },
+  "capabilities": [
+    "txt2text",
+    "img2text"
+  ],
+  "defaultCapability": "txt2text",
+  "capabilitySelector": {
+    "kind": "fieldPresence",
+    "rules": [
+      {
+        "anyOf": [
+          "image"
+        ],
+        "use": "img2text"
+      }
+    ]
+  },
+  "auth": "runware.canvas.key",
+  "provider": "runware.canvas.runware",
+  "params": [
+    {
+      "type": "textArea",
+      "key": "settings_systemPrompt",
+      "label": "System Prompt",
+      "minHeight": 80
+    },
+    {
+      "type": "number",
+      "key": "settings_temperature",
+      "label": "Temperature",
+      "min": 0,
+      "max": 2,
+      "step": 0.01,
+      "default": 1
+    },
+    {
+      "type": "number",
+      "key": "settings_topP",
+      "label": "Top-P",
+      "min": 0,
+      "max": 1,
+      "step": 0.01,
+      "default": 0.95
+    },
+    {
+      "type": "number",
+      "key": "settings_maxTokens",
+      "label": "Max Tokens",
+      "min": 1,
+      "max": 128000,
+      "integer": true,
+      "default": 4096
+    },
+    {
+      "type": "select",
+      "key": "settings_thinkingLevel",
+      "label": "Thinking Level",
+      "options": [
+        {
+          "value": "low",
+          "label": "low"
+        },
+        {
+          "value": "medium",
+          "label": "medium"
+        },
+        {
+          "value": "high",
+          "label": "high"
+        },
+        {
+          "value": "xhigh",
+          "label": "xhigh"
+        }
+      ]
+    },
+    {
+      "type": "seed",
+      "key": "seed"
+    }
+  ],
+  "transport": {
+    "kind": "rest-sync",
+    "timeoutMs": 300000,
+    "request": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "textInference",
+          "taskUUID": "e61edaea-5d01-45e4-a2d8-4d90d944aa6f",
+          "model": "openai:gpt@5.4-mini",
+          "messages": [
+            {
+              "role": "user",
+              "content": "{{params.prompt}}"
+            }
+          ],
+          "settings": {
+            "systemPrompt": {
+              "$if": "{{params.settings_systemPrompt}}",
+              "value": "{{params.settings_systemPrompt}}"
+            },
+            "temperature": "{{params.settings_temperature}}",
+            "topP": "{{params.settings_topP}}",
+            "maxTokens": "{{params.settings_maxTokens}}",
+            "thinkingLevel": {
+              "$if": "{{params.settings_thinkingLevel}}",
+              "value": "{{params.settings_thinkingLevel}}"
+            }
+          },
+          "seed": {
+            "$if": "{{params.seed}}",
+            "value": "{{params.seed}}"
+          },
+          "numberResults": 1
+        }
+      ],
+      "variants": {
+        "img2text": {
+          "body": [
+            {
+              "taskType": "textInference",
+              "taskUUID": "e61edaea-5d01-45e4-a2d8-4d90d944aa6f",
+              "model": "openai:gpt@5.4-mini",
+              "messages": [
+                {
+                  "role": "user",
+                  "content": "{{params.prompt}}"
+                }
+              ],
+              "inputs": {
+                "images": "{{inputs.image}}"
+              },
+              "settings": {
+                "systemPrompt": {
+                  "$if": "{{params.settings_systemPrompt}}",
+                  "value": "{{params.settings_systemPrompt}}"
+                },
+                "temperature": "{{params.settings_temperature}}",
+                "topP": "{{params.settings_topP}}",
+                "maxTokens": "{{params.settings_maxTokens}}",
+                "thinkingLevel": {
+                  "$if": "{{params.settings_thinkingLevel}}",
+                  "value": "{{params.settings_thinkingLevel}}"
+                }
+              },
+              "seed": {
+                "$if": "{{params.seed}}",
+                "value": "{{params.seed}}"
+              },
+              "numberResults": 1
+            }
+          ]
+        }
+      }
+    },
+    "outputs": {
+      "text": "data.0.text"
+    }
+  },
+  "version": 1
+}

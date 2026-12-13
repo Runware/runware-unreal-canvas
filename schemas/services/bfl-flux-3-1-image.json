@@ -1,0 +1,159 @@
+{
+  "kind": "service",
+  "id": "runware.canvas.bfl-flux-3-1-image-route",
+  "modelId": "runware.canvas.bfl-flux-3-1-image",
+  "label": "FLUX 3.1 Image",
+  "category": "image-generator",
+  "mediaRequirements": {
+    "image": "data-url"
+  },
+  "maxImageSlots": 10,
+  "paramShape": {
+    "promptRequired": true,
+    "maxPromptLength": 32768
+  },
+  "capabilities": [
+    "txt2img",
+    "img2img"
+  ],
+  "defaultCapability": "txt2img",
+  "capabilitySelector": {
+    "kind": "fieldPresence",
+    "rules": [
+      {
+        "anyOf": [
+          "image"
+        ],
+        "use": "img2img"
+      }
+    ]
+  },
+  "auth": "runware.canvas.key",
+  "provider": "runware.canvas.runware",
+  "params": [
+    {
+      "type": "number",
+      "key": "width",
+      "label": "Width",
+      "integer": true,
+      "default": 1024,
+      "min": 177,
+      "max": 11600
+    },
+    {
+      "type": "number",
+      "key": "height",
+      "label": "Height",
+      "integer": true,
+      "default": 1024,
+      "min": 177,
+      "max": 11600
+    },
+    {
+      "type": "select",
+      "key": "settings_grounding",
+      "label": "Grounding",
+      "options": [
+        {
+          "value": "auto",
+          "label": "The model decides per request whether to search"
+        },
+        {
+          "value": "force",
+          "label": "Always searches"
+        },
+        {
+          "value": "off",
+          "label": "Never searches"
+        }
+      ],
+      "default": "off"
+    },
+    {
+      "type": "select",
+      "key": "settings_mode",
+      "label": "Mode",
+      "options": [
+        {
+          "value": "quality",
+          "label": "Better typography, consistency across many references and fine detail"
+        },
+        {
+          "value": "fast",
+          "label": "Lower cost per image, built for high volume"
+        }
+      ],
+      "default": "quality"
+    },
+    {
+      "type": "number",
+      "key": "settings_safetyTolerance",
+      "label": "Safety Tolerance",
+      "min": 0,
+      "max": 4,
+      "integer": true,
+      "default": 2
+    }
+  ],
+  "outputMediaRequirements": {
+    "image": "runware-url:image"
+  },
+  "transport": {
+    "kind": "rest-sync",
+    "timeoutMs": 300000,
+    "request": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "imageInference",
+          "taskUUID": "f075108e-86a5-45fa-b6e8-1fe9d6731634",
+          "model": "bfl:flux@3.1-image",
+          "positivePrompt": "{{params.prompt}}",
+          "width": "{{params.width}}",
+          "height": "{{params.height}}",
+          "settings": {
+            "grounding": "{{params.settings_grounding}}",
+            "mode": "{{params.settings_mode}}",
+            "safetyTolerance": "{{params.settings_safetyTolerance}}"
+          },
+          "numberResults": 1,
+          "outputType": "URL",
+          "outputFormat": "PNG"
+        }
+      ],
+      "variants": {
+        "img2img": {
+          "body": [
+            {
+              "taskType": "imageInference",
+              "taskUUID": "f075108e-86a5-45fa-b6e8-1fe9d6731634",
+              "model": "bfl:flux@3.1-image",
+              "positivePrompt": "{{params.prompt}}",
+              "inputs": {
+                "referenceImages": "{{inputs.image}}"
+              },
+              "width": "{{params.width}}",
+              "height": "{{params.height}}",
+              "settings": {
+                "grounding": "{{params.settings_grounding}}",
+                "mode": "{{params.settings_mode}}",
+                "safetyTolerance": "{{params.settings_safetyTolerance}}"
+              },
+              "numberResults": 1,
+              "outputType": "URL",
+              "outputFormat": "PNG"
+            }
+          ]
+        }
+      }
+    },
+    "outputs": {
+      "image": "data.0.imageURL"
+    }
+  },
+  "version": 1
+}

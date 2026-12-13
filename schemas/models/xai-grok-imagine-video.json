@@ -1,0 +1,11 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.xai-grok-imagine-video",
+  "displayName": "Grok Imagine Video",
+  "category": "video-generator",
+  "capabilities": [
+    "txt2video",
+    "img2video",
+    "vid2vid"
+  ]
+}

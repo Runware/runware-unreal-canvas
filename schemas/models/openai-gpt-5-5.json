@@ -1,0 +1,10 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.openai-gpt-5-5",
+  "displayName": "GPT-5.5",
+  "category": "text-generator",
+  "capabilities": [
+    "txt2text",
+    "img2text"
+  ]
+}

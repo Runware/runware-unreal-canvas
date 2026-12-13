@@ -1,0 +1,1654 @@
+{
+  "kind": "service",
+  "id": "runware.canvas.minimax-speech-02-route",
+  "modelId": "runware.canvas.minimax-speech-02",
+  "label": "MiniMax Speech 02",
+  "category": "audio-generator",
+  "paramShape": {
+    "promptRequired": true,
+    "maxPromptLength": 50000
+  },
+  "capabilities": [
+    "txt2audio"
+  ],
+  "auth": "runware.canvas.key",
+  "provider": "runware.canvas.runware",
+  "params": [
+    {
+      "type": "select",
+      "key": "settings_languageBoost",
+      "label": "Language Boost",
+      "options": [
+        {
+          "value": "zh",
+          "label": "zh"
+        },
+        {
+          "value": "yue",
+          "label": "yue"
+        },
+        {
+          "value": "en",
+          "label": "en"
+        },
+        {
+          "value": "ar",
+          "label": "ar"
+        },
+        {
+          "value": "ru",
+          "label": "ru"
+        },
+        {
+          "value": "es",
+          "label": "es"
+        },
+        {
+          "value": "fr",
+          "label": "fr"
+        },
+        {
+          "value": "pt",
+          "label": "pt"
+        },
+        {
+          "value": "de",
+          "label": "de"
+        },
+        {
+          "value": "tr",
+          "label": "tr"
+        },
+        {
+          "value": "nl",
+          "label": "nl"
+        },
+        {
+          "value": "uk",
+          "label": "uk"
+        },
+        {
+          "value": "vi",
+          "label": "vi"
+        },
+        {
+          "value": "id",
+          "label": "id"
+        },
+        {
+          "value": "ja",
+          "label": "ja"
+        },
+        {
+          "value": "it",
+          "label": "it"
+        },
+        {
+          "value": "ko",
+          "label": "ko"
+        },
+        {
+          "value": "th",
+          "label": "th"
+        },
+        {
+          "value": "pl",
+          "label": "pl"
+        },
+        {
+          "value": "ro",
+          "label": "ro"
+        },
+        {
+          "value": "el",
+          "label": "el"
+        },
+        {
+          "value": "cs",
+          "label": "cs"
+        },
+        {
+          "value": "fi",
+          "label": "fi"
+        },
+        {
+          "value": "hi",
+          "label": "hi"
+        },
+        {
+          "value": "bg",
+          "label": "bg"
+        },
+        {
+          "value": "da",
+          "label": "da"
+        },
+        {
+          "value": "he",
+          "label": "he"
+        },
+        {
+          "value": "ms",
+          "label": "ms"
+        },
+        {
+          "value": "sk",
+          "label": "sk"
+        },
+        {
+          "value": "sv",
+          "label": "sv"
+        },
+        {
+          "value": "hr",
+          "label": "hr"
+        },
+        {
+          "value": "hu",
+          "label": "hu"
+        },
+        {
+          "value": "no",
+          "label": "no"
+        },
+        {
+          "value": "sl",
+          "label": "sl"
+        },
+        {
+          "value": "ca",
+          "label": "ca"
+        },
+        {
+          "value": "nn",
+          "label": "nn"
+        },
+        {
+          "value": "af",
+          "label": "af"
+        },
+        {
+          "value": "auto",
+          "label": "auto"
+        }
+      ],
+      "default": "auto"
+    },
+    {
+      "type": "toggle",
+      "key": "settings_turbo",
+      "label": "Turbo",
+      "default": false
+    },
+    {
+      "type": "select",
+      "key": "speech_voice",
+      "label": "Voice",
+      "options": [
+        {
+          "value": "English_expressive_narrator",
+          "label": "English_expressive_narrator"
+        },
+        {
+          "value": "English_radiant_girl",
+          "label": "English_radiant_girl"
+        },
+        {
+          "value": "English_magnetic_voiced_man",
+          "label": "English_magnetic_voiced_man"
+        },
+        {
+          "value": "English_compelling_lady1",
+          "label": "English_compelling_lady1"
+        },
+        {
+          "value": "English_Aussie_Bloke",
+          "label": "English_Aussie_Bloke"
+        },
+        {
+          "value": "English_captivating_female1",
+          "label": "English_captivating_female1"
+        },
+        {
+          "value": "English_Upbeat_Woman",
+          "label": "English_Upbeat_Woman"
+        },
+        {
+          "value": "English_Trustworth_Man",
+          "label": "English_Trustworth_Man"
+        },
+        {
+          "value": "English_CalmWoman",
+          "label": "English_CalmWoman"
+        },
+        {
+          "value": "English_UpsetGirl",
+          "label": "English_UpsetGirl"
+        },
+        {
+          "value": "English_Gentle-voiced_man",
+          "label": "English_Gentle-voiced_man"
+        },
+        {
+          "value": "English_Whispering_girl",
+          "label": "English_Whispering_girl"
+        },
+        {
+          "value": "English_Diligent_Man",
+          "label": "English_Diligent_Man"
+        },
+        {
+          "value": "English_Graceful_Lady",
+          "label": "English_Graceful_Lady"
+        },
+        {
+          "value": "English_ReservedYoungMan",
+          "label": "English_ReservedYoungMan"
+        },
+        {
+          "value": "English_PlayfulGirl",
+          "label": "English_PlayfulGirl"
+        },
+        {
+          "value": "English_ManWithDeepVoice",
+          "label": "English_ManWithDeepVoice"
+        },
+        {
+          "value": "English_MaturePartner",
+          "label": "English_MaturePartner"
+        },
+        {
+          "value": "English_FriendlyPerson",
+          "label": "English_FriendlyPerson"
+        },
+        {
+          "value": "English_MatureBoss",
+          "label": "English_MatureBoss"
+        },
+        {
+          "value": "English_Debator",
+          "label": "English_Debator"
+        },
+        {
+          "value": "English_LovelyGirl",
+          "label": "English_LovelyGirl"
+        },
+        {
+          "value": "English_Steadymentor",
+          "label": "English_Steadymentor"
+        },
+        {
+          "value": "English_Deep-VoicedGentleman",
+          "label": "English_Deep-VoicedGentleman"
+        },
+        {
+          "value": "English_Wiselady",
+          "label": "English_Wiselady"
+        },
+        {
+          "value": "English_CaptivatingStoryteller",
+          "label": "English_CaptivatingStoryteller"
+        },
+        {
+          "value": "English_DecentYoungMan",
+          "label": "English_DecentYoungMan"
+        },
+        {
+          "value": "English_SentimentalLady",
+          "label": "English_SentimentalLady"
+        },
+        {
+          "value": "English_ImposingManner",
+          "label": "English_ImposingManner"
+        },
+        {
+          "value": "English_SadTeen",
+          "label": "English_SadTeen"
+        },
+        {
+          "value": "English_PassionateWarrior",
+          "label": "English_PassionateWarrior"
+        },
+        {
+          "value": "English_WiseScholar",
+          "label": "English_WiseScholar"
+        },
+        {
+          "value": "English_Soft-spokenGirl",
+          "label": "English_Soft-spokenGirl"
+        },
+        {
+          "value": "English_SereneWoman",
+          "label": "English_SereneWoman"
+        },
+        {
+          "value": "English_ConfidentWoman",
+          "label": "English_ConfidentWoman"
+        },
+        {
+          "value": "English_PatientMan",
+          "label": "English_PatientMan"
+        },
+        {
+          "value": "English_Comedian",
+          "label": "English_Comedian"
+        },
+        {
+          "value": "English_BossyLeader",
+          "label": "English_BossyLeader"
+        },
+        {
+          "value": "English_Strong-WilledBoy",
+          "label": "English_Strong-WilledBoy"
+        },
+        {
+          "value": "English_StressedLady",
+          "label": "English_StressedLady"
+        },
+        {
+          "value": "English_AssertiveQueen",
+          "label": "English_AssertiveQueen"
+        },
+        {
+          "value": "English_AnimeCharacter",
+          "label": "English_AnimeCharacter"
+        },
+        {
+          "value": "English_Jovialman",
+          "label": "English_Jovialman"
+        },
+        {
+          "value": "English_WhimsicalGirl",
+          "label": "English_WhimsicalGirl"
+        },
+        {
+          "value": "English_Kind-heartedGirl",
+          "label": "English_Kind-heartedGirl"
+        },
+        {
+          "value": "Chinese (Mandarin)_Reliable_Executive",
+          "label": "Chinese (Mandarin)_Reliable_Executive"
+        },
+        {
+          "value": "Chinese (Mandarin)_News_Anchor",
+          "label": "Chinese (Mandarin)_News_Anchor"
+        },
+        {
+          "value": "Chinese (Mandarin)_Unrestrained_Young_Man",
+          "label": "Chinese (Mandarin)_Unrestrained_Young_Man"
+        },
+        {
+          "value": "Chinese (Mandarin)_Mature_Woman",
+          "label": "Chinese (Mandarin)_Mature_Woman"
+        },
+        {
+          "value": "Arrogant_Miss",
+          "label": "Arrogant_Miss"
+        },
+        {
+          "value": "Robot_Armor",
+          "label": "Robot_Armor"
+        },
+        {
+          "value": "Chinese (Mandarin)_Kind-hearted_Antie",
+          "label": "Chinese (Mandarin)_Kind-hearted_Antie"
+        },
+        {
+          "value": "Chinese (Mandarin)_HK_Flight_Attendant",
+          "label": "Chinese (Mandarin)_HK_Flight_Attendant"
+        },
+        {
+          "value": "Chinese (Mandarin)_Humorous_Elder",
+          "label": "Chinese (Mandarin)_Humorous_Elder"
+        },
+        {
+          "value": "Chinese (Mandarin)_Gentleman",
+          "label": "Chinese (Mandarin)_Gentleman"
+        },
+        {
+          "value": "Chinese (Mandarin)_Warm_Bestie",
+          "label": "Chinese (Mandarin)_Warm_Bestie"
+        },
+        {
+          "value": "Chinese (Mandarin)_Stubborn_Friend",
+          "label": "Chinese (Mandarin)_Stubborn_Friend"
+        },
+        {
+          "value": "Chinese (Mandarin)_Sweet_Lady",
+          "label": "Chinese (Mandarin)_Sweet_Lady"
+        },
+        {
+          "value": "Chinese (Mandarin)_Southern_Young_Man",
+          "label": "Chinese (Mandarin)_Southern_Young_Man"
+        },
+        {
+          "value": "Chinese (Mandarin)_Wise_Women",
+          "label": "Chinese (Mandarin)_Wise_Women"
+        },
+        {
+          "value": "Chinese (Mandarin)_Gentle_Youth",
+          "label": "Chinese (Mandarin)_Gentle_Youth"
+        },
+        {
+          "value": "Chinese (Mandarin)_Warm_Girl",
+          "label": "Chinese (Mandarin)_Warm_Girl"
+        },
+        {
+          "value": "Chinese (Mandarin)_Male_Announcer",
+          "label": "Chinese (Mandarin)_Male_Announcer"
+        },
+        {
+          "value": "Chinese (Mandarin)_Kind-hearted_Elder",
+          "label": "Chinese (Mandarin)_Kind-hearted_Elder"
+        },
+        {
+          "value": "Chinese (Mandarin)_Cute_Spirit",
+          "label": "Chinese (Mandarin)_Cute_Spirit"
+        },
+        {
+          "value": "Chinese (Mandarin)_Radio_Host",
+          "label": "Chinese (Mandarin)_Radio_Host"
+        },
+        {
+          "value": "Chinese (Mandarin)_Lyrical_Voice",
+          "label": "Chinese (Mandarin)_Lyrical_Voice"
+        },
+        {
+          "value": "Chinese (Mandarin)_Straightforward_Boy",
+          "label": "Chinese (Mandarin)_Straightforward_Boy"
+        },
+        {
+          "value": "Chinese (Mandarin)_Sincere_Adult",
+          "label": "Chinese (Mandarin)_Sincere_Adult"
+        },
+        {
+          "value": "Chinese (Mandarin)_Gentle_Senior",
+          "label": "Chinese (Mandarin)_Gentle_Senior"
+        },
+        {
+          "value": "Chinese (Mandarin)_Crisp_Girl",
+          "label": "Chinese (Mandarin)_Crisp_Girl"
+        },
+        {
+          "value": "Chinese (Mandarin)_Pure-hearted_Boy",
+          "label": "Chinese (Mandarin)_Pure-hearted_Boy"
+        },
+        {
+          "value": "Chinese (Mandarin)_Soft_Girl",
+          "label": "Chinese (Mandarin)_Soft_Girl"
+        },
+        {
+          "value": "Chinese (Mandarin)_IntellectualGirl",
+          "label": "Chinese (Mandarin)_IntellectualGirl"
+        },
+        {
+          "value": "Chinese (Mandarin)_Warm_HeartedGirl",
+          "label": "Chinese (Mandarin)_Warm_HeartedGirl"
+        },
+        {
+          "value": "Chinese (Mandarin)_Laid_BackGirl",
+          "label": "Chinese (Mandarin)_Laid_BackGirl"
+        },
+        {
+          "value": "Chinese (Mandarin)_ExplorativeGirl",
+          "label": "Chinese (Mandarin)_ExplorativeGirl"
+        },
+        {
+          "value": "Chinese (Mandarin)_Warm-HeartedAunt",
+          "label": "Chinese (Mandarin)_Warm-HeartedAunt"
+        },
+        {
+          "value": "Chinese (Mandarin)_BashfulGirl",
+          "label": "Chinese (Mandarin)_BashfulGirl"
+        },
+        {
+          "value": "Japanese_IntellectualSenior",
+          "label": "Japanese_IntellectualSenior"
+        },
+        {
+          "value": "Japanese_DecisivePrincess",
+          "label": "Japanese_DecisivePrincess"
+        },
+        {
+          "value": "Japanese_LoyalKnight",
+          "label": "Japanese_LoyalKnight"
+        },
+        {
+          "value": "Japanese_DominantMan",
+          "label": "Japanese_DominantMan"
+        },
+        {
+          "value": "Japanese_SeriousCommander",
+          "label": "Japanese_SeriousCommander"
+        },
+        {
+          "value": "Japanese_ColdQueen",
+          "label": "Japanese_ColdQueen"
+        },
+        {
+          "value": "Japanese_DependableWoman",
+          "label": "Japanese_DependableWoman"
+        },
+        {
+          "value": "Japanese_GentleButler",
+          "label": "Japanese_GentleButler"
+        },
+        {
+          "value": "Japanese_KindLady",
+          "label": "Japanese_KindLady"
+        },
+        {
+          "value": "Japanese_CalmLady",
+          "label": "Japanese_CalmLady"
+        },
+        {
+          "value": "Japanese_OptimisticYouth",
+          "label": "Japanese_OptimisticYouth"
+        },
+        {
+          "value": "Japanese_GenerousIzakayaOwner",
+          "label": "Japanese_GenerousIzakayaOwner"
+        },
+        {
+          "value": "Japanese_SportyStudent",
+          "label": "Japanese_SportyStudent"
+        },
+        {
+          "value": "Japanese_InnocentBoy",
+          "label": "Japanese_InnocentBoy"
+        },
+        {
+          "value": "Japanese_GracefulMaiden",
+          "label": "Japanese_GracefulMaiden"
+        },
+        {
+          "value": "Cantonese_GentleLady",
+          "label": "Cantonese_GentleLady"
+        },
+        {
+          "value": "Cantonese_PlayfulMan",
+          "label": "Cantonese_PlayfulMan"
+        },
+        {
+          "value": "Cantonese_CuteGirl",
+          "label": "Cantonese_CuteGirl"
+        },
+        {
+          "value": "Cantonese_KindWoman",
+          "label": "Cantonese_KindWoman"
+        },
+        {
+          "value": "Korean_AirheadedGirl",
+          "label": "Korean_AirheadedGirl"
+        },
+        {
+          "value": "Korean_AthleticGirl",
+          "label": "Korean_AthleticGirl"
+        },
+        {
+          "value": "Korean_AthleticStudent",
+          "label": "Korean_AthleticStudent"
+        },
+        {
+          "value": "Korean_BraveAdventurer",
+          "label": "Korean_BraveAdventurer"
+        },
+        {
+          "value": "Korean_BraveFemaleWarrior",
+          "label": "Korean_BraveFemaleWarrior"
+        },
+        {
+          "value": "Korean_BraveYouth",
+          "label": "Korean_BraveYouth"
+        },
+        {
+          "value": "Korean_CalmGentleman",
+          "label": "Korean_CalmGentleman"
+        },
+        {
+          "value": "Korean_CalmLady",
+          "label": "Korean_CalmLady"
+        },
+        {
+          "value": "Korean_CaringWoman",
+          "label": "Korean_CaringWoman"
+        },
+        {
+          "value": "Korean_CharmingElderSister",
+          "label": "Korean_CharmingElderSister"
+        },
+        {
+          "value": "Korean_CharmingSister",
+          "label": "Korean_CharmingSister"
+        },
+        {
+          "value": "Korean_CheerfulBoyfriend",
+          "label": "Korean_CheerfulBoyfriend"
+        },
+        {
+          "value": "Korean_CheerfulCoolJunior",
+          "label": "Korean_CheerfulCoolJunior"
+        },
+        {
+          "value": "Korean_CheerfulLittleSister",
+          "label": "Korean_CheerfulLittleSister"
+        },
+        {
+          "value": "Korean_ChildhoodFriendGirl",
+          "label": "Korean_ChildhoodFriendGirl"
+        },
+        {
+          "value": "Korean_CockyGuy",
+          "label": "Korean_CockyGuy"
+        },
+        {
+          "value": "Korean_ColdGirl",
+          "label": "Korean_ColdGirl"
+        },
+        {
+          "value": "Korean_ColdYoungMan",
+          "label": "Korean_ColdYoungMan"
+        },
+        {
+          "value": "Korean_ConfidentBoss",
+          "label": "Korean_ConfidentBoss"
+        },
+        {
+          "value": "Korean_ConsiderateSenior",
+          "label": "Korean_ConsiderateSenior"
+        },
+        {
+          "value": "Korean_DecisiveQueen",
+          "label": "Korean_DecisiveQueen"
+        },
+        {
+          "value": "Korean_DominantMan",
+          "label": "Korean_DominantMan"
+        },
+        {
+          "value": "Korean_ElegantPrincess",
+          "label": "Korean_ElegantPrincess"
+        },
+        {
+          "value": "Korean_EnchantingSister",
+          "label": "Korean_EnchantingSister"
+        },
+        {
+          "value": "Korean_EnthusiasticTeen",
+          "label": "Korean_EnthusiasticTeen"
+        },
+        {
+          "value": "Korean_FriendlyBigSister",
+          "label": "Korean_FriendlyBigSister"
+        },
+        {
+          "value": "Korean_GentleBoss",
+          "label": "Korean_GentleBoss"
+        },
+        {
+          "value": "Korean_GentleWoman",
+          "label": "Korean_GentleWoman"
+        },
+        {
+          "value": "Korean_HaughtyLady",
+          "label": "Korean_HaughtyLady"
+        },
+        {
+          "value": "Korean_InnocentBoy",
+          "label": "Korean_InnocentBoy"
+        },
+        {
+          "value": "Korean_IntellectualMan",
+          "label": "Korean_IntellectualMan"
+        },
+        {
+          "value": "Korean_IntellectualSenior",
+          "label": "Korean_IntellectualSenior"
+        },
+        {
+          "value": "Korean_LonelyWarrior",
+          "label": "Korean_LonelyWarrior"
+        },
+        {
+          "value": "Korean_MatureLady",
+          "label": "Korean_MatureLady"
+        },
+        {
+          "value": "Korean_MysteriousGirl",
+          "label": "Korean_MysteriousGirl"
+        },
+        {
+          "value": "Korean_OptimisticYouth",
+          "label": "Korean_OptimisticYouth"
+        },
+        {
+          "value": "Korean_PlayboyCharmer",
+          "label": "Korean_PlayboyCharmer"
+        },
+        {
+          "value": "Korean_PossessiveMan",
+          "label": "Korean_PossessiveMan"
+        },
+        {
+          "value": "Korean_QuirkyGirl",
+          "label": "Korean_QuirkyGirl"
+        },
+        {
+          "value": "Korean_ReliableSister",
+          "label": "Korean_ReliableSister"
+        },
+        {
+          "value": "Korean_ReliableYouth",
+          "label": "Korean_ReliableYouth"
+        },
+        {
+          "value": "Korean_SassyGirl",
+          "label": "Korean_SassyGirl"
+        },
+        {
+          "value": "Korean_ShyGirl",
+          "label": "Korean_ShyGirl"
+        },
+        {
+          "value": "Korean_SoothingLady",
+          "label": "Korean_SoothingLady"
+        },
+        {
+          "value": "Korean_StrictBoss",
+          "label": "Korean_StrictBoss"
+        },
+        {
+          "value": "Korean_SweetGirl",
+          "label": "Korean_SweetGirl"
+        },
+        {
+          "value": "Korean_ThoughtfulWoman",
+          "label": "Korean_ThoughtfulWoman"
+        },
+        {
+          "value": "Korean_WiseElf",
+          "label": "Korean_WiseElf"
+        },
+        {
+          "value": "Korean_WiseTeacher",
+          "label": "Korean_WiseTeacher"
+        },
+        {
+          "value": "Spanish_SereneWoman",
+          "label": "Spanish_SereneWoman"
+        },
+        {
+          "value": "Spanish_MaturePartner",
+          "label": "Spanish_MaturePartner"
+        },
+        {
+          "value": "Spanish_CaptivatingStoryteller",
+          "label": "Spanish_CaptivatingStoryteller"
+        },
+        {
+          "value": "Spanish_Narrator",
+          "label": "Spanish_Narrator"
+        },
+        {
+          "value": "Spanish_WiseScholar",
+          "label": "Spanish_WiseScholar"
+        },
+        {
+          "value": "Spanish_Kind-heartedGirl",
+          "label": "Spanish_Kind-heartedGirl"
+        },
+        {
+          "value": "Spanish_DeterminedManager",
+          "label": "Spanish_DeterminedManager"
+        },
+        {
+          "value": "Spanish_BossyLeader",
+          "label": "Spanish_BossyLeader"
+        },
+        {
+          "value": "Spanish_ReservedYoungMan",
+          "label": "Spanish_ReservedYoungMan"
+        },
+        {
+          "value": "Spanish_ConfidentWoman",
+          "label": "Spanish_ConfidentWoman"
+        },
+        {
+          "value": "Spanish_ThoughtfulMan",
+          "label": "Spanish_ThoughtfulMan"
+        },
+        {
+          "value": "Spanish_Strong-WilledBoy",
+          "label": "Spanish_Strong-WilledBoy"
+        },
+        {
+          "value": "Spanish_SophisticatedLady",
+          "label": "Spanish_SophisticatedLady"
+        },
+        {
+          "value": "Spanish_RationalMan",
+          "label": "Spanish_RationalMan"
+        },
+        {
+          "value": "Spanish_AnimeCharacter",
+          "label": "Spanish_AnimeCharacter"
+        },
+        {
+          "value": "Spanish_Deep-tonedMan",
+          "label": "Spanish_Deep-tonedMan"
+        },
+        {
+          "value": "Spanish_Fussyhostess",
+          "label": "Spanish_Fussyhostess"
+        },
+        {
+          "value": "Spanish_SincereTeen",
+          "label": "Spanish_SincereTeen"
+        },
+        {
+          "value": "Spanish_FrankLady",
+          "label": "Spanish_FrankLady"
+        },
+        {
+          "value": "Spanish_Comedian",
+          "label": "Spanish_Comedian"
+        },
+        {
+          "value": "Spanish_Debator",
+          "label": "Spanish_Debator"
+        },
+        {
+          "value": "Spanish_ToughBoss",
+          "label": "Spanish_ToughBoss"
+        },
+        {
+          "value": "Spanish_Wiselady",
+          "label": "Spanish_Wiselady"
+        },
+        {
+          "value": "Spanish_Steadymentor",
+          "label": "Spanish_Steadymentor"
+        },
+        {
+          "value": "Spanish_Jovialman",
+          "label": "Spanish_Jovialman"
+        },
+        {
+          "value": "Spanish_SantaClaus",
+          "label": "Spanish_SantaClaus"
+        },
+        {
+          "value": "Spanish_Rudolph",
+          "label": "Spanish_Rudolph"
+        },
+        {
+          "value": "Spanish_Intonategirl",
+          "label": "Spanish_Intonategirl"
+        },
+        {
+          "value": "Spanish_Arnold",
+          "label": "Spanish_Arnold"
+        },
+        {
+          "value": "Spanish_Ghost",
+          "label": "Spanish_Ghost"
+        },
+        {
+          "value": "Spanish_HumorousElder",
+          "label": "Spanish_HumorousElder"
+        },
+        {
+          "value": "Spanish_EnergeticBoy",
+          "label": "Spanish_EnergeticBoy"
+        },
+        {
+          "value": "Spanish_WhimsicalGirl",
+          "label": "Spanish_WhimsicalGirl"
+        },
+        {
+          "value": "Spanish_StrictBoss",
+          "label": "Spanish_StrictBoss"
+        },
+        {
+          "value": "Spanish_ReliableMan",
+          "label": "Spanish_ReliableMan"
+        },
+        {
+          "value": "Spanish_SereneElder",
+          "label": "Spanish_SereneElder"
+        },
+        {
+          "value": "Spanish_AngryMan",
+          "label": "Spanish_AngryMan"
+        },
+        {
+          "value": "Spanish_AssertiveQueen",
+          "label": "Spanish_AssertiveQueen"
+        },
+        {
+          "value": "Spanish_CaringGirlfriend",
+          "label": "Spanish_CaringGirlfriend"
+        },
+        {
+          "value": "Spanish_PowerfulSoldier",
+          "label": "Spanish_PowerfulSoldier"
+        },
+        {
+          "value": "Spanish_PassionateWarrior",
+          "label": "Spanish_PassionateWarrior"
+        },
+        {
+          "value": "Spanish_ChattyGirl",
+          "label": "Spanish_ChattyGirl"
+        },
+        {
+          "value": "Spanish_RomanticHusband",
+          "label": "Spanish_RomanticHusband"
+        },
+        {
+          "value": "Spanish_CompellingGirl",
+          "label": "Spanish_CompellingGirl"
+        },
+        {
+          "value": "Spanish_PowerfulVeteran",
+          "label": "Spanish_PowerfulVeteran"
+        },
+        {
+          "value": "Spanish_SensibleManager",
+          "label": "Spanish_SensibleManager"
+        },
+        {
+          "value": "Spanish_ThoughtfulLady",
+          "label": "Spanish_ThoughtfulLady"
+        },
+        {
+          "value": "Portuguese_SentimentalLady",
+          "label": "Portuguese_SentimentalLady"
+        },
+        {
+          "value": "Portuguese_BossyLeader",
+          "label": "Portuguese_BossyLeader"
+        },
+        {
+          "value": "Portuguese_Wiselady",
+          "label": "Portuguese_Wiselady"
+        },
+        {
+          "value": "Portuguese_Strong-WilledBoy",
+          "label": "Portuguese_Strong-WilledBoy"
+        },
+        {
+          "value": "Portuguese_Deep-VoicedGentleman",
+          "label": "Portuguese_Deep-VoicedGentleman"
+        },
+        {
+          "value": "Portuguese_UpsetGirl",
+          "label": "Portuguese_UpsetGirl"
+        },
+        {
+          "value": "Portuguese_PassionateWarrior",
+          "label": "Portuguese_PassionateWarrior"
+        },
+        {
+          "value": "Portuguese_AnimeCharacter",
+          "label": "Portuguese_AnimeCharacter"
+        },
+        {
+          "value": "Portuguese_ConfidentWoman",
+          "label": "Portuguese_ConfidentWoman"
+        },
+        {
+          "value": "Portuguese_AngryMan",
+          "label": "Portuguese_AngryMan"
+        },
+        {
+          "value": "Portuguese_CaptivatingStoryteller",
+          "label": "Portuguese_CaptivatingStoryteller"
+        },
+        {
+          "value": "Portuguese_Godfather",
+          "label": "Portuguese_Godfather"
+        },
+        {
+          "value": "Portuguese_ReservedYoungMan",
+          "label": "Portuguese_ReservedYoungMan"
+        },
+        {
+          "value": "Portuguese_SmartYoungGirl",
+          "label": "Portuguese_SmartYoungGirl"
+        },
+        {
+          "value": "Portuguese_Kind-heartedGirl",
+          "label": "Portuguese_Kind-heartedGirl"
+        },
+        {
+          "value": "Portuguese_Pompouslady",
+          "label": "Portuguese_Pompouslady"
+        },
+        {
+          "value": "Portuguese_Grinch",
+          "label": "Portuguese_Grinch"
+        },
+        {
+          "value": "Portuguese_Debator",
+          "label": "Portuguese_Debator"
+        },
+        {
+          "value": "Portuguese_SweetGirl",
+          "label": "Portuguese_SweetGirl"
+        },
+        {
+          "value": "Portuguese_AttractiveGirl",
+          "label": "Portuguese_AttractiveGirl"
+        },
+        {
+          "value": "Portuguese_ThoughtfulMan",
+          "label": "Portuguese_ThoughtfulMan"
+        },
+        {
+          "value": "Portuguese_PlayfulGirl",
+          "label": "Portuguese_PlayfulGirl"
+        },
+        {
+          "value": "Portuguese_GorgeousLady",
+          "label": "Portuguese_GorgeousLady"
+        },
+        {
+          "value": "Portuguese_LovelyLady",
+          "label": "Portuguese_LovelyLady"
+        },
+        {
+          "value": "Portuguese_SereneWoman",
+          "label": "Portuguese_SereneWoman"
+        },
+        {
+          "value": "Portuguese_SadTeen",
+          "label": "Portuguese_SadTeen"
+        },
+        {
+          "value": "Portuguese_MaturePartner",
+          "label": "Portuguese_MaturePartner"
+        },
+        {
+          "value": "Portuguese_Comedian",
+          "label": "Portuguese_Comedian"
+        },
+        {
+          "value": "Portuguese_NaughtySchoolgirl",
+          "label": "Portuguese_NaughtySchoolgirl"
+        },
+        {
+          "value": "Portuguese_Narrator",
+          "label": "Portuguese_Narrator"
+        },
+        {
+          "value": "Portuguese_ToughBoss",
+          "label": "Portuguese_ToughBoss"
+        },
+        {
+          "value": "Portuguese_Fussyhostess",
+          "label": "Portuguese_Fussyhostess"
+        },
+        {
+          "value": "Portuguese_Dramatist",
+          "label": "Portuguese_Dramatist"
+        },
+        {
+          "value": "Portuguese_Steadymentor",
+          "label": "Portuguese_Steadymentor"
+        },
+        {
+          "value": "Portuguese_Jovialman",
+          "label": "Portuguese_Jovialman"
+        },
+        {
+          "value": "Portuguese_CharmingQueen",
+          "label": "Portuguese_CharmingQueen"
+        },
+        {
+          "value": "Portuguese_SantaClaus",
+          "label": "Portuguese_SantaClaus"
+        },
+        {
+          "value": "Portuguese_Rudolph",
+          "label": "Portuguese_Rudolph"
+        },
+        {
+          "value": "Portuguese_Arnold",
+          "label": "Portuguese_Arnold"
+        },
+        {
+          "value": "Portuguese_CharmingSanta",
+          "label": "Portuguese_CharmingSanta"
+        },
+        {
+          "value": "Portuguese_CharmingLady",
+          "label": "Portuguese_CharmingLady"
+        },
+        {
+          "value": "Portuguese_Ghost",
+          "label": "Portuguese_Ghost"
+        },
+        {
+          "value": "Portuguese_HumorousElder",
+          "label": "Portuguese_HumorousElder"
+        },
+        {
+          "value": "Portuguese_CalmLeader",
+          "label": "Portuguese_CalmLeader"
+        },
+        {
+          "value": "Portuguese_GentleTeacher",
+          "label": "Portuguese_GentleTeacher"
+        },
+        {
+          "value": "Portuguese_EnergeticBoy",
+          "label": "Portuguese_EnergeticBoy"
+        },
+        {
+          "value": "Portuguese_ReliableMan",
+          "label": "Portuguese_ReliableMan"
+        },
+        {
+          "value": "Portuguese_SereneElder",
+          "label": "Portuguese_SereneElder"
+        },
+        {
+          "value": "Portuguese_GrimReaper",
+          "label": "Portuguese_GrimReaper"
+        },
+        {
+          "value": "Portuguese_AssertiveQueen",
+          "label": "Portuguese_AssertiveQueen"
+        },
+        {
+          "value": "Portuguese_WhimsicalGirl",
+          "label": "Portuguese_WhimsicalGirl"
+        },
+        {
+          "value": "Portuguese_StressedLady",
+          "label": "Portuguese_StressedLady"
+        },
+        {
+          "value": "Portuguese_FriendlyNeighbor",
+          "label": "Portuguese_FriendlyNeighbor"
+        },
+        {
+          "value": "Portuguese_CaringGirlfriend",
+          "label": "Portuguese_CaringGirlfriend"
+        },
+        {
+          "value": "Portuguese_PowerfulSoldier",
+          "label": "Portuguese_PowerfulSoldier"
+        },
+        {
+          "value": "Portuguese_FascinatingBoy",
+          "label": "Portuguese_FascinatingBoy"
+        },
+        {
+          "value": "Portuguese_RomanticHusband",
+          "label": "Portuguese_RomanticHusband"
+        },
+        {
+          "value": "Portuguese_StrictBoss",
+          "label": "Portuguese_StrictBoss"
+        },
+        {
+          "value": "Portuguese_InspiringLady",
+          "label": "Portuguese_InspiringLady"
+        },
+        {
+          "value": "Portuguese_PlayfulSpirit",
+          "label": "Portuguese_PlayfulSpirit"
+        },
+        {
+          "value": "Portuguese_ElegantGirl",
+          "label": "Portuguese_ElegantGirl"
+        },
+        {
+          "value": "Portuguese_CompellingGirl",
+          "label": "Portuguese_CompellingGirl"
+        },
+        {
+          "value": "Portuguese_PowerfulVeteran",
+          "label": "Portuguese_PowerfulVeteran"
+        },
+        {
+          "value": "Portuguese_SensibleManager",
+          "label": "Portuguese_SensibleManager"
+        },
+        {
+          "value": "Portuguese_ThoughtfulLady",
+          "label": "Portuguese_ThoughtfulLady"
+        },
+        {
+          "value": "Portuguese_TheatricalActor",
+          "label": "Portuguese_TheatricalActor"
+        },
+        {
+          "value": "Portuguese_FragileBoy",
+          "label": "Portuguese_FragileBoy"
+        },
+        {
+          "value": "Portuguese_ChattyGirl",
+          "label": "Portuguese_ChattyGirl"
+        },
+        {
+          "value": "Portuguese_Conscientiousinstructor",
+          "label": "Portuguese_Conscientiousinstructor"
+        },
+        {
+          "value": "Portuguese_RationalMan",
+          "label": "Portuguese_RationalMan"
+        },
+        {
+          "value": "Portuguese_WiseScholar",
+          "label": "Portuguese_WiseScholar"
+        },
+        {
+          "value": "Portuguese_FrankLady",
+          "label": "Portuguese_FrankLady"
+        },
+        {
+          "value": "Portuguese_DeterminedManager",
+          "label": "Portuguese_DeterminedManager"
+        },
+        {
+          "value": "French_Male_Speech_New",
+          "label": "French_Male_Speech_New"
+        },
+        {
+          "value": "French_Female_News Anchor",
+          "label": "French_Female_News Anchor"
+        },
+        {
+          "value": "French_CasualMan",
+          "label": "French_CasualMan"
+        },
+        {
+          "value": "French_MovieLeadFemale",
+          "label": "French_MovieLeadFemale"
+        },
+        {
+          "value": "French_FemaleAnchor",
+          "label": "French_FemaleAnchor"
+        },
+        {
+          "value": "French_MaleNarrator",
+          "label": "French_MaleNarrator"
+        },
+        {
+          "value": "Indonesian_SweetGirl",
+          "label": "Indonesian_SweetGirl"
+        },
+        {
+          "value": "Indonesian_ReservedYoungMan",
+          "label": "Indonesian_ReservedYoungMan"
+        },
+        {
+          "value": "Indonesian_CharmingGirl",
+          "label": "Indonesian_CharmingGirl"
+        },
+        {
+          "value": "Indonesian_CalmWoman",
+          "label": "Indonesian_CalmWoman"
+        },
+        {
+          "value": "Indonesian_ConfidentWoman",
+          "label": "Indonesian_ConfidentWoman"
+        },
+        {
+          "value": "Indonesian_CaringMan",
+          "label": "Indonesian_CaringMan"
+        },
+        {
+          "value": "Indonesian_BossyLeader",
+          "label": "Indonesian_BossyLeader"
+        },
+        {
+          "value": "Indonesian_DeterminedBoy",
+          "label": "Indonesian_DeterminedBoy"
+        },
+        {
+          "value": "Indonesian_GentleGirl",
+          "label": "Indonesian_GentleGirl"
+        },
+        {
+          "value": "German_FriendlyMan",
+          "label": "German_FriendlyMan"
+        },
+        {
+          "value": "German_SweetLady",
+          "label": "German_SweetLady"
+        },
+        {
+          "value": "German_PlayfulMan",
+          "label": "German_PlayfulMan"
+        },
+        {
+          "value": "Russian_HandsomeChildhoodFriend",
+          "label": "Russian_HandsomeChildhoodFriend"
+        },
+        {
+          "value": "Russian_BrightHeroine",
+          "label": "Russian_BrightHeroine"
+        },
+        {
+          "value": "Russian_AmbitiousWoman",
+          "label": "Russian_AmbitiousWoman"
+        },
+        {
+          "value": "Russian_ReliableMan",
+          "label": "Russian_ReliableMan"
+        },
+        {
+          "value": "Russian_CrazyQueen",
+          "label": "Russian_CrazyQueen"
+        },
+        {
+          "value": "Russian_PessimisticGirl",
+          "label": "Russian_PessimisticGirl"
+        },
+        {
+          "value": "Russian_AttractiveGuy",
+          "label": "Russian_AttractiveGuy"
+        },
+        {
+          "value": "Russian_Bad-temperedBoy",
+          "label": "Russian_Bad-temperedBoy"
+        },
+        {
+          "value": "Italian_BraveHeroine",
+          "label": "Italian_BraveHeroine"
+        },
+        {
+          "value": "Italian_Narrator",
+          "label": "Italian_Narrator"
+        },
+        {
+          "value": "Italian_WanderingSorcerer",
+          "label": "Italian_WanderingSorcerer"
+        },
+        {
+          "value": "Italian_DiligentLeader",
+          "label": "Italian_DiligentLeader"
+        },
+        {
+          "value": "Dutch_kindhearted_girl",
+          "label": "Dutch_kindhearted_girl"
+        },
+        {
+          "value": "Dutch_bossy_leader",
+          "label": "Dutch_bossy_leader"
+        },
+        {
+          "value": "Vietnamese_kindhearted_girl",
+          "label": "Vietnamese_kindhearted_girl"
+        },
+        {
+          "value": "Arabic_CalmWoman",
+          "label": "Arabic_CalmWoman"
+        },
+        {
+          "value": "Arabic_FriendlyGuy",
+          "label": "Arabic_FriendlyGuy"
+        },
+        {
+          "value": "Turkish_CalmWoman",
+          "label": "Turkish_CalmWoman"
+        },
+        {
+          "value": "Turkish_Trustworthyman",
+          "label": "Turkish_Trustworthyman"
+        },
+        {
+          "value": "Ukrainian_CalmWoman",
+          "label": "Ukrainian_CalmWoman"
+        },
+        {
+          "value": "Ukrainian_WiseScholar",
+          "label": "Ukrainian_WiseScholar"
+        },
+        {
+          "value": "Thai_male_1_sample8",
+          "label": "Thai_male_1_sample8"
+        },
+        {
+          "value": "Thai_male_2_sample2",
+          "label": "Thai_male_2_sample2"
+        },
+        {
+          "value": "Thai_female_1_sample1",
+          "label": "Thai_female_1_sample1"
+        },
+        {
+          "value": "Thai_female_2_sample2",
+          "label": "Thai_female_2_sample2"
+        },
+        {
+          "value": "Polish_male_1_sample4",
+          "label": "Polish_male_1_sample4"
+        },
+        {
+          "value": "Polish_male_2_sample3",
+          "label": "Polish_male_2_sample3"
+        },
+        {
+          "value": "Polish_female_1_sample1",
+          "label": "Polish_female_1_sample1"
+        },
+        {
+          "value": "Polish_female_2_sample3",
+          "label": "Polish_female_2_sample3"
+        },
+        {
+          "value": "Romanian_male_1_sample2",
+          "label": "Romanian_male_1_sample2"
+        },
+        {
+          "value": "Romanian_male_2_sample1",
+          "label": "Romanian_male_2_sample1"
+        },
+        {
+          "value": "Romanian_female_1_sample4",
+          "label": "Romanian_female_1_sample4"
+        },
+        {
+          "value": "Romanian_female_2_sample1",
+          "label": "Romanian_female_2_sample1"
+        },
+        {
+          "value": "greek_male_1a_v1",
+          "label": "greek_male_1a_v1"
+        },
+        {
+          "value": "Greek_female_1_sample1",
+          "label": "Greek_female_1_sample1"
+        },
+        {
+          "value": "Greek_female_2_sample3",
+          "label": "Greek_female_2_sample3"
+        },
+        {
+          "value": "czech_male_1_v1",
+          "label": "czech_male_1_v1"
+        },
+        {
+          "value": "czech_female_5_v7",
+          "label": "czech_female_5_v7"
+        },
+        {
+          "value": "czech_female_2_v2",
+          "label": "czech_female_2_v2"
+        },
+        {
+          "value": "finnish_male_3_v1",
+          "label": "finnish_male_3_v1"
+        },
+        {
+          "value": "finnish_male_1_v2",
+          "label": "finnish_male_1_v2"
+        },
+        {
+          "value": "finnish_female_4_v1",
+          "label": "finnish_female_4_v1"
+        },
+        {
+          "value": "hindi_male_1_v2",
+          "label": "hindi_male_1_v2"
+        },
+        {
+          "value": "hindi_female_2_v1",
+          "label": "hindi_female_2_v1"
+        },
+        {
+          "value": "hindi_female_1_v2",
+          "label": "hindi_female_1_v2"
+        }
+      ],
+      "default": "English_expressive_narrator"
+    },
+    {
+      "type": "number",
+      "key": "speech_volume",
+      "label": "Volume",
+      "min": 1,
+      "max": 10,
+      "step": 0.1,
+      "default": 1
+    },
+    {
+      "type": "number",
+      "key": "speech_speed",
+      "label": "Speed",
+      "min": 0.5,
+      "max": 2,
+      "step": 0.01,
+      "default": 1
+    },
+    {
+      "type": "number",
+      "key": "speech_pitch",
+      "label": "Pitch",
+      "min": -12,
+      "max": 12,
+      "step": 1,
+      "integer": true,
+      "default": 0
+    },
+    {
+      "type": "select",
+      "key": "speech_emotion",
+      "label": "Emotion",
+      "options": [
+        {
+          "value": "happy",
+          "label": "happy"
+        },
+        {
+          "value": "sad",
+          "label": "sad"
+        },
+        {
+          "value": "angry",
+          "label": "angry"
+        },
+        {
+          "value": "fearful",
+          "label": "fearful"
+        },
+        {
+          "value": "disgusted",
+          "label": "disgusted"
+        },
+        {
+          "value": "surprised",
+          "label": "surprised"
+        },
+        {
+          "value": "calm",
+          "label": "calm"
+        }
+      ]
+    },
+    {
+      "type": "number",
+      "key": "audioSettings_bitrate",
+      "label": "Bitrate",
+      "min": 8,
+      "integer": true
+    },
+    {
+      "type": "number",
+      "key": "audioSettings_channels",
+      "label": "Channels",
+      "min": 1,
+      "max": 2,
+      "integer": true,
+      "default": 2
+    },
+    {
+      "type": "number",
+      "key": "audioSettings_sampleRate",
+      "label": "Sample Rate",
+      "integer": true
+    }
+  ],
+  "outputMediaRequirements": {
+    "audio": "runware-url:audio"
+  },
+  "transport": {
+    "kind": "rest-sync",
+    "timeoutMs": 600000,
+    "request": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "audioInference",
+          "taskUUID": "0c58e64f-750e-4d24-95fe-fe2d9a5a9e18",
+          "model": "minimax:speech@02",
+          "speech": {
+            "text": "{{params.prompt}}",
+            "voice": "{{params.speech_voice}}",
+            "volume": "{{params.speech_volume}}",
+            "speed": "{{params.speech_speed}}",
+            "pitch": "{{params.speech_pitch}}",
+            "emotion": {
+              "$if": "{{params.speech_emotion}}",
+              "value": "{{params.speech_emotion}}"
+            }
+          },
+          "settings": {
+            "languageBoost": "{{params.settings_languageBoost}}",
+            "turbo": {
+              "$if": "{{params.settings_turbo}}",
+              "value": "{{params.settings_turbo}}"
+            }
+          },
+          "audioSettings": {
+            "bitrate": {
+              "$if": "{{params.audioSettings_bitrate}}",
+              "value": "{{params.audioSettings_bitrate}}"
+            },
+            "channels": "{{params.audioSettings_channels}}",
+            "sampleRate": {
+              "$if": "{{params.audioSettings_sampleRate}}",
+              "value": "{{params.audioSettings_sampleRate}}"
+            }
+          },
+          "numberResults": 1,
+          "outputType": "URL",
+          "outputFormat": "MP3"
+        }
+      ]
+    },
+    "outputs": {
+      "audio": "data.0.audioURL"
+    }
+  },
+  "version": 1
+}

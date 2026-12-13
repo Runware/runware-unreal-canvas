@@ -1,0 +1,9 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.xai-tts",
+  "displayName": "xAI Text-to-Speech",
+  "category": "audio-generator",
+  "capabilities": [
+    "txt2audio"
+  ]
+}

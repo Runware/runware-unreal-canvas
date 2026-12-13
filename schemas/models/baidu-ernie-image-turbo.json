@@ -1,0 +1,9 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.baidu-ernie-image-turbo",
+  "displayName": "ERNIE-Image-Turbo",
+  "category": "image-generator",
+  "capabilities": [
+    "txt2img"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.google-gemini-3-8-flash-tts",
+  "displayName": "Gemini 3.8 Flash TTS",
+  "category": "audio-generator",
+  "capabilities": [
+    "txt2audio"
+  ]
+}

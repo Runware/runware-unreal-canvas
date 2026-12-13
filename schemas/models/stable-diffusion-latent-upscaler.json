@@ -1,0 +1,9 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.stable-diffusion-latent-upscaler",
+  "displayName": "Stable Diffusion Latent Upscaler",
+  "category": "image-upscaler",
+  "capabilities": [
+    "img2img"
+  ]
+}

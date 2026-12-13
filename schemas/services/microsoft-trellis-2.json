@@ -1,0 +1,164 @@
+{
+  "kind": "service",
+  "id": "runware.canvas.microsoft-trellis-2-route",
+  "modelId": "runware.canvas.microsoft-trellis-2",
+  "label": "TRELLIS.2",
+  "category": "mesh-generator",
+  "mediaRequirements": {
+    "image": "data-url"
+  },
+  "meshMetadata": {
+    "segmentation": false,
+    "multiview": false
+  },
+  "imageSlots": [
+    {
+      "key": "image",
+      "label": "Image",
+      "semantic": "source_image",
+      "required": true
+    }
+  ],
+  "capabilities": [
+    "img2mesh"
+  ],
+  "auth": "runware.canvas.key",
+  "provider": "runware.canvas.runware",
+  "params": [
+    {
+      "type": "number",
+      "key": "settings_resolution",
+      "label": "Resolution",
+      "min": 512,
+      "max": 1536,
+      "integer": true,
+      "default": 1024
+    },
+    {
+      "type": "select",
+      "key": "settings_alphaMode",
+      "label": "Alpha Mode",
+      "options": [
+        {
+          "value": "OPAQUE",
+          "label": "OPAQUE"
+        },
+        {
+          "value": "BLEND",
+          "label": "BLEND"
+        },
+        {
+          "value": "MASK",
+          "label": "MASK"
+        }
+      ],
+      "default": "OPAQUE"
+    },
+    {
+      "type": "number",
+      "key": "settings_decimationTarget",
+      "label": "Decimation Target",
+      "min": 5000,
+      "max": 1000000,
+      "integer": true,
+      "default": 500000
+    },
+    {
+      "type": "toggle",
+      "key": "settings_remesh",
+      "label": "Remesh",
+      "default": true
+    },
+    {
+      "type": "number",
+      "key": "settings_remeshBand",
+      "label": "Remesh Band",
+      "max": 16,
+      "default": 1
+    },
+    {
+      "type": "number",
+      "key": "settings_remeshProject",
+      "label": "Remesh Project",
+      "max": 1
+    },
+    {
+      "type": "select",
+      "key": "settings_textureFormat",
+      "label": "Texture Format",
+      "options": [
+        {
+          "value": "WEBP",
+          "label": "WEBP"
+        },
+        {
+          "value": "PNG",
+          "label": "PNG"
+        }
+      ],
+      "default": "WEBP"
+    },
+    {
+      "type": "number",
+      "key": "settings_textureSize",
+      "label": "Texture Size",
+      "min": 1024,
+      "max": 4096,
+      "step": 1024,
+      "integer": true,
+      "default": 2048
+    },
+    {
+      "type": "seed",
+      "key": "seed"
+    }
+  ],
+  "outputMediaRequirements": {
+    "mesh": "runware-url:mesh"
+  },
+  "transport": {
+    "kind": "rest-sync",
+    "timeoutMs": 900000,
+    "request": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "3dInference",
+          "taskUUID": "764a8a89-0bb9-4df1-aeb1-47b8de49a093",
+          "model": "microsoft:trellis-2@4b",
+          "inputs": {
+            "image": "{{inputs.image}}"
+          },
+          "settings": {
+            "resolution": "{{params.settings_resolution}}",
+            "alphaMode": "{{params.settings_alphaMode}}",
+            "decimationTarget": "{{params.settings_decimationTarget}}",
+            "remesh": "{{params.settings_remesh}}",
+            "remeshBand": "{{params.settings_remeshBand}}",
+            "remeshProject": {
+              "$if": "{{params.settings_remeshProject}}",
+              "value": "{{params.settings_remeshProject}}"
+            },
+            "textureFormat": "{{params.settings_textureFormat}}",
+            "textureSize": "{{params.settings_textureSize}}"
+          },
+          "seed": {
+            "$if": "{{params.seed}}",
+            "value": "{{params.seed}}"
+          },
+          "numberResults": 1,
+          "outputType": "URL",
+          "outputFormat": "GLB"
+        }
+      ]
+    },
+    "outputs": {
+      "mesh": "data.0.outputs.files.0.url"
+    }
+  },
+  "version": 1
+}

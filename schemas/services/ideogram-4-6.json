@@ -1,0 +1,198 @@
+{
+  "kind": "service",
+  "id": "runware.canvas.ideogram-4-6-route",
+  "modelId": "runware.canvas.ideogram-4-6",
+  "label": "Ideogram 4.6",
+  "category": "image-generator",
+  "mediaRequirements": {
+    "image": "data-url"
+  },
+  "maxImageSlots": 5,
+  "paramShape": {
+    "promptRequired": true,
+    "maxPromptLength": 10000
+  },
+  "capabilities": [
+    "txt2img",
+    "img2img"
+  ],
+  "defaultCapability": "txt2img",
+  "capabilitySelector": {
+    "kind": "fieldPresence",
+    "rules": [
+      {
+        "anyOf": [
+          "image"
+        ],
+        "use": "img2img"
+      }
+    ]
+  },
+  "auth": "runware.canvas.key",
+  "provider": "runware.canvas.runware",
+  "params": [
+    {
+      "type": "number",
+      "key": "width",
+      "label": "Width",
+      "integer": true,
+      "default": 1024,
+      "min": 256,
+      "max": 4096,
+      "step": 32
+    },
+    {
+      "type": "number",
+      "key": "height",
+      "label": "Height",
+      "integer": true,
+      "default": 1024,
+      "min": 256,
+      "max": 4096,
+      "step": 32
+    },
+    {
+      "type": "select",
+      "key": "settings_background",
+      "label": "Background",
+      "options": [
+        {
+          "value": "transparent",
+          "label": "Output with an alpha channel"
+        },
+        {
+          "value": "opaque",
+          "label": "Solid background"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "key": "settings_magicPrompt",
+      "label": "Magic Prompt",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Content-based enhancement"
+        },
+        {
+          "value": "on",
+          "label": "Always enhance"
+        },
+        {
+          "value": "off",
+          "label": "No enhancement"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "key": "settings_quality",
+      "label": "Quality",
+      "options": [
+        {
+          "value": "very_low",
+          "label": "very_low"
+        },
+        {
+          "value": "low",
+          "label": "low"
+        },
+        {
+          "value": "medium",
+          "label": "medium"
+        },
+        {
+          "value": "high",
+          "label": "high"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "seed",
+      "key": "seed"
+    }
+  ],
+  "outputMediaRequirements": {
+    "image": "runware-url:image"
+  },
+  "transport": {
+    "kind": "rest-sync",
+    "timeoutMs": 300000,
+    "request": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "imageInference",
+          "taskUUID": "897dab23-acac-4b8b-a3b1-a41c6a99555f",
+          "model": "ideogram:4.6@0",
+          "positivePrompt": "{{params.prompt}}",
+          "width": "{{params.width}}",
+          "height": "{{params.height}}",
+          "settings": {
+            "background": {
+              "$if": "{{params.settings_background}}",
+              "value": "{{params.settings_background}}"
+            },
+            "magicPrompt": {
+              "$if": "{{params.settings_magicPrompt}}",
+              "value": "{{params.settings_magicPrompt}}"
+            },
+            "quality": "{{params.settings_quality}}"
+          },
+          "seed": {
+            "$if": "{{params.seed}}",
+            "value": "{{params.seed}}"
+          },
+          "numberResults": 1,
+          "outputType": "URL",
+          "outputFormat": "PNG"
+        }
+      ],
+      "variants": {
+        "img2img": {
+          "body": [
+            {
+              "taskType": "imageInference",
+              "taskUUID": "897dab23-acac-4b8b-a3b1-a41c6a99555f",
+              "model": "ideogram:4.6@0",
+              "positivePrompt": "{{params.prompt}}",
+              "inputs": {
+                "referenceImages": "{{inputs.image}}"
+              },
+              "width": "{{params.width}}",
+              "height": "{{params.height}}",
+              "settings": {
+                "background": {
+                  "$if": "{{params.settings_background}}",
+                  "value": "{{params.settings_background}}"
+                },
+                "magicPrompt": {
+                  "$if": "{{params.settings_magicPrompt}}",
+                  "value": "{{params.settings_magicPrompt}}"
+                },
+                "quality": "{{params.settings_quality}}"
+              },
+              "seed": {
+                "$if": "{{params.seed}}",
+                "value": "{{params.seed}}"
+              },
+              "numberResults": 1,
+              "outputType": "URL",
+              "outputFormat": "PNG"
+            }
+          ]
+        }
+      }
+    },
+    "outputs": {
+      "image": "data.0.imageURL"
+    }
+  },
+  "version": 1
+}

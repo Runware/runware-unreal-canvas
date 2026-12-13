@@ -1,0 +1,67 @@
+{
+  "kind": "service",
+  "id": "runware.canvas.swinir-route",
+  "modelId": "runware.canvas.swinir",
+  "label": "SwinIR",
+  "category": "image-upscaler",
+  "mediaRequirements": {
+    "image": "data-url"
+  },
+  "imageSlots": [
+    {
+      "key": "image",
+      "label": "Image",
+      "required": true
+    }
+  ],
+  "maxImageSlots": 1,
+  "capabilities": [
+    "img2img"
+  ],
+  "auth": "runware.canvas.key",
+  "provider": "runware.canvas.runware",
+  "params": [
+    {
+      "type": "number",
+      "key": "upscaleFactor",
+      "label": "Upscale Factor (2, 4)",
+      "min": 2,
+      "max": 4,
+      "integer": true
+    }
+  ],
+  "outputMediaRequirements": {
+    "image": "runware-url:image"
+  },
+  "transport": {
+    "kind": "rest-sync",
+    "timeoutMs": 300000,
+    "request": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "upscale",
+          "taskUUID": "cc077307-6a76-4850-a1e9-b2a1be0a202d",
+          "model": "runware:503@1",
+          "inputs": {
+            "image": "{{inputs.image.0}}"
+          },
+          "upscaleFactor": {
+            "$if": "{{params.upscaleFactor}}",
+            "value": "{{params.upscaleFactor}}"
+          },
+          "outputType": "URL",
+          "outputFormat": "PNG"
+        }
+      ]
+    },
+    "outputs": {
+      "image": "data.0.imageURL"
+    }
+  },
+  "version": 1
+}

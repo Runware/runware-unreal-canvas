@@ -1,0 +1,9 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.mirelo-sfx-1-5",
+  "displayName": "Mirelo SFX 1.5",
+  "category": "audio-generator",
+  "capabilities": [
+    "txt2audio"
+  ]
+}

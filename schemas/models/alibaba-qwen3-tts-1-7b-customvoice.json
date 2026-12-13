@@ -1,0 +1,9 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.alibaba-qwen3-tts-1-7b-customvoice",
+  "displayName": "Qwen3-TTS 1.7B CustomVoice",
+  "category": "audio-generator",
+  "capabilities": [
+    "txt2audio"
+  ]
+}

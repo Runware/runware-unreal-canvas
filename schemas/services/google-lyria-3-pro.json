@@ -1,0 +1,79 @@
+{
+  "kind": "service",
+  "id": "runware.canvas.google-lyria-3-pro-route",
+  "modelId": "runware.canvas.google-lyria-3-pro",
+  "label": "Lyria 3 Pro",
+  "category": "audio-generator",
+  "paramShape": {
+    "promptRequired": true
+  },
+  "capabilities": [
+    "txt2audio"
+  ],
+  "auth": "runware.canvas.key",
+  "provider": "runware.canvas.runware",
+  "params": [
+    {
+      "type": "number",
+      "key": "audioSettings_bitrate",
+      "label": "Bitrate",
+      "min": 8,
+      "integer": true
+    },
+    {
+      "type": "number",
+      "key": "audioSettings_channels",
+      "label": "Channels",
+      "min": 1,
+      "max": 2,
+      "integer": true,
+      "default": 2
+    },
+    {
+      "type": "number",
+      "key": "audioSettings_sampleRate",
+      "label": "Sample Rate",
+      "integer": true
+    }
+  ],
+  "outputMediaRequirements": {
+    "audio": "runware-url:audio"
+  },
+  "transport": {
+    "kind": "rest-sync",
+    "timeoutMs": 600000,
+    "request": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "audioInference",
+          "taskUUID": "8eb9aaf6-2f47-42ca-abad-d0e1b215a1e9",
+          "model": "google:lyria@3-pro",
+          "positivePrompt": "{{params.prompt}}",
+          "audioSettings": {
+            "bitrate": {
+              "$if": "{{params.audioSettings_bitrate}}",
+              "value": "{{params.audioSettings_bitrate}}"
+            },
+            "channels": "{{params.audioSettings_channels}}",
+            "sampleRate": {
+              "$if": "{{params.audioSettings_sampleRate}}",
+              "value": "{{params.audioSettings_sampleRate}}"
+            }
+          },
+          "numberResults": 1,
+          "outputType": "URL",
+          "outputFormat": "MP3"
+        }
+      ]
+    },
+    "outputs": {
+      "audio": "data.0.audioURL"
+    }
+  },
+  "version": 1
+}

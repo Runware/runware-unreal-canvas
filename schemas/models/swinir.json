@@ -1,0 +1,9 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.swinir",
+  "displayName": "SwinIR",
+  "category": "image-upscaler",
+  "capabilities": [
+    "img2img"
+  ]
+}

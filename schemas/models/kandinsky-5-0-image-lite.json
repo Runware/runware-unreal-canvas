@@ -1,0 +1,10 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.kandinsky-5-0-image-lite",
+  "displayName": "Kandinsky 5.0 Image Lite",
+  "category": "image-generator",
+  "capabilities": [
+    "txt2img",
+    "img2img"
+  ]
+}

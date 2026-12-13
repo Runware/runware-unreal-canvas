@@ -1,0 +1,130 @@
+{
+  "kind": "service",
+  "id": "runware.canvas.alibaba-qwen-image-2-0-pro-route",
+  "modelId": "runware.canvas.alibaba-qwen-image-2-0-pro",
+  "label": "Qwen-Image-2.0-Pro",
+  "category": "image-generator",
+  "mediaRequirements": {
+    "image": "data-url"
+  },
+  "maxImageSlots": 3,
+  "paramShape": {
+    "promptRequired": true,
+    "maxPromptLength": 2000
+  },
+  "capabilities": [
+    "txt2img",
+    "img2img"
+  ],
+  "defaultCapability": "txt2img",
+  "capabilitySelector": {
+    "kind": "fieldPresence",
+    "rules": [
+      {
+        "anyOf": [
+          "image"
+        ],
+        "use": "img2img"
+      }
+    ]
+  },
+  "auth": "runware.canvas.key",
+  "provider": "runware.canvas.runware",
+  "params": [
+    {
+      "type": "negativePrompt",
+      "key": "negativePrompt"
+    },
+    {
+      "type": "number",
+      "key": "width",
+      "label": "Width",
+      "integer": true,
+      "default": 1024,
+      "min": 1,
+      "max": 4096,
+      "step": 1
+    },
+    {
+      "type": "number",
+      "key": "height",
+      "label": "Height",
+      "integer": true,
+      "default": 1024,
+      "min": 1,
+      "max": 4096,
+      "step": 1
+    },
+    {
+      "type": "toggle",
+      "key": "settings_promptExtend",
+      "label": "Prompt Extend",
+      "default": true
+    }
+  ],
+  "outputMediaRequirements": {
+    "image": "runware-url:image"
+  },
+  "transport": {
+    "kind": "rest-sync",
+    "timeoutMs": 300000,
+    "request": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "imageInference",
+          "taskUUID": "5ba9f8b1-3f75-44e2-9768-d5c97a53e2d1",
+          "model": "alibaba:qwen-image@2.0-pro",
+          "positivePrompt": "{{params.prompt}}",
+          "negativePrompt": {
+            "$if": "{{params.negativePrompt}}",
+            "value": "{{params.negativePrompt}}"
+          },
+          "width": "{{params.width}}",
+          "height": "{{params.height}}",
+          "settings": {
+            "promptExtend": "{{params.settings_promptExtend}}"
+          },
+          "numberResults": 1,
+          "outputType": "URL",
+          "outputFormat": "PNG"
+        }
+      ],
+      "variants": {
+        "img2img": {
+          "body": [
+            {
+              "taskType": "imageInference",
+              "taskUUID": "5ba9f8b1-3f75-44e2-9768-d5c97a53e2d1",
+              "model": "alibaba:qwen-image@2.0-pro",
+              "positivePrompt": "{{params.prompt}}",
+              "negativePrompt": {
+                "$if": "{{params.negativePrompt}}",
+                "value": "{{params.negativePrompt}}"
+              },
+              "inputs": {
+                "referenceImages": "{{inputs.image}}"
+              },
+              "width": "{{params.width}}",
+              "height": "{{params.height}}",
+              "settings": {
+                "promptExtend": "{{params.settings_promptExtend}}"
+              },
+              "numberResults": 1,
+              "outputType": "URL",
+              "outputFormat": "PNG"
+            }
+          ]
+        }
+      }
+    },
+    "outputs": {
+      "image": "data.0.imageURL"
+    }
+  },
+  "version": 1
+}

@@ -1,0 +1,9 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.topazlabs-wonder-3-5",
+  "displayName": "Topaz Labs Wonder 3.5",
+  "category": "image-upscaler",
+  "capabilities": [
+    "img2img"
+  ]
+}

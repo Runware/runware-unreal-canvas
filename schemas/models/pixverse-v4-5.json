@@ -1,0 +1,10 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.pixverse-v4-5",
+  "displayName": "PixVerse V4.5",
+  "category": "video-generator",
+  "capabilities": [
+    "txt2video",
+    "img2video"
+  ]
+}

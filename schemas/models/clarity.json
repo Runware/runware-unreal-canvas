@@ -1,0 +1,9 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.clarity",
+  "displayName": "Clarity",
+  "category": "image-upscaler",
+  "capabilities": [
+    "img2img"
+  ]
+}

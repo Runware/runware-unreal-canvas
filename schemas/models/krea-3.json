@@ -1,0 +1,10 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.krea-3",
+  "displayName": "Krea 3",
+  "category": "image-generator",
+  "capabilities": [
+    "txt2img",
+    "img2img"
+  ]
+}

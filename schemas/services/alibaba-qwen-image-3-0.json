@@ -1,0 +1,156 @@
+{
+  "kind": "service",
+  "id": "runware.canvas.alibaba-qwen-image-3-0-route",
+  "modelId": "runware.canvas.alibaba-qwen-image-3-0",
+  "label": "Qwen-Image-3.0",
+  "category": "image-generator",
+  "mediaRequirements": {
+    "image": "data-url"
+  },
+  "maxImageSlots": 3,
+  "paramShape": {
+    "promptRequired": true,
+    "maxPromptLength": 32000
+  },
+  "capabilities": [
+    "txt2img",
+    "img2img"
+  ],
+  "defaultCapability": "txt2img",
+  "capabilitySelector": {
+    "kind": "fieldPresence",
+    "rules": [
+      {
+        "anyOf": [
+          "image"
+        ],
+        "use": "img2img"
+      }
+    ]
+  },
+  "auth": "runware.canvas.key",
+  "provider": "runware.canvas.runware",
+  "params": [
+    {
+      "type": "negativePrompt",
+      "key": "negativePrompt"
+    },
+    {
+      "type": "number",
+      "key": "width",
+      "label": "Width",
+      "integer": true,
+      "default": 1024,
+      "min": 1
+    },
+    {
+      "type": "number",
+      "key": "height",
+      "label": "Height",
+      "integer": true,
+      "default": 1024,
+      "min": 1
+    },
+    {
+      "type": "toggle",
+      "key": "settings_promptExtend",
+      "label": "Prompt Extend",
+      "default": true
+    },
+    {
+      "type": "select",
+      "key": "settings_promptExtendMode",
+      "label": "Prompt Extend Mode",
+      "options": [
+        {
+          "value": "direct",
+          "label": "Direct prompt expansion"
+        },
+        {
+          "value": "agent",
+          "label": "Agent-based rewrite"
+        }
+      ],
+      "default": "direct"
+    },
+    {
+      "type": "seed",
+      "key": "seed"
+    }
+  ],
+  "outputMediaRequirements": {
+    "image": "runware-url:image"
+  },
+  "transport": {
+    "kind": "rest-sync",
+    "timeoutMs": 300000,
+    "request": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "imageInference",
+          "taskUUID": "670b945e-627d-4583-8ea4-99c317f459e4",
+          "model": "alibaba:qwen-image@3.0",
+          "positivePrompt": "{{params.prompt}}",
+          "negativePrompt": {
+            "$if": "{{params.negativePrompt}}",
+            "value": "{{params.negativePrompt}}"
+          },
+          "width": "{{params.width}}",
+          "height": "{{params.height}}",
+          "settings": {
+            "promptExtend": "{{params.settings_promptExtend}}",
+            "promptExtendMode": "{{params.settings_promptExtendMode}}"
+          },
+          "seed": {
+            "$if": "{{params.seed}}",
+            "value": "{{params.seed}}"
+          },
+          "numberResults": 1,
+          "outputType": "URL",
+          "outputFormat": "PNG"
+        }
+      ],
+      "variants": {
+        "img2img": {
+          "body": [
+            {
+              "taskType": "imageInference",
+              "taskUUID": "670b945e-627d-4583-8ea4-99c317f459e4",
+              "model": "alibaba:qwen-image@3.0",
+              "positivePrompt": "{{params.prompt}}",
+              "negativePrompt": {
+                "$if": "{{params.negativePrompt}}",
+                "value": "{{params.negativePrompt}}"
+              },
+              "inputs": {
+                "referenceImages": "{{inputs.image}}"
+              },
+              "width": "{{params.width}}",
+              "height": "{{params.height}}",
+              "settings": {
+                "promptExtend": "{{params.settings_promptExtend}}",
+                "promptExtendMode": "{{params.settings_promptExtendMode}}"
+              },
+              "seed": {
+                "$if": "{{params.seed}}",
+                "value": "{{params.seed}}"
+              },
+              "numberResults": 1,
+              "outputType": "URL",
+              "outputFormat": "PNG"
+            }
+          ]
+        }
+      }
+    },
+    "outputs": {
+      "image": "data.0.imageURL"
+    }
+  },
+  "version": 1
+}

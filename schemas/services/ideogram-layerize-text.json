@@ -1,0 +1,64 @@
+{
+  "kind": "service",
+  "id": "runware.canvas.ideogram-layerize-text-route",
+  "modelId": "runware.canvas.ideogram-layerize-text",
+  "label": "Ideogram Layerize Text",
+  "category": "image-generator",
+  "mediaRequirements": {
+    "image": "data-url"
+  },
+  "maxImageSlots": 1,
+  "paramShape": {
+    "promptRequired": false
+  },
+  "capabilities": [
+    "img2img"
+  ],
+  "auth": "runware.canvas.key",
+  "provider": "runware.canvas.runware",
+  "params": [
+    {
+      "type": "seed",
+      "key": "seed"
+    }
+  ],
+  "outputMediaRequirements": {
+    "image": "runware-url:image"
+  },
+  "transport": {
+    "kind": "rest-sync",
+    "timeoutMs": 300000,
+    "request": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "imageInference",
+          "taskUUID": "4001b09e-427c-4074-9bcc-0e6c97d332db",
+          "model": "ideogram:layerize-text@0",
+          "positivePrompt": {
+            "$if": "{{params.prompt}}",
+            "value": "{{params.prompt}}"
+          },
+          "inputs": {
+            "image": "{{inputs.image.0}}"
+          },
+          "seed": {
+            "$if": "{{params.seed}}",
+            "value": "{{params.seed}}"
+          },
+          "numberResults": 1,
+          "outputType": "URL",
+          "outputFormat": "PNG"
+        }
+      ]
+    },
+    "outputs": {
+      "image": "data.0.imageURL"
+    }
+  },
+  "version": 1
+}

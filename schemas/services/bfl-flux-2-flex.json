@@ -1,0 +1,140 @@
+{
+  "kind": "service",
+  "id": "runware.canvas.bfl-flux-2-flex-route",
+  "modelId": "runware.canvas.bfl-flux-2-flex",
+  "label": "FLUX.2 [flex]",
+  "category": "image-generator",
+  "mediaRequirements": {
+    "image": "data-url"
+  },
+  "maxImageSlots": 10,
+  "paramShape": {
+    "promptRequired": true,
+    "maxPromptLength": 32000
+  },
+  "capabilities": [
+    "txt2img",
+    "img2img"
+  ],
+  "defaultCapability": "txt2img",
+  "capabilitySelector": {
+    "kind": "fieldPresence",
+    "rules": [
+      {
+        "anyOf": [
+          "image"
+        ],
+        "use": "img2img"
+      }
+    ]
+  },
+  "auth": "runware.canvas.key",
+  "provider": "runware.canvas.runware",
+  "params": [
+    {
+      "type": "number",
+      "key": "width",
+      "label": "Width",
+      "integer": true,
+      "default": 1024,
+      "min": 256,
+      "max": 2048,
+      "step": 16
+    },
+    {
+      "type": "number",
+      "key": "height",
+      "label": "Height",
+      "integer": true,
+      "default": 1024,
+      "min": 256,
+      "max": 2048,
+      "step": 16
+    },
+    {
+      "type": "number",
+      "key": "steps",
+      "label": "Steps",
+      "min": 1,
+      "max": 50,
+      "integer": true,
+      "default": 20
+    },
+    {
+      "type": "number",
+      "key": "CFGScale",
+      "label": "CFG Scale",
+      "min": 1.5,
+      "max": 5,
+      "step": 0.01,
+      "default": 2.5
+    },
+    {
+      "type": "seed",
+      "key": "seed"
+    }
+  ],
+  "outputMediaRequirements": {
+    "image": "runware-url:image"
+  },
+  "transport": {
+    "kind": "rest-sync",
+    "timeoutMs": 300000,
+    "request": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "imageInference",
+          "taskUUID": "5c812ec6-4bf5-448d-9b64-e2ce1276e2bb",
+          "model": "bfl:6@1",
+          "positivePrompt": "{{params.prompt}}",
+          "width": "{{params.width}}",
+          "height": "{{params.height}}",
+          "steps": "{{params.steps}}",
+          "CFGScale": "{{params.CFGScale}}",
+          "seed": {
+            "$if": "{{params.seed}}",
+            "value": "{{params.seed}}"
+          },
+          "numberResults": 1,
+          "outputType": "URL",
+          "outputFormat": "PNG"
+        }
+      ],
+      "variants": {
+        "img2img": {
+          "body": [
+            {
+              "taskType": "imageInference",
+              "taskUUID": "5c812ec6-4bf5-448d-9b64-e2ce1276e2bb",
+              "model": "bfl:6@1",
+              "positivePrompt": "{{params.prompt}}",
+              "inputs": {
+                "referenceImages": "{{inputs.image}}"
+              },
+              "width": "{{params.width}}",
+              "height": "{{params.height}}",
+              "steps": "{{params.steps}}",
+              "CFGScale": "{{params.CFGScale}}",
+              "seed": {
+                "$if": "{{params.seed}}",
+                "value": "{{params.seed}}"
+              },
+              "numberResults": 1,
+              "outputType": "URL",
+              "outputFormat": "PNG"
+            }
+          ]
+        }
+      }
+    },
+    "outputs": {
+      "image": "data.0.imageURL"
+    }
+  },
+  "version": 1
+}

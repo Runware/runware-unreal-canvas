@@ -1,0 +1,378 @@
+{
+  "kind": "service",
+  "id": "runware.canvas.meshy-7-5-route",
+  "modelId": "runware.canvas.meshy-7-5",
+  "label": "Meshy-7.5",
+  "category": "mesh-generator",
+  "mediaRequirements": {
+    "image": "data-url"
+  },
+  "meshMetadata": {
+    "segmentation": false,
+    "multiview": false
+  },
+  "imageSlots": [
+    {
+      "key": "image",
+      "label": "Image",
+      "semantic": "source_image",
+      "required": false
+    }
+  ],
+  "paramShape": {
+    "promptRequired": false,
+    "maxPromptLength": 800
+  },
+  "capabilities": [
+    "txt2mesh",
+    "img2mesh"
+  ],
+  "defaultCapability": "txt2mesh",
+  "capabilitySelector": {
+    "kind": "fieldPresence",
+    "rules": [
+      {
+        "anyOf": [
+          "image"
+        ],
+        "use": "img2mesh"
+      }
+    ]
+  },
+  "auth": "runware.canvas.key",
+  "provider": "runware.canvas.runware",
+  "params": [
+    {
+      "type": "toggle",
+      "key": "settings_autoSize",
+      "label": "Auto Size",
+      "default": false
+    },
+    {
+      "type": "number",
+      "key": "settings_decimation",
+      "label": "Decimation",
+      "integer": true
+    },
+    {
+      "type": "select",
+      "key": "settings_geometryResolution",
+      "label": "Geometry Resolution",
+      "options": [
+        {
+          "value": "standard",
+          "label": "Standard detail"
+        },
+        {
+          "value": "2K",
+          "label": "Finer detail from an additional Ultra pass"
+        },
+        {
+          "value": "4K",
+          "label": "Finest detail from the Ultra pass and a super-resolution pass after it"
+        }
+      ],
+      "default": "standard"
+    },
+    {
+      "type": "toggle",
+      "key": "settings_imageEnhancement",
+      "label": "Image Enhancement",
+      "default": false
+    },
+    {
+      "type": "toggle",
+      "key": "settings_lowPoly",
+      "label": "Low Poly",
+      "default": false
+    },
+    {
+      "type": "select",
+      "key": "settings_lowPolyDetail",
+      "label": "Low Poly Detail",
+      "options": [
+        {
+          "value": "low",
+          "label": "Fewer faces, for a lighter model"
+        },
+        {
+          "value": "high",
+          "label": "More faces, closer to the main model"
+        }
+      ]
+    },
+    {
+      "type": "toggle",
+      "key": "settings_moderation",
+      "label": "Moderation",
+      "default": false
+    },
+    {
+      "type": "select",
+      "key": "settings_origin",
+      "label": "Origin",
+      "options": [
+        {
+          "value": "bottom",
+          "label": "bottom"
+        },
+        {
+          "value": "center",
+          "label": "center"
+        }
+      ]
+    },
+    {
+      "type": "toggle",
+      "key": "settings_pbr",
+      "label": "PBR",
+      "default": false
+    },
+    {
+      "type": "number",
+      "key": "settings_polyCount",
+      "label": "Poly Count",
+      "min": 100,
+      "max": 300000,
+      "integer": true
+    },
+    {
+      "type": "select",
+      "key": "settings_pose",
+      "label": "Pose",
+      "options": [
+        {
+          "value": "none",
+          "label": "none"
+        },
+        {
+          "value": "a-pose",
+          "label": "a-pose"
+        },
+        {
+          "value": "t-pose",
+          "label": "t-pose"
+        }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "toggle",
+      "key": "settings_remesh",
+      "label": "Remesh",
+      "default": false
+    },
+    {
+      "type": "toggle",
+      "key": "settings_texture",
+      "label": "Texture",
+      "default": true
+    },
+    {
+      "type": "select",
+      "key": "settings_textureModel",
+      "label": "Texture Model",
+      "options": [
+        {
+          "value": "meshy-7",
+          "label": "Meshy 7. Realistic, detailed textures"
+        },
+        {
+          "value": "meshy-n1",
+          "label": "Meshy N1. Stylized base color with few seams"
+        }
+      ],
+      "default": "meshy-7"
+    },
+    {
+      "type": "text",
+      "key": "settings_texturePrompt",
+      "label": "Texture Prompt"
+    },
+    {
+      "type": "number",
+      "key": "settings_textureSize",
+      "label": "Texture Size",
+      "min": 2048,
+      "max": 8192,
+      "integer": true,
+      "default": 2048
+    },
+    {
+      "type": "select",
+      "key": "settings_topology",
+      "label": "Topology",
+      "options": [
+        {
+          "value": "triangle",
+          "label": "triangle"
+        },
+        {
+          "value": "quad",
+          "label": "quad"
+        }
+      ]
+    }
+  ],
+  "outputMediaRequirements": {
+    "mesh": "runware-url:mesh"
+  },
+  "transport": {
+    "kind": "rest-sync",
+    "timeoutMs": 900000,
+    "request": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "3dInference",
+          "taskUUID": "f5aae57e-2fc8-46e1-a17b-4db68d3e89b1",
+          "model": "meshy:meshy@7.5",
+          "positivePrompt": {
+            "$if": "{{params.prompt}}",
+            "value": "{{params.prompt}}"
+          },
+          "settings": {
+            "autoSize": {
+              "$if": "{{params.settings_autoSize}}",
+              "value": "{{params.settings_autoSize}}"
+            },
+            "decimation": {
+              "$if": "{{params.settings_decimation}}",
+              "value": "{{params.settings_decimation}}"
+            },
+            "geometryResolution": "{{params.settings_geometryResolution}}",
+            "imageEnhancement": {
+              "$if": "{{params.settings_imageEnhancement}}",
+              "value": "{{params.settings_imageEnhancement}}"
+            },
+            "lowPoly": {
+              "$if": "{{params.settings_lowPoly}}",
+              "value": "{{params.settings_lowPoly}}"
+            },
+            "lowPolyDetail": {
+              "$if": "{{params.settings_lowPolyDetail}}",
+              "value": "{{params.settings_lowPolyDetail}}"
+            },
+            "moderation": {
+              "$if": "{{params.settings_moderation}}",
+              "value": "{{params.settings_moderation}}"
+            },
+            "origin": {
+              "$if": "{{params.settings_origin}}",
+              "value": "{{params.settings_origin}}"
+            },
+            "pbr": {
+              "$if": "{{params.settings_pbr}}",
+              "value": "{{params.settings_pbr}}"
+            },
+            "polyCount": {
+              "$if": "{{params.settings_polyCount}}",
+              "value": "{{params.settings_polyCount}}"
+            },
+            "pose": "{{params.settings_pose}}",
+            "remesh": {
+              "$if": "{{params.settings_remesh}}",
+              "value": "{{params.settings_remesh}}"
+            },
+            "texture": "{{params.settings_texture}}",
+            "textureModel": "{{params.settings_textureModel}}",
+            "texturePrompt": {
+              "$if": "{{params.settings_texturePrompt}}",
+              "value": "{{params.settings_texturePrompt}}"
+            },
+            "textureSize": "{{params.settings_textureSize}}",
+            "topology": {
+              "$if": "{{params.settings_topology}}",
+              "value": "{{params.settings_topology}}"
+            }
+          },
+          "numberResults": 1,
+          "outputType": "URL",
+          "outputFormat": "GLB"
+        }
+      ],
+      "variants": {
+        "img2mesh": {
+          "body": [
+            {
+              "taskType": "3dInference",
+              "taskUUID": "f5aae57e-2fc8-46e1-a17b-4db68d3e89b1",
+              "model": "meshy:meshy@7.5",
+              "inputs": {
+                "images": [
+                  "{{inputs.image}}"
+                ]
+              },
+              "settings": {
+                "autoSize": {
+                  "$if": "{{params.settings_autoSize}}",
+                  "value": "{{params.settings_autoSize}}"
+                },
+                "decimation": {
+                  "$if": "{{params.settings_decimation}}",
+                  "value": "{{params.settings_decimation}}"
+                },
+                "geometryResolution": "{{params.settings_geometryResolution}}",
+                "imageEnhancement": {
+                  "$if": "{{params.settings_imageEnhancement}}",
+                  "value": "{{params.settings_imageEnhancement}}"
+                },
+                "lowPoly": {
+                  "$if": "{{params.settings_lowPoly}}",
+                  "value": "{{params.settings_lowPoly}}"
+                },
+                "lowPolyDetail": {
+                  "$if": "{{params.settings_lowPolyDetail}}",
+                  "value": "{{params.settings_lowPolyDetail}}"
+                },
+                "moderation": {
+                  "$if": "{{params.settings_moderation}}",
+                  "value": "{{params.settings_moderation}}"
+                },
+                "origin": {
+                  "$if": "{{params.settings_origin}}",
+                  "value": "{{params.settings_origin}}"
+                },
+                "pbr": {
+                  "$if": "{{params.settings_pbr}}",
+                  "value": "{{params.settings_pbr}}"
+                },
+                "polyCount": {
+                  "$if": "{{params.settings_polyCount}}",
+                  "value": "{{params.settings_polyCount}}"
+                },
+                "pose": "{{params.settings_pose}}",
+                "remesh": {
+                  "$if": "{{params.settings_remesh}}",
+                  "value": "{{params.settings_remesh}}"
+                },
+                "texture": "{{params.settings_texture}}",
+                "textureModel": "{{params.settings_textureModel}}",
+                "texturePrompt": {
+                  "$if": "{{params.settings_texturePrompt}}",
+                  "value": "{{params.settings_texturePrompt}}"
+                },
+                "textureSize": "{{params.settings_textureSize}}",
+                "topology": {
+                  "$if": "{{params.settings_topology}}",
+                  "value": "{{params.settings_topology}}"
+                }
+              },
+              "numberResults": 1,
+              "outputType": "URL",
+              "outputFormat": "GLB"
+            }
+          ]
+        }
+      }
+    },
+    "outputs": {
+      "mesh": "data.0.outputs.files.0.url"
+    }
+  },
+  "version": 1
+}

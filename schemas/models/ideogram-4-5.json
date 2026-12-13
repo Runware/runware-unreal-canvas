@@ -1,0 +1,10 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.ideogram-4-5",
+  "displayName": "Ideogram 4.5",
+  "category": "image-generator",
+  "capabilities": [
+    "txt2img",
+    "img2img"
+  ]
+}

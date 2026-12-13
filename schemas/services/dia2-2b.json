@@ -1,0 +1,148 @@
+{
+  "kind": "service",
+  "id": "runware.canvas.dia2-2b-route",
+  "modelId": "runware.canvas.dia2-2b",
+  "label": "Dia2 2B",
+  "category": "audio-generator",
+  "paramShape": {
+    "promptRequired": true,
+    "maxPromptLength": 3000
+  },
+  "capabilities": [
+    "txt2audio"
+  ],
+  "auth": "runware.canvas.key",
+  "provider": "runware.canvas.runware",
+  "params": [
+    {
+      "type": "negativePrompt",
+      "key": "negativePrompt"
+    },
+    {
+      "type": "number",
+      "key": "CFGScale",
+      "label": "CFG Scale",
+      "min": 1,
+      "max": 30,
+      "step": 0.01,
+      "default": 3
+    },
+    {
+      "type": "number",
+      "key": "settings_temperature",
+      "label": "Temperature",
+      "min": 0,
+      "max": 5,
+      "default": 0.6
+    },
+    {
+      "type": "number",
+      "key": "settings_audioTemperature",
+      "label": "Audio Temperature",
+      "min": 0,
+      "max": 5,
+      "default": 0.8
+    },
+    {
+      "type": "toggle",
+      "key": "settings_includePrefix",
+      "label": "Include Prefix",
+      "default": false
+    },
+    {
+      "type": "number",
+      "key": "settings_topK",
+      "label": "Top K",
+      "min": 1,
+      "max": 500,
+      "integer": true,
+      "default": 50
+    },
+    {
+      "type": "number",
+      "key": "audioSettings_bitrate",
+      "label": "Bitrate",
+      "min": 8,
+      "integer": true
+    },
+    {
+      "type": "number",
+      "key": "audioSettings_channels",
+      "label": "Channels",
+      "min": 1,
+      "max": 2,
+      "integer": true,
+      "default": 2
+    },
+    {
+      "type": "number",
+      "key": "audioSettings_sampleRate",
+      "label": "Sample Rate",
+      "integer": true
+    },
+    {
+      "type": "seed",
+      "key": "seed"
+    }
+  ],
+  "outputMediaRequirements": {
+    "audio": "runware-url:audio"
+  },
+  "transport": {
+    "kind": "rest-sync",
+    "timeoutMs": 600000,
+    "request": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "audioInference",
+          "taskUUID": "18ccd28d-c6f6-4046-b471-90c440f35f6f",
+          "model": "runware:dia2@2b",
+          "negativePrompt": {
+            "$if": "{{params.negativePrompt}}",
+            "value": "{{params.negativePrompt}}"
+          },
+          "speech": {
+            "text": "{{params.prompt}}"
+          },
+          "CFGScale": "{{params.CFGScale}}",
+          "settings": {
+            "temperature": "{{params.settings_temperature}}",
+            "audioTemperature": "{{params.settings_audioTemperature}}",
+            "includePrefix": {
+              "$if": "{{params.settings_includePrefix}}",
+              "value": "{{params.settings_includePrefix}}"
+            },
+            "topK": "{{params.settings_topK}}"
+          },
+          "audioSettings": {
+            "bitrate": {
+              "$if": "{{params.audioSettings_bitrate}}",
+              "value": "{{params.audioSettings_bitrate}}"
+            },
+            "channels": "{{params.audioSettings_channels}}",
+            "sampleRate": {
+              "$if": "{{params.audioSettings_sampleRate}}",
+              "value": "{{params.audioSettings_sampleRate}}"
+            }
+          },
+          "seed": {
+            "$if": "{{params.seed}}",
+            "value": "{{params.seed}}"
+          },
+          "numberResults": 1,
+          "outputType": "URL",
+          "outputFormat": "MP3"
+        }
+      ]
+    },
+    "outputs": {
+      "audio": "data.0.audioURL"
+    }
+  },
+  "version": 1
+}

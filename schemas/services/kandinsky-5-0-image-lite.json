@@ -1,0 +1,213 @@
+{
+  "kind": "service",
+  "id": "runware.canvas.kandinsky-5-0-image-lite-route",
+  "modelId": "runware.canvas.kandinsky-5-0-image-lite",
+  "label": "Kandinsky 5.0 Image Lite",
+  "category": "image-generator",
+  "mediaRequirements": {
+    "image": "data-url"
+  },
+  "maxImageSlots": 1,
+  "paramShape": {
+    "promptRequired": true,
+    "maxPromptLength": 32000
+  },
+  "capabilities": [
+    "txt2img",
+    "img2img"
+  ],
+  "defaultCapability": "txt2img",
+  "capabilitySelector": {
+    "kind": "fieldPresence",
+    "rules": [
+      {
+        "anyOf": [
+          "image"
+        ],
+        "use": "img2img"
+      }
+    ]
+  },
+  "auth": "runware.canvas.key",
+  "provider": "runware.canvas.runware",
+  "params": [
+    {
+      "type": "negativePrompt",
+      "key": "negativePrompt"
+    },
+    {
+      "type": "number",
+      "key": "width",
+      "label": "Width",
+      "min": 640,
+      "max": 1408,
+      "integer": true,
+      "default": 1024
+    },
+    {
+      "type": "number",
+      "key": "height",
+      "label": "Height",
+      "min": 640,
+      "max": 1408,
+      "integer": true,
+      "default": 1024
+    },
+    {
+      "type": "number",
+      "key": "steps",
+      "label": "Steps",
+      "min": 10,
+      "max": 50,
+      "integer": true,
+      "default": 20
+    },
+    {
+      "type": "select",
+      "key": "scheduler",
+      "label": "Scheduler",
+      "options": [
+        {
+          "value": "DPM++ 2M Karras",
+          "label": "DPM++ 2M Karras"
+        },
+        {
+          "value": "DPM++ SDE Karras",
+          "label": "DPM++ SDE Karras"
+        },
+        {
+          "value": "DPM++ 2M SDE Exponential",
+          "label": "DPM++ 2M SDE Exponential"
+        },
+        {
+          "value": "DPM++ 2M SDE Karras",
+          "label": "DPM++ 2M SDE Karras"
+        },
+        {
+          "value": "Euler",
+          "label": "Euler"
+        },
+        {
+          "value": "Euler a",
+          "label": "Euler a"
+        },
+        {
+          "value": "Euler Trailing",
+          "label": "Euler Trailing"
+        },
+        {
+          "value": "LCM",
+          "label": "LCM"
+        },
+        {
+          "value": "DDIM",
+          "label": "DDIM"
+        },
+        {
+          "value": "DDPM",
+          "label": "DDPM"
+        },
+        {
+          "value": "PNDM",
+          "label": "PNDM"
+        },
+        {
+          "value": "UniPC",
+          "label": "UniPC"
+        }
+      ]
+    },
+    {
+      "type": "number",
+      "key": "CFGScale",
+      "label": "CFG Scale",
+      "min": 2,
+      "max": 10,
+      "step": 0.01,
+      "default": 7
+    },
+    {
+      "type": "seed",
+      "key": "seed"
+    }
+  ],
+  "outputMediaRequirements": {
+    "image": "runware-url:image"
+  },
+  "transport": {
+    "kind": "rest-sync",
+    "timeoutMs": 300000,
+    "request": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "imageInference",
+          "taskUUID": "4725ffc4-5c40-4eff-90e2-8ddbe8b2d6c1",
+          "model": "runware:kandinsky-5.0-image-lite@1",
+          "positivePrompt": "{{params.prompt}}",
+          "negativePrompt": {
+            "$if": "{{params.negativePrompt}}",
+            "value": "{{params.negativePrompt}}"
+          },
+          "width": "{{params.width}}",
+          "height": "{{params.height}}",
+          "steps": "{{params.steps}}",
+          "scheduler": {
+            "$if": "{{params.scheduler}}",
+            "value": "{{params.scheduler}}"
+          },
+          "CFGScale": "{{params.CFGScale}}",
+          "seed": {
+            "$if": "{{params.seed}}",
+            "value": "{{params.seed}}"
+          },
+          "numberResults": 1,
+          "outputType": "URL",
+          "outputFormat": "PNG"
+        }
+      ],
+      "variants": {
+        "img2img": {
+          "body": [
+            {
+              "taskType": "imageInference",
+              "taskUUID": "4725ffc4-5c40-4eff-90e2-8ddbe8b2d6c1",
+              "model": "runware:kandinsky-5.0-image-lite@1",
+              "positivePrompt": "{{params.prompt}}",
+              "negativePrompt": {
+                "$if": "{{params.negativePrompt}}",
+                "value": "{{params.negativePrompt}}"
+              },
+              "inputs": {
+                "referenceImages": "{{inputs.image}}"
+              },
+              "width": "{{params.width}}",
+              "height": "{{params.height}}",
+              "steps": "{{params.steps}}",
+              "scheduler": {
+                "$if": "{{params.scheduler}}",
+                "value": "{{params.scheduler}}"
+              },
+              "CFGScale": "{{params.CFGScale}}",
+              "seed": {
+                "$if": "{{params.seed}}",
+                "value": "{{params.seed}}"
+              },
+              "numberResults": 1,
+              "outputType": "URL",
+              "outputFormat": "PNG"
+            }
+          ]
+        }
+      }
+    },
+    "outputs": {
+      "image": "data.0.imageURL"
+    }
+  },
+  "version": 1
+}

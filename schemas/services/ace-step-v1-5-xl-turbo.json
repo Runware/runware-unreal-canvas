@@ -1,0 +1,399 @@
+{
+  "kind": "service",
+  "id": "runware.canvas.ace-step-v1-5-xl-turbo-route",
+  "modelId": "runware.canvas.ace-step-v1-5-xl-turbo",
+  "label": "ACE-Step v1.5 XL Turbo",
+  "category": "audio-generator",
+  "paramShape": {
+    "promptRequired": true,
+    "maxPromptLength": 3000
+  },
+  "capabilities": [
+    "txt2audio"
+  ],
+  "auth": "runware.canvas.key",
+  "provider": "runware.canvas.runware",
+  "params": [
+    {
+      "type": "number",
+      "key": "audioDuration",
+      "label": "Duration",
+      "min": 30,
+      "max": 300,
+      "step": 0.1,
+      "default": 60
+    },
+    {
+      "type": "number",
+      "key": "steps",
+      "label": "Steps",
+      "min": 1,
+      "max": 20,
+      "integer": true,
+      "default": 8
+    },
+    {
+      "type": "number",
+      "key": "strength",
+      "label": "Strength",
+      "min": 0,
+      "max": 1,
+      "step": 0.01
+    },
+    {
+      "type": "number",
+      "key": "settings_bpm",
+      "label": "BPM",
+      "min": 30,
+      "max": 300,
+      "integer": true
+    },
+    {
+      "type": "text",
+      "key": "settings_keyScale",
+      "label": "Key Scale"
+    },
+    {
+      "type": "text",
+      "key": "settings_lyrics",
+      "label": "Lyrics"
+    },
+    {
+      "type": "number",
+      "key": "settings_repaintingEnd",
+      "label": "Repainting End",
+      "min": 0,
+      "max": 300
+    },
+    {
+      "type": "number",
+      "key": "settings_repaintingStart",
+      "label": "Repainting Start",
+      "min": -300,
+      "max": 300
+    },
+    {
+      "type": "number",
+      "key": "settings_timeSignature",
+      "label": "Time Signature",
+      "min": 2,
+      "max": 6,
+      "integer": true
+    },
+    {
+      "type": "select",
+      "key": "settings_vocalLanguage",
+      "label": "Vocal Language",
+      "options": [
+        {
+          "value": "unknown",
+          "label": "unknown"
+        },
+        {
+          "value": "ar",
+          "label": "ar"
+        },
+        {
+          "value": "az",
+          "label": "az"
+        },
+        {
+          "value": "bg",
+          "label": "bg"
+        },
+        {
+          "value": "bn",
+          "label": "bn"
+        },
+        {
+          "value": "ca",
+          "label": "ca"
+        },
+        {
+          "value": "cs",
+          "label": "cs"
+        },
+        {
+          "value": "da",
+          "label": "da"
+        },
+        {
+          "value": "de",
+          "label": "de"
+        },
+        {
+          "value": "el",
+          "label": "el"
+        },
+        {
+          "value": "en",
+          "label": "en"
+        },
+        {
+          "value": "es",
+          "label": "es"
+        },
+        {
+          "value": "fa",
+          "label": "fa"
+        },
+        {
+          "value": "fi",
+          "label": "fi"
+        },
+        {
+          "value": "fr",
+          "label": "fr"
+        },
+        {
+          "value": "he",
+          "label": "he"
+        },
+        {
+          "value": "hi",
+          "label": "hi"
+        },
+        {
+          "value": "hr",
+          "label": "hr"
+        },
+        {
+          "value": "ht",
+          "label": "ht"
+        },
+        {
+          "value": "hu",
+          "label": "hu"
+        },
+        {
+          "value": "id",
+          "label": "id"
+        },
+        {
+          "value": "is",
+          "label": "is"
+        },
+        {
+          "value": "it",
+          "label": "it"
+        },
+        {
+          "value": "ja",
+          "label": "ja"
+        },
+        {
+          "value": "ko",
+          "label": "ko"
+        },
+        {
+          "value": "la",
+          "label": "la"
+        },
+        {
+          "value": "lt",
+          "label": "lt"
+        },
+        {
+          "value": "ms",
+          "label": "ms"
+        },
+        {
+          "value": "ne",
+          "label": "ne"
+        },
+        {
+          "value": "nl",
+          "label": "nl"
+        },
+        {
+          "value": "no",
+          "label": "no"
+        },
+        {
+          "value": "pa",
+          "label": "pa"
+        },
+        {
+          "value": "pl",
+          "label": "pl"
+        },
+        {
+          "value": "pt",
+          "label": "pt"
+        },
+        {
+          "value": "ro",
+          "label": "ro"
+        },
+        {
+          "value": "ru",
+          "label": "ru"
+        },
+        {
+          "value": "sa",
+          "label": "sa"
+        },
+        {
+          "value": "sk",
+          "label": "sk"
+        },
+        {
+          "value": "sr",
+          "label": "sr"
+        },
+        {
+          "value": "sv",
+          "label": "sv"
+        },
+        {
+          "value": "sw",
+          "label": "sw"
+        },
+        {
+          "value": "ta",
+          "label": "ta"
+        },
+        {
+          "value": "te",
+          "label": "te"
+        },
+        {
+          "value": "th",
+          "label": "th"
+        },
+        {
+          "value": "tl",
+          "label": "tl"
+        },
+        {
+          "value": "tr",
+          "label": "tr"
+        },
+        {
+          "value": "uk",
+          "label": "uk"
+        },
+        {
+          "value": "ur",
+          "label": "ur"
+        },
+        {
+          "value": "vi",
+          "label": "vi"
+        },
+        {
+          "value": "yue",
+          "label": "yue"
+        },
+        {
+          "value": "zh",
+          "label": "zh"
+        }
+      ],
+      "default": "en"
+    },
+    {
+      "type": "number",
+      "key": "audioSettings_bitrate",
+      "label": "Bitrate",
+      "min": 8,
+      "integer": true
+    },
+    {
+      "type": "number",
+      "key": "audioSettings_channels",
+      "label": "Channels",
+      "min": 1,
+      "max": 2,
+      "integer": true,
+      "default": 2
+    },
+    {
+      "type": "number",
+      "key": "audioSettings_sampleRate",
+      "label": "Sample Rate",
+      "integer": true
+    },
+    {
+      "type": "seed",
+      "key": "seed"
+    }
+  ],
+  "outputMediaRequirements": {
+    "audio": "runware-url:audio"
+  },
+  "transport": {
+    "kind": "rest-sync",
+    "timeoutMs": 600000,
+    "request": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "audioInference",
+          "taskUUID": "c1d973d4-c108-4dd3-82b5-bdbd7d242280",
+          "model": "runware:ace-step@v1.5-xl-turbo",
+          "positivePrompt": "{{params.prompt}}",
+          "duration": "{{params.audioDuration}}",
+          "steps": "{{params.steps}}",
+          "strength": {
+            "$if": "{{params.strength}}",
+            "value": "{{params.strength}}"
+          },
+          "settings": {
+            "bpm": {
+              "$if": "{{params.settings_bpm}}",
+              "value": "{{params.settings_bpm}}"
+            },
+            "keyScale": {
+              "$if": "{{params.settings_keyScale}}",
+              "value": "{{params.settings_keyScale}}"
+            },
+            "lyrics": {
+              "$if": "{{params.settings_lyrics}}",
+              "value": "{{params.settings_lyrics}}"
+            },
+            "repaintingEnd": {
+              "$if": "{{params.settings_repaintingEnd}}",
+              "value": "{{params.settings_repaintingEnd}}"
+            },
+            "repaintingStart": {
+              "$if": "{{params.settings_repaintingStart}}",
+              "value": "{{params.settings_repaintingStart}}"
+            },
+            "timeSignature": {
+              "$if": "{{params.settings_timeSignature}}",
+              "value": "{{params.settings_timeSignature}}"
+            },
+            "vocalLanguage": "{{params.settings_vocalLanguage}}"
+          },
+          "audioSettings": {
+            "bitrate": {
+              "$if": "{{params.audioSettings_bitrate}}",
+              "value": "{{params.audioSettings_bitrate}}"
+            },
+            "channels": "{{params.audioSettings_channels}}",
+            "sampleRate": {
+              "$if": "{{params.audioSettings_sampleRate}}",
+              "value": "{{params.audioSettings_sampleRate}}"
+            }
+          },
+          "seed": {
+            "$if": "{{params.seed}}",
+            "value": "{{params.seed}}"
+          },
+          "numberResults": 1,
+          "outputType": "URL",
+          "outputFormat": "MP3"
+        }
+      ]
+    },
+    "outputs": {
+      "audio": "data.0.audioURL"
+    }
+  },
+  "version": 1
+}

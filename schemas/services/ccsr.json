@@ -1,0 +1,131 @@
+{
+  "kind": "service",
+  "id": "runware.canvas.ccsr-route",
+  "modelId": "runware.canvas.ccsr",
+  "label": "CCSR",
+  "category": "image-upscaler",
+  "mediaRequirements": {
+    "image": "data-url"
+  },
+  "imageSlots": [
+    {
+      "key": "image",
+      "label": "Image",
+      "required": true
+    }
+  ],
+  "maxImageSlots": 1,
+  "capabilities": [
+    "img2img"
+  ],
+  "auth": "runware.canvas.key",
+  "provider": "runware.canvas.runware",
+  "params": [
+    {
+      "type": "number",
+      "key": "upscaleFactor",
+      "label": "Upscale Factor (2)",
+      "min": 2,
+      "max": 2,
+      "integer": true
+    },
+    {
+      "type": "text",
+      "key": "settings_positivePrompt",
+      "label": "Positive Prompt"
+    },
+    {
+      "type": "text",
+      "key": "settings_negativePrompt",
+      "label": "Negative Prompt"
+    },
+    {
+      "type": "number",
+      "key": "settings_seed",
+      "label": "Seed",
+      "min": 0,
+      "integer": true
+    },
+    {
+      "type": "number",
+      "key": "settings_steps",
+      "label": "Steps",
+      "min": 20,
+      "max": 60,
+      "integer": true
+    },
+    {
+      "type": "number",
+      "key": "settings_CFGScale",
+      "label": "CFG Scale",
+      "min": 0,
+      "step": 0.01
+    },
+    {
+      "type": "number",
+      "key": "settings_controlNetWeight",
+      "label": "ControlNet Weight",
+      "min": -4,
+      "max": 4,
+      "step": 0.01,
+      "default": 1
+    }
+  ],
+  "outputMediaRequirements": {
+    "image": "runware-url:image"
+  },
+  "transport": {
+    "kind": "rest-sync",
+    "timeoutMs": 300000,
+    "request": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "upscale",
+          "taskUUID": "7819d59c-aa01-472d-94fa-d1c3057ba09d",
+          "model": "runware:501@1",
+          "inputs": {
+            "image": "{{inputs.image.0}}"
+          },
+          "upscaleFactor": {
+            "$if": "{{params.upscaleFactor}}",
+            "value": "{{params.upscaleFactor}}"
+          },
+          "settings": {
+            "positivePrompt": {
+              "$if": "{{params.settings_positivePrompt}}",
+              "value": "{{params.settings_positivePrompt}}"
+            },
+            "negativePrompt": {
+              "$if": "{{params.settings_negativePrompt}}",
+              "value": "{{params.settings_negativePrompt}}"
+            },
+            "seed": {
+              "$if": "{{params.settings_seed}}",
+              "value": "{{params.settings_seed}}"
+            },
+            "steps": {
+              "$if": "{{params.settings_steps}}",
+              "value": "{{params.settings_steps}}"
+            },
+            "CFGScale": {
+              "$if": "{{params.settings_CFGScale}}",
+              "value": "{{params.settings_CFGScale}}"
+            },
+            "controlNetWeight": "{{params.settings_controlNetWeight}}"
+          },
+          "outputType": "URL",
+          "outputFormat": "PNG"
+        }
+      ]
+    },
+    "outputs": {
+      "image": "data.0.imageURL"
+    }
+  },
+  "version": 1
+}

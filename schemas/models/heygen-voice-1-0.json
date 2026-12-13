@@ -1,0 +1,9 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.heygen-voice-1-0",
+  "displayName": "HeyGen Voice 1.0",
+  "category": "audio-generator",
+  "capabilities": [
+    "txt2audio"
+  ]
+}

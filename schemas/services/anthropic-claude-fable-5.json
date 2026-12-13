@@ -1,0 +1,160 @@
+{
+  "kind": "service",
+  "id": "runware.canvas.anthropic-claude-fable-5-route",
+  "modelId": "runware.canvas.anthropic-claude-fable-5",
+  "label": "Claude Fable 5",
+  "category": "text-generator",
+  "mediaRequirements": {
+    "image": "data-url"
+  },
+  "maxImageSlots": 8,
+  "paramShape": {
+    "supportsCount": false
+  },
+  "capabilities": [
+    "txt2text",
+    "img2text"
+  ],
+  "defaultCapability": "txt2text",
+  "capabilitySelector": {
+    "kind": "fieldPresence",
+    "rules": [
+      {
+        "anyOf": [
+          "image"
+        ],
+        "use": "img2text"
+      }
+    ]
+  },
+  "auth": "runware.canvas.key",
+  "provider": "runware.canvas.runware",
+  "params": [
+    {
+      "type": "textArea",
+      "key": "settings_systemPrompt",
+      "label": "System Prompt",
+      "minHeight": 80
+    },
+    {
+      "type": "number",
+      "key": "settings_maxTokens",
+      "label": "Max Tokens",
+      "min": 1,
+      "max": 128000,
+      "integer": true
+    },
+    {
+      "type": "toggle",
+      "key": "settings_splitThinking",
+      "label": "Split Thinking",
+      "default": true
+    },
+    {
+      "type": "select",
+      "key": "settings_thinkingLevel",
+      "label": "Thinking Level",
+      "options": [
+        {
+          "value": "low",
+          "label": "low"
+        },
+        {
+          "value": "medium",
+          "label": "medium"
+        },
+        {
+          "value": "high",
+          "label": "high"
+        },
+        {
+          "value": "xhigh",
+          "label": "xhigh"
+        },
+        {
+          "value": "max",
+          "label": "max"
+        },
+        {
+          "value": "adaptive",
+          "label": "adaptive"
+        }
+      ],
+      "default": "high"
+    }
+  ],
+  "transport": {
+    "kind": "rest-sync",
+    "timeoutMs": 300000,
+    "request": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "textInference",
+          "taskUUID": "14546436-c45f-4e79-9c6a-b364c7a40832",
+          "model": "anthropic:claude@fable-5",
+          "messages": [
+            {
+              "role": "user",
+              "content": "{{params.prompt}}"
+            }
+          ],
+          "settings": {
+            "systemPrompt": {
+              "$if": "{{params.settings_systemPrompt}}",
+              "value": "{{params.settings_systemPrompt}}"
+            },
+            "maxTokens": {
+              "$if": "{{params.settings_maxTokens}}",
+              "value": "{{params.settings_maxTokens}}"
+            },
+            "splitThinking": "{{params.settings_splitThinking}}",
+            "thinkingLevel": "{{params.settings_thinkingLevel}}"
+          },
+          "numberResults": 1
+        }
+      ],
+      "variants": {
+        "img2text": {
+          "body": [
+            {
+              "taskType": "textInference",
+              "taskUUID": "14546436-c45f-4e79-9c6a-b364c7a40832",
+              "model": "anthropic:claude@fable-5",
+              "messages": [
+                {
+                  "role": "user",
+                  "content": "{{params.prompt}}"
+                }
+              ],
+              "inputs": {
+                "images": "{{inputs.image}}"
+              },
+              "settings": {
+                "systemPrompt": {
+                  "$if": "{{params.settings_systemPrompt}}",
+                  "value": "{{params.settings_systemPrompt}}"
+                },
+                "maxTokens": {
+                  "$if": "{{params.settings_maxTokens}}",
+                  "value": "{{params.settings_maxTokens}}"
+                },
+                "splitThinking": "{{params.settings_splitThinking}}",
+                "thinkingLevel": "{{params.settings_thinkingLevel}}"
+              },
+              "numberResults": 1
+            }
+          ]
+        }
+      }
+    },
+    "outputs": {
+      "text": "data.0.text"
+    }
+  },
+  "version": 1
+}

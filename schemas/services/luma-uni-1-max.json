@@ -1,0 +1,140 @@
+{
+  "kind": "service",
+  "id": "runware.canvas.luma-uni-1-max-route",
+  "modelId": "runware.canvas.luma-uni-1-max",
+  "label": "UNI-1 Max",
+  "category": "image-generator",
+  "mediaRequirements": {
+    "image": "data-url"
+  },
+  "maxImageSlots": 9,
+  "paramShape": {
+    "promptRequired": true,
+    "maxPromptLength": 6000
+  },
+  "capabilities": [
+    "txt2img",
+    "img2img"
+  ],
+  "defaultCapability": "txt2img",
+  "capabilitySelector": {
+    "kind": "fieldPresence",
+    "rules": [
+      {
+        "anyOf": [
+          "image"
+        ],
+        "use": "img2img"
+      }
+    ]
+  },
+  "auth": "runware.canvas.key",
+  "provider": "runware.canvas.runware",
+  "params": [
+    {
+      "type": "number",
+      "key": "width",
+      "label": "Width",
+      "min": 1248,
+      "max": 3360,
+      "integer": true,
+      "default": 2048
+    },
+    {
+      "type": "number",
+      "key": "height",
+      "label": "Height",
+      "min": 1248,
+      "max": 3360,
+      "integer": true,
+      "default": 2048
+    },
+    {
+      "type": "toggle",
+      "key": "settings_search",
+      "label": "Web Search",
+      "default": false
+    },
+    {
+      "type": "select",
+      "key": "settings_style",
+      "label": "Style",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Model selects the best style for the prompt"
+        },
+        {
+          "value": "manga",
+          "label": "Manga/anime aesthetic with ink outlines and screentone shading"
+        }
+      ],
+      "default": "auto"
+    }
+  ],
+  "outputMediaRequirements": {
+    "image": "runware-url:image"
+  },
+  "transport": {
+    "kind": "rest-sync",
+    "timeoutMs": 300000,
+    "request": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "imageInference",
+          "taskUUID": "53de71a9-8f41-4cf6-87bb-3f038b25dad3",
+          "model": "luma:uni@1-max",
+          "positivePrompt": "{{params.prompt}}",
+          "width": "{{params.width}}",
+          "height": "{{params.height}}",
+          "settings": {
+            "search": {
+              "$if": "{{params.settings_search}}",
+              "value": "{{params.settings_search}}"
+            },
+            "style": "{{params.settings_style}}"
+          },
+          "numberResults": 1,
+          "outputType": "URL",
+          "outputFormat": "PNG"
+        }
+      ],
+      "variants": {
+        "img2img": {
+          "body": [
+            {
+              "taskType": "imageInference",
+              "taskUUID": "53de71a9-8f41-4cf6-87bb-3f038b25dad3",
+              "model": "luma:uni@1-max",
+              "positivePrompt": "{{params.prompt}}",
+              "inputs": {
+                "referenceImages": "{{inputs.image}}"
+              },
+              "width": "{{params.width}}",
+              "height": "{{params.height}}",
+              "settings": {
+                "search": {
+                  "$if": "{{params.settings_search}}",
+                  "value": "{{params.settings_search}}"
+                },
+                "style": "{{params.settings_style}}"
+              },
+              "numberResults": 1,
+              "outputType": "URL",
+              "outputFormat": "PNG"
+            }
+          ]
+        }
+      }
+    },
+    "outputs": {
+      "image": "data.0.imageURL"
+    }
+  },
+  "version": 1
+}

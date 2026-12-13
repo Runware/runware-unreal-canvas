@@ -1,0 +1,68 @@
+{
+  "kind": "service",
+  "id": "runware.canvas.recraft-v4-1-pro-route",
+  "modelId": "runware.canvas.recraft-v4-1-pro",
+  "label": "Recraft V4.1 Pro",
+  "category": "image-generator",
+  "maxImageSlots": 0,
+  "paramShape": {
+    "promptRequired": true,
+    "maxPromptLength": 10000
+  },
+  "capabilities": [
+    "txt2img"
+  ],
+  "auth": "runware.canvas.key",
+  "provider": "runware.canvas.runware",
+  "params": [
+    {
+      "type": "number",
+      "key": "width",
+      "label": "Width",
+      "min": 1536,
+      "max": 3072,
+      "integer": true,
+      "default": 2048
+    },
+    {
+      "type": "number",
+      "key": "height",
+      "label": "Height",
+      "min": 1536,
+      "max": 3072,
+      "integer": true,
+      "default": 2048
+    }
+  ],
+  "outputMediaRequirements": {
+    "image": "runware-url:image"
+  },
+  "transport": {
+    "kind": "rest-sync",
+    "timeoutMs": 300000,
+    "request": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "imageInference",
+          "taskUUID": "6773a4ac-bea3-4d6e-b5a2-0ca17dd583a1",
+          "model": "recraft:v4.1-pro@0",
+          "positivePrompt": "{{params.prompt}}",
+          "width": "{{params.width}}",
+          "height": "{{params.height}}",
+          "numberResults": 1,
+          "outputType": "URL",
+          "outputFormat": "PNG"
+        }
+      ]
+    },
+    "outputs": {
+      "image": "data.0.imageURL"
+    }
+  },
+  "version": 1
+}

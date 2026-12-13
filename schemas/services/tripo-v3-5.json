@@ -1,0 +1,388 @@
+{
+  "kind": "service",
+  "id": "runware.canvas.tripo-v3-5-route",
+  "modelId": "runware.canvas.tripo-v3-5",
+  "label": "Tripo H3.5",
+  "category": "mesh-generator",
+  "mediaRequirements": {
+    "image": "data-url"
+  },
+  "meshMetadata": {
+    "segmentation": false,
+    "multiview": false
+  },
+  "imageSlots": [
+    {
+      "key": "image",
+      "label": "Image",
+      "semantic": "source_image",
+      "required": false
+    }
+  ],
+  "paramShape": {
+    "promptRequired": false,
+    "maxPromptLength": 1024
+  },
+  "capabilities": [
+    "txt2mesh",
+    "img2mesh"
+  ],
+  "defaultCapability": "txt2mesh",
+  "capabilitySelector": {
+    "kind": "fieldPresence",
+    "rules": [
+      {
+        "anyOf": [
+          "image"
+        ],
+        "use": "img2mesh"
+      }
+    ]
+  },
+  "auth": "runware.canvas.key",
+  "provider": "runware.canvas.runware",
+  "params": [
+    {
+      "type": "negativePrompt",
+      "key": "negativePrompt"
+    },
+    {
+      "type": "toggle",
+      "key": "settings_autoSize",
+      "label": "Auto Size",
+      "default": false
+    },
+    {
+      "type": "toggle",
+      "key": "settings_compress",
+      "label": "Compress",
+      "default": false
+    },
+    {
+      "type": "toggle",
+      "key": "settings_exportUV",
+      "label": "Export UV",
+      "default": true
+    },
+    {
+      "type": "number",
+      "key": "settings_faceLimit",
+      "label": "Face Limit",
+      "min": 1000,
+      "max": 5000000,
+      "integer": true
+    },
+    {
+      "type": "select",
+      "key": "settings_forwardAxis",
+      "label": "Forward Axis",
+      "options": [
+        {
+          "value": "+x",
+          "label": "+x"
+        },
+        {
+          "value": "-x",
+          "label": "-x"
+        },
+        {
+          "value": "-y",
+          "label": "-y"
+        },
+        {
+          "value": "+y",
+          "label": "+y"
+        }
+      ],
+      "default": "+x"
+    },
+    {
+      "type": "toggle",
+      "key": "settings_generateParts",
+      "label": "Generate Parts",
+      "default": false
+    },
+    {
+      "type": "select",
+      "key": "settings_geometryQuality",
+      "label": "Geometry Quality",
+      "options": [
+        {
+          "value": "standard",
+          "label": "Balanced detail and generation speed"
+        },
+        {
+          "value": "detailed",
+          "label": "Maximum geometric detail. Slower generation"
+        }
+      ],
+      "default": "standard"
+    },
+    {
+      "type": "toggle",
+      "key": "settings_imageAutoFix",
+      "label": "Image Auto Fix",
+      "default": false
+    },
+    {
+      "type": "number",
+      "key": "settings_imageSeed",
+      "label": "Image Seed",
+      "min": 0,
+      "max": 2147483647,
+      "integer": true
+    },
+    {
+      "type": "toggle",
+      "key": "settings_imageUpscale",
+      "label": "Image Upscale",
+      "default": false
+    },
+    {
+      "type": "select",
+      "key": "settings_orientation",
+      "label": "Orientation",
+      "options": [
+        {
+          "value": "default",
+          "label": "Default model orientation"
+        },
+        {
+          "value": "align_image",
+          "label": "Rotates the model to match the input image viewpoint"
+        }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "toggle",
+      "key": "settings_pbr",
+      "label": "PBR",
+      "default": true
+    },
+    {
+      "type": "toggle",
+      "key": "settings_removeLighting",
+      "label": "Remove Lighting",
+      "default": false
+    },
+    {
+      "type": "toggle",
+      "key": "settings_texture",
+      "label": "Texture",
+      "default": true
+    },
+    {
+      "type": "select",
+      "key": "settings_textureAlignment",
+      "label": "Texture Alignment",
+      "options": [
+        {
+          "value": "original_image",
+          "label": "Prioritizes visual fidelity to the source image. May introduce minor 3D inconsistencies"
+        },
+        {
+          "value": "geometry",
+          "label": "Prioritizes structural accuracy. May slightly deviate from original appearance"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "key": "settings_textureQuality",
+      "label": "Texture Quality",
+      "options": [
+        {
+          "value": "fast",
+          "label": "Fastest generation, with less texture detail at the same texture size as `standard`"
+        },
+        {
+          "value": "standard",
+          "label": "Balanced quality and speed"
+        },
+        {
+          "value": "detailed",
+          "label": "Higher-fidelity textures. Slower generation"
+        },
+        {
+          "value": "extreme",
+          "label": "8K textures at the highest fidelity"
+        }
+      ],
+      "default": "standard"
+    },
+    {
+      "type": "number",
+      "key": "settings_textureSeed",
+      "label": "Texture Seed",
+      "min": 0,
+      "max": 20240919,
+      "integer": true
+    },
+    {
+      "type": "seed",
+      "key": "seed"
+    }
+  ],
+  "outputMediaRequirements": {
+    "mesh": "runware-url:mesh"
+  },
+  "transport": {
+    "kind": "rest-sync",
+    "timeoutMs": 900000,
+    "request": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "3dInference",
+          "taskUUID": "5ca7a219-69c0-4a22-94af-a997e8a588e5",
+          "model": "tripo:v3.5@0",
+          "positivePrompt": {
+            "$if": "{{params.prompt}}",
+            "value": "{{params.prompt}}"
+          },
+          "negativePrompt": {
+            "$if": "{{params.negativePrompt}}",
+            "value": "{{params.negativePrompt}}"
+          },
+          "settings": {
+            "autoSize": {
+              "$if": "{{params.settings_autoSize}}",
+              "value": "{{params.settings_autoSize}}"
+            },
+            "compress": {
+              "$if": "{{params.settings_compress}}",
+              "value": "{{params.settings_compress}}"
+            },
+            "exportUV": "{{params.settings_exportUV}}",
+            "faceLimit": {
+              "$if": "{{params.settings_faceLimit}}",
+              "value": "{{params.settings_faceLimit}}"
+            },
+            "forwardAxis": "{{params.settings_forwardAxis}}",
+            "generateParts": {
+              "$if": "{{params.settings_generateParts}}",
+              "value": "{{params.settings_generateParts}}"
+            },
+            "geometryQuality": "{{params.settings_geometryQuality}}",
+            "imageAutoFix": {
+              "$if": "{{params.settings_imageAutoFix}}",
+              "value": "{{params.settings_imageAutoFix}}"
+            },
+            "imageSeed": {
+              "$if": "{{params.settings_imageSeed}}",
+              "value": "{{params.settings_imageSeed}}"
+            },
+            "imageUpscale": {
+              "$if": "{{params.settings_imageUpscale}}",
+              "value": "{{params.settings_imageUpscale}}"
+            },
+            "orientation": "{{params.settings_orientation}}",
+            "pbr": "{{params.settings_pbr}}",
+            "removeLighting": {
+              "$if": "{{params.settings_removeLighting}}",
+              "value": "{{params.settings_removeLighting}}"
+            },
+            "texture": "{{params.settings_texture}}",
+            "textureAlignment": {
+              "$if": "{{params.settings_textureAlignment}}",
+              "value": "{{params.settings_textureAlignment}}"
+            },
+            "textureQuality": "{{params.settings_textureQuality}}",
+            "textureSeed": {
+              "$if": "{{params.settings_textureSeed}}",
+              "value": "{{params.settings_textureSeed}}"
+            }
+          },
+          "seed": {
+            "$if": "{{params.seed}}",
+            "value": "{{params.seed}}"
+          },
+          "numberResults": 1,
+          "outputType": "URL",
+          "outputFormat": "GLB"
+        }
+      ],
+      "variants": {
+        "img2mesh": {
+          "body": [
+            {
+              "taskType": "3dInference",
+              "taskUUID": "5ca7a219-69c0-4a22-94af-a997e8a588e5",
+              "model": "tripo:v3.5@0",
+              "inputs": {
+                "images": [
+                  "{{inputs.image}}"
+                ]
+              },
+              "settings": {
+                "autoSize": {
+                  "$if": "{{params.settings_autoSize}}",
+                  "value": "{{params.settings_autoSize}}"
+                },
+                "compress": {
+                  "$if": "{{params.settings_compress}}",
+                  "value": "{{params.settings_compress}}"
+                },
+                "exportUV": "{{params.settings_exportUV}}",
+                "faceLimit": {
+                  "$if": "{{params.settings_faceLimit}}",
+                  "value": "{{params.settings_faceLimit}}"
+                },
+                "forwardAxis": "{{params.settings_forwardAxis}}",
+                "generateParts": {
+                  "$if": "{{params.settings_generateParts}}",
+                  "value": "{{params.settings_generateParts}}"
+                },
+                "geometryQuality": "{{params.settings_geometryQuality}}",
+                "imageAutoFix": {
+                  "$if": "{{params.settings_imageAutoFix}}",
+                  "value": "{{params.settings_imageAutoFix}}"
+                },
+                "imageSeed": {
+                  "$if": "{{params.settings_imageSeed}}",
+                  "value": "{{params.settings_imageSeed}}"
+                },
+                "imageUpscale": {
+                  "$if": "{{params.settings_imageUpscale}}",
+                  "value": "{{params.settings_imageUpscale}}"
+                },
+                "orientation": "{{params.settings_orientation}}",
+                "pbr": "{{params.settings_pbr}}",
+                "removeLighting": {
+                  "$if": "{{params.settings_removeLighting}}",
+                  "value": "{{params.settings_removeLighting}}"
+                },
+                "texture": "{{params.settings_texture}}",
+                "textureAlignment": {
+                  "$if": "{{params.settings_textureAlignment}}",
+                  "value": "{{params.settings_textureAlignment}}"
+                },
+                "textureQuality": "{{params.settings_textureQuality}}",
+                "textureSeed": {
+                  "$if": "{{params.settings_textureSeed}}",
+                  "value": "{{params.settings_textureSeed}}"
+                }
+              },
+              "seed": {
+                "$if": "{{params.seed}}",
+                "value": "{{params.seed}}"
+              },
+              "numberResults": 1,
+              "outputType": "URL",
+              "outputFormat": "GLB"
+            }
+          ]
+        }
+      }
+    },
+    "outputs": {
+      "mesh": "data.0.outputs.files.0.url"
+    }
+  },
+  "version": 1
+}

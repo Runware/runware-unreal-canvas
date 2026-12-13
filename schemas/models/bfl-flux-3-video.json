@@ -1,0 +1,10 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.bfl-flux-3-video",
+  "displayName": "FLUX 3 Video",
+  "category": "video-generator",
+  "capabilities": [
+    "txt2video",
+    "img2video"
+  ]
+}

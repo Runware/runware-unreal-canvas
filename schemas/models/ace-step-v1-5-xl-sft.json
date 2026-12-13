@@ -1,0 +1,9 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.ace-step-v1-5-xl-sft",
+  "displayName": "ACE-Step v1.5 XL SFT",
+  "category": "audio-generator",
+  "capabilities": [
+    "txt2audio"
+  ]
+}

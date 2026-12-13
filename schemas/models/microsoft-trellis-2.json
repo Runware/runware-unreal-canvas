@@ -1,0 +1,9 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.microsoft-trellis-2",
+  "displayName": "TRELLIS.2",
+  "category": "mesh-generator",
+  "capabilities": [
+    "img2mesh"
+  ]
+}

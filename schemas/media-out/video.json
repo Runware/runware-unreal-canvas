@@ -1,0 +1,14 @@
+{
+  "kind": "media-out",
+  "id": "runware.canvas.video-download",
+  "consumes": "runware-url:video",
+  "produces": "video",
+  "auth": "runware.canvas.key",
+  "transport": {
+    "kind": "url-and-fetch",
+    "download": {
+      "signedUrl": true
+    }
+  },
+  "version": 1
+}

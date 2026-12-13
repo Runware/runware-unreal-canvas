@@ -1,0 +1,10 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.krea-2-raw",
+  "displayName": "Krea 2 Raw",
+  "category": "image-generator",
+  "capabilities": [
+    "txt2img",
+    "img2img"
+  ]
+}

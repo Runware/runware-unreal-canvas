@@ -1,0 +1,200 @@
+{
+  "kind": "service",
+  "id": "runware.canvas.alibaba-qwen3-tts-1-7b-customvoice-route",
+  "modelId": "runware.canvas.alibaba-qwen3-tts-1-7b-customvoice",
+  "label": "Qwen3-TTS 1.7B CustomVoice",
+  "category": "audio-generator",
+  "paramShape": {
+    "promptRequired": true,
+    "maxPromptLength": 2000
+  },
+  "capabilities": [
+    "txt2audio"
+  ],
+  "auth": "runware.canvas.key",
+  "provider": "runware.canvas.runware",
+  "params": [
+    {
+      "type": "number",
+      "key": "settings_maxNewTokens",
+      "label": "Max New Tokens",
+      "integer": true,
+      "default": 2048
+    },
+    {
+      "type": "select",
+      "key": "speech_voice",
+      "label": "Voice",
+      "options": [
+        {
+          "value": "aiden",
+          "label": "aiden"
+        },
+        {
+          "value": "dylan",
+          "label": "dylan"
+        },
+        {
+          "value": "eric",
+          "label": "eric"
+        },
+        {
+          "value": "ono_anna",
+          "label": "ono_anna"
+        },
+        {
+          "value": "ryan",
+          "label": "ryan"
+        },
+        {
+          "value": "serena",
+          "label": "serena"
+        },
+        {
+          "value": "sohee",
+          "label": "sohee"
+        },
+        {
+          "value": "uncle_fu",
+          "label": "uncle_fu"
+        },
+        {
+          "value": "vivian",
+          "label": "vivian"
+        }
+      ],
+      "default": "aiden"
+    },
+    {
+      "type": "select",
+      "key": "speech_language",
+      "label": "Language",
+      "options": [
+        {
+          "value": "Auto",
+          "label": "Auto"
+        },
+        {
+          "value": "Chinese",
+          "label": "Chinese"
+        },
+        {
+          "value": "English",
+          "label": "English"
+        },
+        {
+          "value": "Japanese",
+          "label": "Japanese"
+        },
+        {
+          "value": "Korean",
+          "label": "Korean"
+        },
+        {
+          "value": "German",
+          "label": "German"
+        },
+        {
+          "value": "French",
+          "label": "French"
+        },
+        {
+          "value": "Russian",
+          "label": "Russian"
+        },
+        {
+          "value": "Portuguese",
+          "label": "Portuguese"
+        },
+        {
+          "value": "Spanish",
+          "label": "Spanish"
+        },
+        {
+          "value": "Italian",
+          "label": "Italian"
+        }
+      ],
+      "default": "Auto"
+    },
+    {
+      "type": "number",
+      "key": "speech_speed",
+      "label": "Speed",
+      "min": 0.25,
+      "max": 4,
+      "step": 0.01,
+      "default": 1
+    },
+    {
+      "type": "number",
+      "key": "audioSettings_bitrate",
+      "label": "Bitrate",
+      "min": 8,
+      "integer": true
+    },
+    {
+      "type": "number",
+      "key": "audioSettings_channels",
+      "label": "Channels",
+      "min": 1,
+      "max": 2,
+      "integer": true,
+      "default": 2
+    },
+    {
+      "type": "number",
+      "key": "audioSettings_sampleRate",
+      "label": "Sample Rate",
+      "integer": true
+    }
+  ],
+  "outputMediaRequirements": {
+    "audio": "runware-url:audio"
+  },
+  "transport": {
+    "kind": "rest-sync",
+    "timeoutMs": 600000,
+    "request": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "audioInference",
+          "taskUUID": "46e1eb97-2a52-4065-ad62-7870a14874d5",
+          "model": "alibaba:qwen@3-tts-1.7b-customvoice",
+          "speech": {
+            "text": "{{params.prompt}}",
+            "voice": "{{params.speech_voice}}",
+            "language": "{{params.speech_language}}",
+            "speed": "{{params.speech_speed}}"
+          },
+          "settings": {
+            "maxNewTokens": "{{params.settings_maxNewTokens}}"
+          },
+          "audioSettings": {
+            "bitrate": {
+              "$if": "{{params.audioSettings_bitrate}}",
+              "value": "{{params.audioSettings_bitrate}}"
+            },
+            "channels": "{{params.audioSettings_channels}}",
+            "sampleRate": {
+              "$if": "{{params.audioSettings_sampleRate}}",
+              "value": "{{params.audioSettings_sampleRate}}"
+            }
+          },
+          "numberResults": 1,
+          "outputType": "URL",
+          "outputFormat": "MP3"
+        }
+      ]
+    },
+    "outputs": {
+      "audio": "data.0.audioURL"
+    }
+  },
+  "version": 1
+}

@@ -1,0 +1,10 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.stabilityai-stable-diffusion-xl-v1-0-vae-fix",
+  "displayName": "Stable Diffusion XL v1.0 VAE Fix",
+  "category": "image-generator",
+  "capabilities": [
+    "txt2img",
+    "img2img"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.anthropic-claude-sonnet-4-6",
+  "displayName": "Claude Sonnet 4.6",
+  "category": "text-generator",
+  "capabilities": [
+    "txt2text",
+    "img2text"
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "kind": "service",
+  "id": "runware.canvas.prunaai-p-image-route",
+  "modelId": "runware.canvas.prunaai-p-image",
+  "label": "P-Image",
+  "category": "image-generator",
+  "maxImageSlots": 0,
+  "paramShape": {
+    "promptRequired": true,
+    "maxPromptLength": 2000
+  },
+  "capabilities": [
+    "txt2img"
+  ],
+  "auth": "runware.canvas.key",
+  "provider": "runware.canvas.runware",
+  "params": [
+    {
+      "type": "number",
+      "key": "width",
+      "label": "Width",
+      "integer": true,
+      "default": 1024,
+      "min": 256,
+      "max": 1440,
+      "step": 16
+    },
+    {
+      "type": "number",
+      "key": "height",
+      "label": "Height",
+      "integer": true,
+      "default": 1024,
+      "min": 256,
+      "max": 1440,
+      "step": 16
+    }
+  ],
+  "outputMediaRequirements": {
+    "image": "runware-url:image"
+  },
+  "transport": {
+    "kind": "rest-sync",
+    "timeoutMs": 300000,
+    "request": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "imageInference",
+          "taskUUID": "076a6385-8769-45c9-90ec-ca6f6182d4a6",
+          "model": "prunaai:1@1",
+          "positivePrompt": "{{params.prompt}}",
+          "width": "{{params.width}}",
+          "height": "{{params.height}}",
+          "numberResults": 1,
+          "outputType": "URL",
+          "outputFormat": "PNG"
+        }
+      ]
+    },
+    "outputs": {
+      "image": "data.0.imageURL"
+    }
+  },
+  "version": 1
+}

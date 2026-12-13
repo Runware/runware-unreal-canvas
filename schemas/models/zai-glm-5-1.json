@@ -1,0 +1,9 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.zai-glm-5-1",
+  "displayName": "GLM-5.1",
+  "category": "text-generator",
+  "capabilities": [
+    "txt2text"
+  ]
+}

@@ -1,0 +1,208 @@
+{
+  "kind": "service",
+  "id": "runware.canvas.klingai-image-4-0-route",
+  "modelId": "runware.canvas.klingai-image-4-0",
+  "label": "Kling IMAGE 4.0",
+  "category": "image-generator",
+  "mediaRequirements": {
+    "image": "data-url"
+  },
+  "maxImageSlots": 10,
+  "paramShape": {
+    "promptRequired": true,
+    "maxPromptLength": 166000
+  },
+  "capabilities": [
+    "txt2img",
+    "img2img"
+  ],
+  "defaultCapability": "txt2img",
+  "capabilitySelector": {
+    "kind": "fieldPresence",
+    "rules": [
+      {
+        "anyOf": [
+          "image"
+        ],
+        "use": "img2img"
+      }
+    ]
+  },
+  "auth": "runware.canvas.key",
+  "provider": "runware.canvas.runware",
+  "params": [
+    {
+      "type": "number",
+      "key": "width",
+      "label": "Width",
+      "min": 1536,
+      "max": 12544,
+      "integer": true,
+      "default": 2048
+    },
+    {
+      "type": "number",
+      "key": "height",
+      "label": "Height",
+      "min": 1326,
+      "max": 10880,
+      "integer": true,
+      "default": 2048
+    },
+    {
+      "type": "select",
+      "key": "resolutionTier",
+      "label": "Resolution",
+      "options": [
+        {
+          "value": "1K",
+          "label": "1K"
+        },
+        {
+          "value": "2K",
+          "label": "2K"
+        },
+        {
+          "value": "4K",
+          "label": "4K"
+        },
+        {
+          "value": "8K",
+          "label": "8K"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "key": "settings_pageLength",
+      "label": "Page Length",
+      "options": [
+        {
+          "value": "short",
+          "label": "About 2 to 5 sections"
+        },
+        {
+          "value": "medium",
+          "label": "About 6 to 10 sections"
+        },
+        {
+          "value": "long",
+          "label": "About 11 to 18 sections"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "key": "settings_pageType",
+      "label": "Page Type",
+      "options": [
+        {
+          "value": "ecommerce",
+          "label": "E-commerce product detail page for the product in `inputs.referenceImages`"
+        },
+        {
+          "value": "webpage",
+          "label": "Website design"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "key": "settings_seriesLength",
+      "label": "Series Length",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Picks between 2 and 10 images from the prompt"
+        }
+      ]
+    }
+  ],
+  "outputMediaRequirements": {
+    "image": "runware-url:image"
+  },
+  "transport": {
+    "kind": "rest-sync",
+    "timeoutMs": 300000,
+    "request": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "imageInference",
+          "taskUUID": "5f7d616a-c3ed-44d5-a6b5-a6eb4c844cd4",
+          "model": "klingai:kling-image@4.0",
+          "positivePrompt": "{{params.prompt}}",
+          "width": "{{params.width}}",
+          "height": "{{params.height}}",
+          "resolution": {
+            "$if": "{{params.resolutionTier}}",
+            "value": "{{params.resolutionTier}}"
+          },
+          "settings": {
+            "pageLength": {
+              "$if": "{{params.settings_pageLength}}",
+              "value": "{{params.settings_pageLength}}"
+            },
+            "pageType": {
+              "$if": "{{params.settings_pageType}}",
+              "value": "{{params.settings_pageType}}"
+            },
+            "seriesLength": {
+              "$if": "{{params.settings_seriesLength}}",
+              "value": "{{params.settings_seriesLength}}"
+            }
+          },
+          "numberResults": 1,
+          "outputType": "URL",
+          "outputFormat": "PNG"
+        }
+      ],
+      "variants": {
+        "img2img": {
+          "body": [
+            {
+              "taskType": "imageInference",
+              "taskUUID": "5f7d616a-c3ed-44d5-a6b5-a6eb4c844cd4",
+              "model": "klingai:kling-image@4.0",
+              "positivePrompt": "{{params.prompt}}",
+              "inputs": {
+                "referenceImages": "{{inputs.image}}"
+              },
+              "width": "{{params.width}}",
+              "height": "{{params.height}}",
+              "resolution": {
+                "$if": "{{params.resolutionTier}}",
+                "value": "{{params.resolutionTier}}"
+              },
+              "settings": {
+                "pageLength": {
+                  "$if": "{{params.settings_pageLength}}",
+                  "value": "{{params.settings_pageLength}}"
+                },
+                "pageType": {
+                  "$if": "{{params.settings_pageType}}",
+                  "value": "{{params.settings_pageType}}"
+                },
+                "seriesLength": {
+                  "$if": "{{params.settings_seriesLength}}",
+                  "value": "{{params.settings_seriesLength}}"
+                }
+              },
+              "numberResults": 1,
+              "outputType": "URL",
+              "outputFormat": "PNG"
+            }
+          ]
+        }
+      }
+    },
+    "outputs": {
+      "image": "data.0.imageURL"
+    }
+  },
+  "version": 1
+}

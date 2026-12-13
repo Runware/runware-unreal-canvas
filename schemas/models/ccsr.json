@@ -1,0 +1,9 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.ccsr",
+  "displayName": "CCSR",
+  "category": "image-upscaler",
+  "capabilities": [
+    "img2img"
+  ]
+}

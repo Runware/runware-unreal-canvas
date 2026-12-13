@@ -1,0 +1,130 @@
+{
+  "kind": "service",
+  "id": "runware.canvas.minimax-music-2-6-route",
+  "modelId": "runware.canvas.minimax-music-2-6",
+  "label": "MiniMax Music 2.6",
+  "category": "audio-generator",
+  "paramShape": {
+    "promptRequired": false,
+    "maxPromptLength": 2000
+  },
+  "capabilities": [
+    "txt2audio"
+  ],
+  "auth": "runware.canvas.key",
+  "provider": "runware.canvas.runware",
+  "params": [
+    {
+      "type": "negativePrompt",
+      "key": "negativePrompt"
+    },
+    {
+      "type": "toggle",
+      "key": "settings_instrumental",
+      "label": "Instrumental",
+      "default": false
+    },
+    {
+      "type": "text",
+      "key": "settings_lyrics",
+      "label": "Lyrics"
+    },
+    {
+      "type": "toggle",
+      "key": "settings_lyricsOptimizer",
+      "label": "Lyrics Optimizer",
+      "default": false
+    },
+    {
+      "type": "number",
+      "key": "audioSettings_bitrate",
+      "label": "Bitrate",
+      "min": 8,
+      "integer": true
+    },
+    {
+      "type": "number",
+      "key": "audioSettings_channels",
+      "label": "Channels",
+      "min": 1,
+      "max": 2,
+      "integer": true,
+      "default": 2
+    },
+    {
+      "type": "number",
+      "key": "audioSettings_sampleRate",
+      "label": "Sample Rate",
+      "integer": true
+    },
+    {
+      "type": "seed",
+      "key": "seed"
+    }
+  ],
+  "outputMediaRequirements": {
+    "audio": "runware-url:audio"
+  },
+  "transport": {
+    "kind": "rest-sync",
+    "timeoutMs": 600000,
+    "request": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "audioInference",
+          "taskUUID": "f4199720-7bcd-4b84-ab5c-a017ad6feaa2",
+          "model": "minimax:music@2.6",
+          "positivePrompt": {
+            "$if": "{{params.prompt}}",
+            "value": "{{params.prompt}}"
+          },
+          "negativePrompt": {
+            "$if": "{{params.negativePrompt}}",
+            "value": "{{params.negativePrompt}}"
+          },
+          "settings": {
+            "instrumental": {
+              "$if": "{{params.settings_instrumental}}",
+              "value": "{{params.settings_instrumental}}"
+            },
+            "lyrics": {
+              "$if": "{{params.settings_lyrics}}",
+              "value": "{{params.settings_lyrics}}"
+            },
+            "lyricsOptimizer": {
+              "$if": "{{params.settings_lyricsOptimizer}}",
+              "value": "{{params.settings_lyricsOptimizer}}"
+            }
+          },
+          "audioSettings": {
+            "bitrate": {
+              "$if": "{{params.audioSettings_bitrate}}",
+              "value": "{{params.audioSettings_bitrate}}"
+            },
+            "channels": "{{params.audioSettings_channels}}",
+            "sampleRate": {
+              "$if": "{{params.audioSettings_sampleRate}}",
+              "value": "{{params.audioSettings_sampleRate}}"
+            }
+          },
+          "seed": {
+            "$if": "{{params.seed}}",
+            "value": "{{params.seed}}"
+          },
+          "numberResults": 1,
+          "outputType": "URL",
+          "outputFormat": "MP3"
+        }
+      ]
+    },
+    "outputs": {
+      "audio": "data.0.audioURL"
+    }
+  },
+  "version": 1
+}

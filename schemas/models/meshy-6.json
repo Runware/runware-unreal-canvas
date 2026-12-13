@@ -1,0 +1,10 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.meshy-6",
+  "displayName": "Meshy-6",
+  "category": "mesh-generator",
+  "capabilities": [
+    "txt2mesh",
+    "img2mesh"
+  ]
+}

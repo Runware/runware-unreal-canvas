@@ -1,0 +1,10 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.minimax-h3-image-highspeed",
+  "displayName": "MiniMax H3 Image Highspeed",
+  "category": "image-generator",
+  "capabilities": [
+    "txt2img",
+    "img2img"
+  ]
+}

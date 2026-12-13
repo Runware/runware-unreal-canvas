@@ -1,0 +1,115 @@
+{
+  "kind": "service",
+  "id": "runware.canvas.bytedance-seed-audio-1-0-route",
+  "modelId": "runware.canvas.bytedance-seed-audio-1-0",
+  "label": "Seed Audio 1.0",
+  "category": "audio-generator",
+  "paramShape": {
+    "promptRequired": true,
+    "maxPromptLength": 2048
+  },
+  "capabilities": [
+    "txt2audio"
+  ],
+  "auth": "runware.canvas.key",
+  "provider": "runware.canvas.runware",
+  "params": [
+    {
+      "type": "number",
+      "key": "speech_volume",
+      "label": "Volume",
+      "min": -50,
+      "max": 100,
+      "step": 1,
+      "integer": true,
+      "default": 0
+    },
+    {
+      "type": "number",
+      "key": "speech_speed",
+      "label": "Speed",
+      "min": -50,
+      "max": 100,
+      "step": 1,
+      "integer": true,
+      "default": 0
+    },
+    {
+      "type": "number",
+      "key": "speech_pitch",
+      "label": "Pitch",
+      "min": -12,
+      "max": 12,
+      "step": 1,
+      "integer": true,
+      "default": 0
+    },
+    {
+      "type": "number",
+      "key": "audioSettings_bitrate",
+      "label": "Bitrate",
+      "min": 8,
+      "integer": true
+    },
+    {
+      "type": "number",
+      "key": "audioSettings_channels",
+      "label": "Channels",
+      "min": 1,
+      "max": 2,
+      "integer": true,
+      "default": 2
+    },
+    {
+      "type": "number",
+      "key": "audioSettings_sampleRate",
+      "label": "Sample Rate",
+      "integer": true
+    }
+  ],
+  "outputMediaRequirements": {
+    "audio": "runware-url:audio"
+  },
+  "transport": {
+    "kind": "rest-sync",
+    "timeoutMs": 600000,
+    "request": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "audioInference",
+          "taskUUID": "f9355947-411a-4b07-bc30-0cd234582b36",
+          "model": "bytedance:seed-audio@1.0",
+          "positivePrompt": "{{params.prompt}}",
+          "speech": {
+            "volume": "{{params.speech_volume}}",
+            "speed": "{{params.speech_speed}}",
+            "pitch": "{{params.speech_pitch}}"
+          },
+          "audioSettings": {
+            "bitrate": {
+              "$if": "{{params.audioSettings_bitrate}}",
+              "value": "{{params.audioSettings_bitrate}}"
+            },
+            "channels": "{{params.audioSettings_channels}}",
+            "sampleRate": {
+              "$if": "{{params.audioSettings_sampleRate}}",
+              "value": "{{params.audioSettings_sampleRate}}"
+            }
+          },
+          "numberResults": 1,
+          "outputType": "URL",
+          "outputFormat": "MP3"
+        }
+      ]
+    },
+    "outputs": {
+      "audio": "data.0.audioURL"
+    }
+  },
+  "version": 1
+}

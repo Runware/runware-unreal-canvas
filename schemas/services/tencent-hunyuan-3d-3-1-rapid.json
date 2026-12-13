@@ -1,0 +1,127 @@
+{
+  "kind": "service",
+  "id": "runware.canvas.tencent-hunyuan-3d-3-1-rapid-route",
+  "modelId": "runware.canvas.tencent-hunyuan-3d-3-1-rapid",
+  "label": "Hy3D 3.1 Rapid",
+  "category": "mesh-generator",
+  "mediaRequirements": {
+    "image": "data-url"
+  },
+  "meshMetadata": {
+    "segmentation": false,
+    "multiview": false
+  },
+  "imageSlots": [
+    {
+      "key": "image",
+      "label": "Image",
+      "semantic": "source_image",
+      "required": false
+    }
+  ],
+  "paramShape": {
+    "promptRequired": false,
+    "maxPromptLength": 200
+  },
+  "capabilities": [
+    "txt2mesh",
+    "img2mesh"
+  ],
+  "defaultCapability": "txt2mesh",
+  "capabilitySelector": {
+    "kind": "fieldPresence",
+    "rules": [
+      {
+        "anyOf": [
+          "image"
+        ],
+        "use": "img2mesh"
+      }
+    ]
+  },
+  "auth": "runware.canvas.key",
+  "provider": "runware.canvas.runware",
+  "params": [
+    {
+      "type": "toggle",
+      "key": "settings_geometryOnly",
+      "label": "Geometry Only",
+      "default": false
+    },
+    {
+      "type": "toggle",
+      "key": "settings_pbr",
+      "label": "PBR",
+      "default": false
+    }
+  ],
+  "outputMediaRequirements": {
+    "mesh": "runware-url:mesh"
+  },
+  "transport": {
+    "kind": "rest-sync",
+    "timeoutMs": 900000,
+    "request": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "3dInference",
+          "taskUUID": "1b545fe5-03ef-4e90-abaf-ddc18c013f07",
+          "model": "tencent:hunyuan-3d@3.1-rapid",
+          "positivePrompt": {
+            "$if": "{{params.prompt}}",
+            "value": "{{params.prompt}}"
+          },
+          "settings": {
+            "geometryOnly": {
+              "$if": "{{params.settings_geometryOnly}}",
+              "value": "{{params.settings_geometryOnly}}"
+            },
+            "pbr": {
+              "$if": "{{params.settings_pbr}}",
+              "value": "{{params.settings_pbr}}"
+            }
+          },
+          "numberResults": 1,
+          "outputType": "URL",
+          "outputFormat": "GLB"
+        }
+      ],
+      "variants": {
+        "img2mesh": {
+          "body": [
+            {
+              "taskType": "3dInference",
+              "taskUUID": "1b545fe5-03ef-4e90-abaf-ddc18c013f07",
+              "model": "tencent:hunyuan-3d@3.1-rapid",
+              "inputs": {
+                "image": "{{inputs.image}}"
+              },
+              "settings": {
+                "geometryOnly": {
+                  "$if": "{{params.settings_geometryOnly}}",
+                  "value": "{{params.settings_geometryOnly}}"
+                },
+                "pbr": {
+                  "$if": "{{params.settings_pbr}}",
+                  "value": "{{params.settings_pbr}}"
+                }
+              },
+              "numberResults": 1,
+              "outputType": "URL",
+              "outputFormat": "GLB"
+            }
+          ]
+        }
+      }
+    },
+    "outputs": {
+      "mesh": "data.0.outputs.files.0.url"
+    }
+  },
+  "version": 1
+}

@@ -1,0 +1,10 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.rundiffusion-juggernaut-pro-flux",
+  "displayName": "Juggernaut Pro Flux",
+  "category": "image-generator",
+  "capabilities": [
+    "txt2img",
+    "img2img"
+  ]
+}

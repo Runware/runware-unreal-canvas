@@ -1,0 +1,52 @@
+{
+  "kind": "service",
+  "id": "runware.canvas.klingai-video-2-6-standard-route",
+  "modelId": "runware.canvas.klingai-video-2-6-standard",
+  "label": "Kling VIDEO 2.6 Standard",
+  "category": "video-generator",
+  "paramShape": {
+    "promptRequired": false,
+    "maxPromptLength": 2500
+  },
+  "capabilities": [
+    "txt2video"
+  ],
+  "supportsLoop": false,
+  "supportsAudio": false,
+  "auth": "runware.canvas.key",
+  "provider": "runware.canvas.runware",
+  "params": [],
+  "outputMediaRequirements": {
+    "video": "runware-url:video"
+  },
+  "transport": {
+    "kind": "rest-sync",
+    "timeoutMs": 1200000,
+    "request": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "videoInference",
+          "taskUUID": "c7df466f-d22a-4728-ac11-4bcce5c132c0",
+          "model": "klingai:kling-video@2.6-standard",
+          "deliveryMethod": "sync",
+          "positivePrompt": {
+            "$if": "{{params.prompt}}",
+            "value": "{{params.prompt}}"
+          },
+          "numberResults": 1,
+          "outputType": "URL",
+          "outputFormat": "MP4"
+        }
+      ]
+    },
+    "outputs": {
+      "video": "data.0.videoURL"
+    }
+  },
+  "version": 1
+}

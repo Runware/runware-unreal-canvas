@@ -1,0 +1,10 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.krea-flux-1-krea-dev",
+  "displayName": "FLUX.1 Krea [dev]",
+  "category": "image-generator",
+  "capabilities": [
+    "txt2img",
+    "img2img"
+  ]
+}

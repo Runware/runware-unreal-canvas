@@ -1,0 +1,9 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.recraft-v4-1-utility",
+  "displayName": "Recraft V4.1 Utility",
+  "category": "image-generator",
+  "capabilities": [
+    "txt2img"
+  ]
+}

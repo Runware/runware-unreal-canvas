@@ -1,0 +1,144 @@
+{
+  "kind": "service",
+  "id": "runware.canvas.anthropic-claude-haiku-4-5-route",
+  "modelId": "runware.canvas.anthropic-claude-haiku-4-5",
+  "label": "Claude Haiku 4.5",
+  "category": "text-generator",
+  "mediaRequirements": {
+    "image": "data-url"
+  },
+  "maxImageSlots": 8,
+  "paramShape": {
+    "supportsCount": false
+  },
+  "capabilities": [
+    "txt2text",
+    "img2text"
+  ],
+  "defaultCapability": "txt2text",
+  "capabilitySelector": {
+    "kind": "fieldPresence",
+    "rules": [
+      {
+        "anyOf": [
+          "image"
+        ],
+        "use": "img2text"
+      }
+    ]
+  },
+  "auth": "runware.canvas.key",
+  "provider": "runware.canvas.runware",
+  "params": [
+    {
+      "type": "textArea",
+      "key": "settings_systemPrompt",
+      "label": "System Prompt",
+      "minHeight": 80
+    },
+    {
+      "type": "number",
+      "key": "settings_maxTokens",
+      "label": "Max Tokens",
+      "min": 1,
+      "max": 64000,
+      "integer": true,
+      "default": 4096
+    },
+    {
+      "type": "select",
+      "key": "settings_thinkingLevel",
+      "label": "Thinking Level",
+      "options": [
+        {
+          "value": "off",
+          "label": "off"
+        },
+        {
+          "value": "low",
+          "label": "low"
+        },
+        {
+          "value": "medium",
+          "label": "medium"
+        },
+        {
+          "value": "high",
+          "label": "high"
+        }
+      ]
+    }
+  ],
+  "transport": {
+    "kind": "rest-sync",
+    "timeoutMs": 300000,
+    "request": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "textInference",
+          "taskUUID": "b556b1fd-f1de-4645-99ff-67fe651ac150",
+          "model": "anthropic:claude@haiku-4.5",
+          "messages": [
+            {
+              "role": "user",
+              "content": "{{params.prompt}}"
+            }
+          ],
+          "settings": {
+            "systemPrompt": {
+              "$if": "{{params.settings_systemPrompt}}",
+              "value": "{{params.settings_systemPrompt}}"
+            },
+            "maxTokens": "{{params.settings_maxTokens}}",
+            "thinkingLevel": {
+              "$if": "{{params.settings_thinkingLevel}}",
+              "value": "{{params.settings_thinkingLevel}}"
+            }
+          },
+          "numberResults": 1
+        }
+      ],
+      "variants": {
+        "img2text": {
+          "body": [
+            {
+              "taskType": "textInference",
+              "taskUUID": "b556b1fd-f1de-4645-99ff-67fe651ac150",
+              "model": "anthropic:claude@haiku-4.5",
+              "messages": [
+                {
+                  "role": "user",
+                  "content": "{{params.prompt}}"
+                }
+              ],
+              "inputs": {
+                "images": "{{inputs.image}}"
+              },
+              "settings": {
+                "systemPrompt": {
+                  "$if": "{{params.settings_systemPrompt}}",
+                  "value": "{{params.settings_systemPrompt}}"
+                },
+                "maxTokens": "{{params.settings_maxTokens}}",
+                "thinkingLevel": {
+                  "$if": "{{params.settings_thinkingLevel}}",
+                  "value": "{{params.settings_thinkingLevel}}"
+                }
+              },
+              "numberResults": 1
+            }
+          ]
+        }
+      }
+    },
+    "outputs": {
+      "text": "data.0.text"
+    }
+  },
+  "version": 1
+}

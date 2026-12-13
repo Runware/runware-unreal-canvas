@@ -1,0 +1,10 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.klingai-2-5-turbo-standard",
+  "displayName": "KlingAI 2.5 Turbo Standard",
+  "category": "video-generator",
+  "capabilities": [
+    "txt2video",
+    "img2video"
+  ]
+}

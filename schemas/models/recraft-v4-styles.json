@@ -1,0 +1,9 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.recraft-v4-styles",
+  "displayName": "Recraft V4 Styles",
+  "category": "image-generator",
+  "capabilities": [
+    "img2img"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.ideogram-3-0-replace-background",
+  "displayName": "Ideogram 3.0 Replace Background",
+  "category": "image-generator",
+  "capabilities": [
+    "img2img"
+  ]
+}

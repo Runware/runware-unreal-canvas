@@ -1,0 +1,6 @@
+{
+  "kind": "provider",
+  "id": "runware.canvas.runware",
+  "displayName": "Runware",
+  "defaultAuth": "runware.canvas.key"
+}

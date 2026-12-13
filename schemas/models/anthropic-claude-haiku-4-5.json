@@ -1,0 +1,10 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.anthropic-claude-haiku-4-5",
+  "displayName": "Claude Haiku 4.5",
+  "category": "text-generator",
+  "capabilities": [
+    "txt2text",
+    "img2text"
+  ]
+}

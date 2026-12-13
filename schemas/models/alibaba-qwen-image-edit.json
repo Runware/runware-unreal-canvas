@@ -1,0 +1,9 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.alibaba-qwen-image-edit",
+  "displayName": "Qwen-Image-Edit",
+  "category": "image-generator",
+  "capabilities": [
+    "img2img"
+  ]
+}

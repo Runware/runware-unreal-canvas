@@ -1,0 +1,90 @@
+{
+  "kind": "service",
+  "id": "runware.canvas.boogu-image-0-1-edit-route",
+  "modelId": "runware.canvas.boogu-image-0-1-edit",
+  "label": "Boogu-Image-0.1-Edit",
+  "category": "image-generator",
+  "mediaRequirements": {
+    "image": "data-url"
+  },
+  "maxImageSlots": 1,
+  "paramShape": {
+    "promptRequired": true,
+    "maxPromptLength": 9000
+  },
+  "capabilities": [
+    "img2img"
+  ],
+  "auth": "runware.canvas.key",
+  "provider": "runware.canvas.runware",
+  "params": [
+    {
+      "type": "negativePrompt",
+      "key": "negativePrompt"
+    },
+    {
+      "type": "number",
+      "key": "steps",
+      "label": "Steps",
+      "min": 15,
+      "max": 50,
+      "integer": true,
+      "default": 30
+    },
+    {
+      "type": "number",
+      "key": "CFGScale",
+      "label": "CFG Scale",
+      "min": 0,
+      "max": 20,
+      "step": 0.01,
+      "default": 4
+    },
+    {
+      "type": "seed",
+      "key": "seed"
+    }
+  ],
+  "outputMediaRequirements": {
+    "image": "runware-url:image"
+  },
+  "transport": {
+    "kind": "rest-sync",
+    "timeoutMs": 300000,
+    "request": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "imageInference",
+          "taskUUID": "d2a0f8af-13d8-41f4-8086-a6afc416872c",
+          "model": "boogu:image@0.1-edit",
+          "positivePrompt": "{{params.prompt}}",
+          "negativePrompt": {
+            "$if": "{{params.negativePrompt}}",
+            "value": "{{params.negativePrompt}}"
+          },
+          "inputs": {
+            "referenceImages": "{{inputs.image}}"
+          },
+          "steps": "{{params.steps}}",
+          "CFGScale": "{{params.CFGScale}}",
+          "seed": {
+            "$if": "{{params.seed}}",
+            "value": "{{params.seed}}"
+          },
+          "numberResults": 1,
+          "outputType": "URL",
+          "outputFormat": "PNG"
+        }
+      ]
+    },
+    "outputs": {
+      "image": "data.0.imageURL"
+    }
+  },
+  "version": 1
+}

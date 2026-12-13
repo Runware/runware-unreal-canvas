@@ -1,0 +1,10 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.stabilityai-stable-diffusion-3",
+  "displayName": "Stable Diffusion 3",
+  "category": "image-generator",
+  "capabilities": [
+    "txt2img",
+    "img2img"
+  ]
+}

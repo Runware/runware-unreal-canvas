@@ -1,0 +1,10 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.vidu-q3-turbo",
+  "displayName": "Vidu Q3 Turbo",
+  "category": "video-generator",
+  "capabilities": [
+    "txt2video",
+    "img2video"
+  ]
+}

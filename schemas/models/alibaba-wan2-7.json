@@ -1,0 +1,11 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.alibaba-wan2-7",
+  "displayName": "Wan2.7",
+  "category": "video-generator",
+  "capabilities": [
+    "txt2video",
+    "img2video",
+    "vid2vid"
+  ]
+}

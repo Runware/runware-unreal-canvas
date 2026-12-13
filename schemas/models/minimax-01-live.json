@@ -1,0 +1,9 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.minimax-01-live",
+  "displayName": "MiniMax 01 Live",
+  "category": "video-generator",
+  "capabilities": [
+    "img2video"
+  ]
+}

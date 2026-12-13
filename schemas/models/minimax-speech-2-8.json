@@ -1,0 +1,9 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.minimax-speech-2-8",
+  "displayName": "MiniMax Speech 2.8",
+  "category": "audio-generator",
+  "capabilities": [
+    "txt2audio"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.runway-gen-4-image-turbo",
+  "displayName": "Runway Gen-4 Image Turbo",
+  "category": "image-generator",
+  "capabilities": [
+    "img2img"
+  ]
+}

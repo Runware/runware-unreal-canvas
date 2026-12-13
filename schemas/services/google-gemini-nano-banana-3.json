@@ -1,0 +1,281 @@
+{
+  "kind": "service",
+  "id": "runware.canvas.google-gemini-nano-banana-3-route",
+  "modelId": "runware.canvas.google-gemini-nano-banana-3",
+  "label": "Gemini Nano Banana 3",
+  "category": "image-generator",
+  "mediaRequirements": {
+    "image": "data-url"
+  },
+  "maxImageSlots": 14,
+  "paramShape": {
+    "promptRequired": false,
+    "maxPromptLength": 45000
+  },
+  "capabilities": [
+    "txt2img",
+    "img2img"
+  ],
+  "defaultCapability": "txt2img",
+  "capabilitySelector": {
+    "kind": "fieldPresence",
+    "rules": [
+      {
+        "anyOf": [
+          "image"
+        ],
+        "use": "img2img"
+      }
+    ]
+  },
+  "auth": "runware.canvas.key",
+  "provider": "runware.canvas.runware",
+  "params": [
+    {
+      "type": "number",
+      "key": "width",
+      "label": "Width",
+      "integer": true,
+      "default": 1024
+    },
+    {
+      "type": "number",
+      "key": "height",
+      "label": "Height",
+      "integer": true,
+      "default": 1024
+    },
+    {
+      "type": "select",
+      "key": "resolutionTier",
+      "label": "Resolution",
+      "options": [
+        {
+          "value": "1K",
+          "label": "1K"
+        },
+        {
+          "value": "2K",
+          "label": "2K"
+        },
+        {
+          "value": "4K",
+          "label": "4K"
+        },
+        {
+          "value": "8K",
+          "label": "8K"
+        }
+      ]
+    },
+    {
+      "type": "textArea",
+      "key": "settings_systemPrompt",
+      "label": "System Prompt",
+      "minHeight": 80
+    },
+    {
+      "type": "select",
+      "key": "settings_background",
+      "label": "Background",
+      "options": [
+        {
+          "value": "auto",
+          "label": "The model picks a solid or transparent background"
+        },
+        {
+          "value": "opaque",
+          "label": "Solid background, no transparency"
+        },
+        {
+          "value": "transparent",
+          "label": "Transparent background"
+        }
+      ]
+    },
+    {
+      "type": "toggle",
+      "key": "settings_imageSearch",
+      "label": "Image Search Grounding",
+      "default": false
+    },
+    {
+      "type": "select",
+      "key": "settings_safetyTolerance",
+      "label": "Safety Tolerance",
+      "options": [
+        {
+          "value": "high",
+          "label": "high"
+        },
+        {
+          "value": "medium",
+          "label": "medium"
+        },
+        {
+          "value": "low",
+          "label": "low"
+        },
+        {
+          "value": "none",
+          "label": "none"
+        },
+        {
+          "value": "off",
+          "label": "off"
+        }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "select",
+      "key": "settings_task",
+      "label": "Task",
+      "options": [
+        {
+          "value": "upscale",
+          "label": "Brings the reference image to the requested resolution, keeping its composition and aspect ratio. Each side grows at most 4 times, so a small image comes out below that resolution, and a larger image comes out smaller, at about that resolution. 8K needs an input image of more than 2,097,152 pixels (2048x1024) after rounding each side up to a multiple of 32, such as 2049x1024 or 1441x1441"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "key": "settings_thinkingLevel",
+      "label": "Thinking Level",
+      "options": [
+        {
+          "value": "minimal",
+          "label": "minimal"
+        },
+        {
+          "value": "medium",
+          "label": "medium"
+        },
+        {
+          "value": "high",
+          "label": "high"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "toggle",
+      "key": "settings_webSearch",
+      "label": "Web Search Grounding",
+      "default": false
+    }
+  ],
+  "outputMediaRequirements": {
+    "image": "runware-url:image"
+  },
+  "transport": {
+    "kind": "rest-sync",
+    "timeoutMs": 300000,
+    "request": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "imageInference",
+          "taskUUID": "04836e81-d267-4f72-9975-3675afc0931c",
+          "model": "google:gemini-nano-banana@3",
+          "positivePrompt": {
+            "$if": "{{params.prompt}}",
+            "value": "{{params.prompt}}"
+          },
+          "width": "{{params.width}}",
+          "height": "{{params.height}}",
+          "resolution": {
+            "$if": "{{params.resolutionTier}}",
+            "value": "{{params.resolutionTier}}"
+          },
+          "settings": {
+            "systemPrompt": {
+              "$if": "{{params.settings_systemPrompt}}",
+              "value": "{{params.settings_systemPrompt}}"
+            },
+            "background": {
+              "$if": "{{params.settings_background}}",
+              "value": "{{params.settings_background}}"
+            },
+            "imageSearch": {
+              "$if": "{{params.settings_imageSearch}}",
+              "value": "{{params.settings_imageSearch}}"
+            },
+            "safetyTolerance": "{{params.settings_safetyTolerance}}",
+            "task": {
+              "$if": "{{params.settings_task}}",
+              "value": "{{params.settings_task}}"
+            },
+            "thinkingLevel": "{{params.settings_thinkingLevel}}",
+            "webSearch": {
+              "$if": "{{params.settings_webSearch}}",
+              "value": "{{params.settings_webSearch}}"
+            }
+          },
+          "numberResults": 1,
+          "outputType": "URL",
+          "outputFormat": "PNG"
+        }
+      ],
+      "variants": {
+        "img2img": {
+          "body": [
+            {
+              "taskType": "imageInference",
+              "taskUUID": "04836e81-d267-4f72-9975-3675afc0931c",
+              "model": "google:gemini-nano-banana@3",
+              "positivePrompt": {
+                "$if": "{{params.prompt}}",
+                "value": "{{params.prompt}}"
+              },
+              "inputs": {
+                "referenceImages": "{{inputs.image}}"
+              },
+              "width": "{{params.width}}",
+              "height": "{{params.height}}",
+              "resolution": {
+                "$if": "{{params.resolutionTier}}",
+                "value": "{{params.resolutionTier}}"
+              },
+              "settings": {
+                "systemPrompt": {
+                  "$if": "{{params.settings_systemPrompt}}",
+                  "value": "{{params.settings_systemPrompt}}"
+                },
+                "background": {
+                  "$if": "{{params.settings_background}}",
+                  "value": "{{params.settings_background}}"
+                },
+                "imageSearch": {
+                  "$if": "{{params.settings_imageSearch}}",
+                  "value": "{{params.settings_imageSearch}}"
+                },
+                "safetyTolerance": "{{params.settings_safetyTolerance}}",
+                "task": {
+                  "$if": "{{params.settings_task}}",
+                  "value": "{{params.settings_task}}"
+                },
+                "thinkingLevel": "{{params.settings_thinkingLevel}}",
+                "webSearch": {
+                  "$if": "{{params.settings_webSearch}}",
+                  "value": "{{params.settings_webSearch}}"
+                }
+              },
+              "numberResults": 1,
+              "outputType": "URL",
+              "outputFormat": "PNG"
+            }
+          ]
+        }
+      }
+    },
+    "outputs": {
+      "image": "data.0.imageURL"
+    }
+  },
+  "version": 1
+}

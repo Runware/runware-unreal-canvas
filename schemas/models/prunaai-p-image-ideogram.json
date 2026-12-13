@@ -1,0 +1,9 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.prunaai-p-image-ideogram",
+  "displayName": "P-Image-Ideogram",
+  "category": "image-generator",
+  "capabilities": [
+    "txt2img"
+  ]
+}

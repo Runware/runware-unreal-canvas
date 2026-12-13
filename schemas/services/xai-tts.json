@@ -1,0 +1,289 @@
+{
+  "kind": "service",
+  "id": "runware.canvas.xai-tts-route",
+  "modelId": "runware.canvas.xai-tts",
+  "label": "xAI Text-to-Speech",
+  "category": "audio-generator",
+  "paramShape": {
+    "promptRequired": true
+  },
+  "capabilities": [
+    "txt2audio"
+  ],
+  "auth": "runware.canvas.key",
+  "provider": "runware.canvas.runware",
+  "params": [
+    {
+      "type": "select",
+      "key": "speech_voice",
+      "label": "Voice",
+      "options": [
+        {
+          "value": "carina",
+          "label": "carina"
+        },
+        {
+          "value": "zagan",
+          "label": "zagan"
+        },
+        {
+          "value": "helix",
+          "label": "helix"
+        },
+        {
+          "value": "orion",
+          "label": "orion"
+        },
+        {
+          "value": "luna",
+          "label": "luna"
+        },
+        {
+          "value": "iris",
+          "label": "iris"
+        },
+        {
+          "value": "altair",
+          "label": "altair"
+        },
+        {
+          "value": "zenith",
+          "label": "zenith"
+        },
+        {
+          "value": "perseus",
+          "label": "perseus"
+        },
+        {
+          "value": "helios",
+          "label": "helios"
+        },
+        {
+          "value": "lux",
+          "label": "lux"
+        },
+        {
+          "value": "kepler",
+          "label": "kepler"
+        },
+        {
+          "value": "rigel",
+          "label": "rigel"
+        },
+        {
+          "value": "cosmo",
+          "label": "cosmo"
+        },
+        {
+          "value": "celeste",
+          "label": "celeste"
+        },
+        {
+          "value": "ursa",
+          "label": "ursa"
+        },
+        {
+          "value": "sirius",
+          "label": "sirius"
+        },
+        {
+          "value": "lumen",
+          "label": "lumen"
+        },
+        {
+          "value": "castor",
+          "label": "castor"
+        },
+        {
+          "value": "naksh",
+          "label": "naksh"
+        },
+        {
+          "value": "atlas",
+          "label": "atlas"
+        },
+        {
+          "value": "una",
+          "label": "una"
+        },
+        {
+          "value": "ara",
+          "label": "ara"
+        },
+        {
+          "value": "eve",
+          "label": "eve"
+        },
+        {
+          "value": "leo",
+          "label": "leo"
+        },
+        {
+          "value": "rex",
+          "label": "rex"
+        },
+        {
+          "value": "sal",
+          "label": "sal"
+        }
+      ],
+      "default": "eve"
+    },
+    {
+      "type": "select",
+      "key": "speech_language",
+      "label": "Language",
+      "options": [
+        {
+          "value": "en",
+          "label": "en"
+        },
+        {
+          "value": "ar-EG",
+          "label": "ar-EG"
+        },
+        {
+          "value": "ar-SA",
+          "label": "ar-SA"
+        },
+        {
+          "value": "ar-AE",
+          "label": "ar-AE"
+        },
+        {
+          "value": "bn",
+          "label": "bn"
+        },
+        {
+          "value": "zh",
+          "label": "zh"
+        },
+        {
+          "value": "fr",
+          "label": "fr"
+        },
+        {
+          "value": "de",
+          "label": "de"
+        },
+        {
+          "value": "hi",
+          "label": "hi"
+        },
+        {
+          "value": "id",
+          "label": "id"
+        },
+        {
+          "value": "it",
+          "label": "it"
+        },
+        {
+          "value": "ja",
+          "label": "ja"
+        },
+        {
+          "value": "ko",
+          "label": "ko"
+        },
+        {
+          "value": "pt-BR",
+          "label": "pt-BR"
+        },
+        {
+          "value": "pt-PT",
+          "label": "pt-PT"
+        },
+        {
+          "value": "ru",
+          "label": "ru"
+        },
+        {
+          "value": "es-MX",
+          "label": "es-MX"
+        },
+        {
+          "value": "es-ES",
+          "label": "es-ES"
+        },
+        {
+          "value": "tr",
+          "label": "tr"
+        },
+        {
+          "value": "vi",
+          "label": "vi"
+        }
+      ]
+    },
+    {
+      "type": "number",
+      "key": "audioSettings_bitrate",
+      "label": "Bitrate",
+      "min": 8,
+      "integer": true
+    },
+    {
+      "type": "number",
+      "key": "audioSettings_channels",
+      "label": "Channels",
+      "min": 1,
+      "max": 2,
+      "integer": true,
+      "default": 2
+    },
+    {
+      "type": "number",
+      "key": "audioSettings_sampleRate",
+      "label": "Sample Rate",
+      "integer": true
+    }
+  ],
+  "outputMediaRequirements": {
+    "audio": "runware-url:audio"
+  },
+  "transport": {
+    "kind": "rest-sync",
+    "timeoutMs": 600000,
+    "request": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "audioInference",
+          "taskUUID": "8b046424-c911-4389-8139-9f26229ffb74",
+          "model": "xai:tts@0",
+          "speech": {
+            "text": "{{params.prompt}}",
+            "voice": "{{params.speech_voice}}",
+            "language": {
+              "$if": "{{params.speech_language}}",
+              "value": "{{params.speech_language}}"
+            }
+          },
+          "audioSettings": {
+            "bitrate": {
+              "$if": "{{params.audioSettings_bitrate}}",
+              "value": "{{params.audioSettings_bitrate}}"
+            },
+            "channels": "{{params.audioSettings_channels}}",
+            "sampleRate": {
+              "$if": "{{params.audioSettings_sampleRate}}",
+              "value": "{{params.audioSettings_sampleRate}}"
+            }
+          },
+          "numberResults": 1,
+          "outputType": "URL",
+          "outputFormat": "MP3"
+        }
+      ]
+    },
+    "outputs": {
+      "audio": "data.0.audioURL"
+    }
+  },
+  "version": 1
+}

@@ -1,0 +1,223 @@
+{
+  "kind": "service",
+  "id": "runware.canvas.sourceful-riverflow-2-5-pro-route",
+  "modelId": "runware.canvas.sourceful-riverflow-2-5-pro",
+  "label": "Riverflow 2.5 Pro",
+  "category": "image-generator",
+  "mediaRequirements": {
+    "image": "data-url"
+  },
+  "maxImageSlots": 10,
+  "paramShape": {
+    "promptRequired": true,
+    "maxPromptLength": 24000
+  },
+  "capabilities": [
+    "txt2img",
+    "img2img"
+  ],
+  "defaultCapability": "txt2img",
+  "capabilitySelector": {
+    "kind": "fieldPresence",
+    "rules": [
+      {
+        "anyOf": [
+          "image"
+        ],
+        "use": "img2img"
+      }
+    ]
+  },
+  "auth": "runware.canvas.key",
+  "provider": "runware.canvas.runware",
+  "params": [
+    {
+      "type": "number",
+      "key": "width",
+      "label": "Width",
+      "min": 720,
+      "max": 3840,
+      "integer": true,
+      "default": 1024
+    },
+    {
+      "type": "number",
+      "key": "height",
+      "label": "Height",
+      "min": 624,
+      "max": 3840,
+      "integer": true,
+      "default": 1024
+    },
+    {
+      "type": "select",
+      "key": "resolutionTier",
+      "label": "Resolution",
+      "options": [
+        {
+          "value": "1K",
+          "label": "1K"
+        },
+        {
+          "value": "2K",
+          "label": "2K"
+        },
+        {
+          "value": "4K",
+          "label": "4K"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "key": "settings_backgroundColor",
+      "label": "Background Color"
+    },
+    {
+      "type": "select",
+      "key": "settings_backgroundMode",
+      "label": "Background Mode",
+      "options": [
+        {
+          "value": "original",
+          "label": "Keep the original background"
+        },
+        {
+          "value": "transparent",
+          "label": "Remove the background for a transparent result"
+        },
+        {
+          "value": "solid",
+          "label": "Replace the background with a solid color"
+        }
+      ],
+      "default": "original"
+    },
+    {
+      "type": "toggle",
+      "key": "settings_enhancePrompt",
+      "label": "Enhance Prompt",
+      "default": false
+    },
+    {
+      "type": "text",
+      "key": "settings_scoringPrompt",
+      "label": "Scoring Prompt"
+    },
+    {
+      "type": "select",
+      "key": "settings_thinkingLevel",
+      "label": "Thinking Level",
+      "options": [
+        {
+          "value": "low",
+          "label": "low"
+        },
+        {
+          "value": "medium",
+          "label": "medium"
+        },
+        {
+          "value": "high",
+          "label": "high"
+        },
+        {
+          "value": "xhigh",
+          "label": "xhigh"
+        }
+      ],
+      "default": "medium"
+    }
+  ],
+  "outputMediaRequirements": {
+    "image": "runware-url:image"
+  },
+  "transport": {
+    "kind": "rest-sync",
+    "timeoutMs": 300000,
+    "request": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "imageInference",
+          "taskUUID": "ab686626-4860-4234-814d-44441c9648ae",
+          "model": "sourceful:riverflow-2.5@pro",
+          "positivePrompt": "{{params.prompt}}",
+          "width": "{{params.width}}",
+          "height": "{{params.height}}",
+          "resolution": {
+            "$if": "{{params.resolutionTier}}",
+            "value": "{{params.resolutionTier}}"
+          },
+          "settings": {
+            "backgroundColor": {
+              "$if": "{{params.settings_backgroundColor}}",
+              "value": "{{params.settings_backgroundColor}}"
+            },
+            "backgroundMode": "{{params.settings_backgroundMode}}",
+            "enhancePrompt": {
+              "$if": "{{params.settings_enhancePrompt}}",
+              "value": "{{params.settings_enhancePrompt}}"
+            },
+            "scoringPrompt": {
+              "$if": "{{params.settings_scoringPrompt}}",
+              "value": "{{params.settings_scoringPrompt}}"
+            },
+            "thinkingLevel": "{{params.settings_thinkingLevel}}"
+          },
+          "numberResults": 1,
+          "outputType": "URL",
+          "outputFormat": "PNG"
+        }
+      ],
+      "variants": {
+        "img2img": {
+          "body": [
+            {
+              "taskType": "imageInference",
+              "taskUUID": "ab686626-4860-4234-814d-44441c9648ae",
+              "model": "sourceful:riverflow-2.5@pro",
+              "positivePrompt": "{{params.prompt}}",
+              "inputs": {
+                "referenceImages": "{{inputs.image}}"
+              },
+              "width": "{{params.width}}",
+              "height": "{{params.height}}",
+              "resolution": {
+                "$if": "{{params.resolutionTier}}",
+                "value": "{{params.resolutionTier}}"
+              },
+              "settings": {
+                "backgroundColor": {
+                  "$if": "{{params.settings_backgroundColor}}",
+                  "value": "{{params.settings_backgroundColor}}"
+                },
+                "backgroundMode": "{{params.settings_backgroundMode}}",
+                "enhancePrompt": {
+                  "$if": "{{params.settings_enhancePrompt}}",
+                  "value": "{{params.settings_enhancePrompt}}"
+                },
+                "scoringPrompt": {
+                  "$if": "{{params.settings_scoringPrompt}}",
+                  "value": "{{params.settings_scoringPrompt}}"
+                },
+                "thinkingLevel": "{{params.settings_thinkingLevel}}"
+              },
+              "numberResults": 1,
+              "outputType": "URL",
+              "outputFormat": "PNG"
+            }
+          ]
+        }
+      }
+    },
+    "outputs": {
+      "image": "data.0.imageURL"
+    }
+  },
+  "version": 1
+}

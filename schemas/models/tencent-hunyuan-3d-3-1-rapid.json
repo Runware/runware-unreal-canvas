@@ -1,0 +1,10 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.tencent-hunyuan-3d-3-1-rapid",
+  "displayName": "Hy3D 3.1 Rapid",
+  "category": "mesh-generator",
+  "capabilities": [
+    "txt2mesh",
+    "img2mesh"
+  ]
+}

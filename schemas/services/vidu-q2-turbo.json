@@ -1,0 +1,180 @@
+{
+  "kind": "service",
+  "id": "runware.canvas.vidu-q2-turbo-route",
+  "modelId": "runware.canvas.vidu-q2-turbo",
+  "label": "Vidu Q2 Turbo",
+  "category": "video-generator",
+  "pins": [
+    {
+      "id": "start_frame",
+      "label": "First Frame",
+      "dataType": "image",
+      "semantic": "start_frame"
+    },
+    {
+      "id": "reference",
+      "label": "Reference",
+      "dataType": "image",
+      "semantic": "reference",
+      "variadic": {
+        "min": 0,
+        "max": 7,
+        "defaultCount": 1
+      },
+      "apiKey": "referenceImages"
+    }
+  ],
+  "mediaRequirements": {
+    "start_frame": "data-url",
+    "referenceImages": "data-url"
+  },
+  "paramShape": {
+    "promptRequired": true,
+    "maxPromptLength": 2000
+  },
+  "capabilities": [
+    "img2video",
+    "vid2vid"
+  ],
+  "defaultCapability": "img2video",
+  "capabilitySelector": {
+    "kind": "fieldPresence",
+    "rules": [
+      {
+        "anyOf": [
+          "referenceImages"
+        ],
+        "use": "vid2vid"
+      }
+    ]
+  },
+  "durations": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8"
+  ],
+  "defaultDuration": "5",
+  "supportsLoop": false,
+  "supportsAudio": false,
+  "auth": "runware.canvas.key",
+  "provider": "runware.canvas.runware",
+  "params": [
+    {
+      "type": "number",
+      "key": "width",
+      "label": "Width",
+      "min": 352,
+      "max": 1920,
+      "integer": true,
+      "default": 1280
+    },
+    {
+      "type": "number",
+      "key": "height",
+      "label": "Height",
+      "min": 352,
+      "max": 1920,
+      "integer": true,
+      "default": 720
+    },
+    {
+      "type": "seed",
+      "key": "seed"
+    }
+  ],
+  "outputMediaRequirements": {
+    "video": "runware-url:video"
+  },
+  "transport": {
+    "kind": "rest-sync",
+    "timeoutMs": 1200000,
+    "request": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "videoInference",
+          "taskUUID": "cada554f-bd59-4419-9395-a9ded2577680",
+          "model": "vidu:3@2",
+          "deliveryMethod": "sync",
+          "positivePrompt": "{{params.prompt}}",
+          "inputs": {
+            "frameImages": {
+              "$if": "{{inputs.start_frame}}",
+              "value": [
+                {
+                  "image": "{{inputs.start_frame}}",
+                  "frame": "first"
+                }
+              ]
+            },
+            "referenceImages": {
+              "$if": "{{inputs.referenceImages}}",
+              "value": "{{inputs.referenceImages}}"
+            }
+          },
+          "width": "{{params.width}}",
+          "height": "{{params.height}}",
+          "duration": "{{params.duration}}",
+          "seed": {
+            "$if": "{{params.seed}}",
+            "value": "{{params.seed}}"
+          },
+          "numberResults": 1,
+          "outputType": "URL",
+          "outputFormat": "MP4"
+        }
+      ],
+      "variants": {
+        "vid2vid": {
+          "body": [
+            {
+              "taskType": "videoInference",
+              "taskUUID": "cada554f-bd59-4419-9395-a9ded2577680",
+              "model": "vidu:3@2",
+              "deliveryMethod": "sync",
+              "positivePrompt": "{{params.prompt}}",
+              "inputs": {
+                "frameImages": {
+                  "$if": "{{inputs.start_frame}}",
+                  "value": [
+                    {
+                      "image": "{{inputs.start_frame}}",
+                      "frame": "first"
+                    }
+                  ]
+                },
+                "referenceImages": {
+                  "$if": "{{inputs.referenceImages}}",
+                  "value": "{{inputs.referenceImages}}"
+                }
+              },
+              "width": "{{params.width}}",
+              "height": "{{params.height}}",
+              "duration": "{{params.duration}}",
+              "seed": {
+                "$if": "{{params.seed}}",
+                "value": "{{params.seed}}"
+              },
+              "numberResults": 1,
+              "outputType": "URL",
+              "outputFormat": "MP4"
+            }
+          ]
+        }
+      }
+    },
+    "outputs": {
+      "video": "data.0.videoURL"
+    }
+  },
+  "version": 1
+}

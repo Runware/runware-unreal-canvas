@@ -1,0 +1,10 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.klingai-video-3-0-pro",
+  "displayName": "Kling VIDEO 3.0 Pro",
+  "category": "video-generator",
+  "capabilities": [
+    "txt2video",
+    "img2video"
+  ]
+}

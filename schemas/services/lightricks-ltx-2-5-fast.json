@@ -1,0 +1,210 @@
+{
+  "kind": "service",
+  "id": "runware.canvas.lightricks-ltx-2-5-fast-route",
+  "modelId": "runware.canvas.lightricks-ltx-2-5-fast",
+  "label": "LTX-2.5 Fast",
+  "category": "video-generator",
+  "pins": [
+    {
+      "id": "start_frame",
+      "label": "First Frame",
+      "dataType": "image",
+      "semantic": "start_frame"
+    }
+  ],
+  "mediaRequirements": {
+    "start_frame": "data-url"
+  },
+  "paramShape": {
+    "promptRequired": true,
+    "maxPromptLength": 5000
+  },
+  "capabilities": [
+    "txt2video",
+    "img2video"
+  ],
+  "defaultCapability": "txt2video",
+  "capabilitySelector": {
+    "kind": "fieldPresence",
+    "rules": [
+      {
+        "anyOf": [
+          "start_frame"
+        ],
+        "use": "img2video"
+      }
+    ]
+  },
+  "durations": [
+    "6"
+  ],
+  "defaultDuration": "6",
+  "supportsLoop": false,
+  "supportsAudio": false,
+  "auth": "runware.canvas.key",
+  "provider": "runware.canvas.runware",
+  "params": [
+    {
+      "type": "number",
+      "key": "width",
+      "label": "Width",
+      "min": 720,
+      "max": 3840,
+      "integer": true,
+      "default": 1280
+    },
+    {
+      "type": "number",
+      "key": "height",
+      "label": "Height",
+      "min": 720,
+      "max": 3840,
+      "integer": true,
+      "default": 720
+    },
+    {
+      "type": "number",
+      "key": "fps",
+      "label": "FPS (24, 25, 48, 50)",
+      "min": 24,
+      "max": 50,
+      "integer": true
+    },
+    {
+      "type": "toggle",
+      "key": "settings_audio",
+      "label": "Audio",
+      "default": false
+    },
+    {
+      "type": "select",
+      "key": "settings_cameraMovement",
+      "label": "Camera Movement",
+      "options": [
+        {
+          "value": "dolly_in",
+          "label": "Camera moves toward the subject"
+        },
+        {
+          "value": "dolly_out",
+          "label": "Camera moves away from the subject"
+        },
+        {
+          "value": "dolly_left",
+          "label": "Camera tracks to the left"
+        },
+        {
+          "value": "dolly_right",
+          "label": "Camera tracks to the right"
+        },
+        {
+          "value": "jib_up",
+          "label": "Camera rises on a jib"
+        },
+        {
+          "value": "jib_down",
+          "label": "Camera lowers on a jib"
+        },
+        {
+          "value": "static",
+          "label": "Fixed camera with no movement"
+        },
+        {
+          "value": "focus_shift",
+          "label": "Focus racks between subjects"
+        }
+      ]
+    }
+  ],
+  "outputMediaRequirements": {
+    "video": "runware-url:video"
+  },
+  "transport": {
+    "kind": "rest-sync",
+    "timeoutMs": 1200000,
+    "request": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "videoInference",
+          "taskUUID": "10709f56-7b2a-421a-b826-269bbc0a897a",
+          "model": "lightricks:ltx@2.5-fast",
+          "deliveryMethod": "sync",
+          "positivePrompt": "{{params.prompt}}",
+          "width": "{{params.width}}",
+          "height": "{{params.height}}",
+          "duration": "{{params.duration}}",
+          "fps": {
+            "$if": "{{params.fps}}",
+            "value": "{{params.fps}}"
+          },
+          "settings": {
+            "audio": {
+              "$if": "{{params.settings_audio}}",
+              "value": "{{params.settings_audio}}"
+            },
+            "cameraMovement": {
+              "$if": "{{params.settings_cameraMovement}}",
+              "value": "{{params.settings_cameraMovement}}"
+            }
+          },
+          "numberResults": 1,
+          "outputType": "URL",
+          "outputFormat": "MP4"
+        }
+      ],
+      "variants": {
+        "img2video": {
+          "body": [
+            {
+              "taskType": "videoInference",
+              "taskUUID": "10709f56-7b2a-421a-b826-269bbc0a897a",
+              "model": "lightricks:ltx@2.5-fast",
+              "deliveryMethod": "sync",
+              "positivePrompt": "{{params.prompt}}",
+              "inputs": {
+                "frameImages": {
+                  "$if": "{{inputs.start_frame}}",
+                  "value": [
+                    {
+                      "image": "{{inputs.start_frame}}",
+                      "frame": "first"
+                    }
+                  ]
+                }
+              },
+              "width": "{{params.width}}",
+              "height": "{{params.height}}",
+              "duration": "{{params.duration}}",
+              "fps": {
+                "$if": "{{params.fps}}",
+                "value": "{{params.fps}}"
+              },
+              "settings": {
+                "audio": {
+                  "$if": "{{params.settings_audio}}",
+                  "value": "{{params.settings_audio}}"
+                },
+                "cameraMovement": {
+                  "$if": "{{params.settings_cameraMovement}}",
+                  "value": "{{params.settings_cameraMovement}}"
+                }
+              },
+              "numberResults": 1,
+              "outputType": "URL",
+              "outputFormat": "MP4"
+            }
+          ]
+        }
+      }
+    },
+    "outputs": {
+      "video": "data.0.videoURL"
+    }
+  },
+  "version": 1
+}

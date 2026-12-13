@@ -1,0 +1,9 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.vidu-q1-classic",
+  "displayName": "Vidu Q1 Classic",
+  "category": "video-generator",
+  "capabilities": [
+    "img2video"
+  ]
+}
