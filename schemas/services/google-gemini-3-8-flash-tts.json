@@ -173,9 +173,8 @@
     "audio": "runware-url:audio"
   },
   "transport": {
-    "kind": "rest-sync",
-    "timeoutMs": 600000,
-    "request": {
+    "kind": "rest-poll",
+    "submit": {
       "url": "https://api.runware.ai/v1",
       "method": "POST",
       "headers": {
@@ -184,8 +183,8 @@
       "body": [
         {
           "taskType": "audioInference",
-          "taskUUID": "8e4dec0f-28f7-467a-813c-d739813cd684",
           "model": "google:gemini@3.8-flash-tts",
+          "deliveryMethod": "async",
           "speech": {
             "text": "{{params.prompt}}",
             "voice": {
@@ -215,6 +214,25 @@
           "outputFormat": "MP3"
         }
       ]
+    },
+    "poll": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "getResponse",
+          "taskUUID": "{{submit.data.0.taskUUID}}"
+        }
+      ],
+      "intervalMs": 3000,
+      "timeoutMs": 600000,
+      "terminalSuccess": "data.0.status == 'success'",
+      "terminalFailure": "errors.0.status == 'error'",
+      "failureMessageFrom": "errors.0.message",
+      "progressFrom": "data.0.progress"
     },
     "outputs": {
       "audio": "data.0.audioURL"

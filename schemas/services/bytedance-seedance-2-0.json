@@ -109,9 +109,8 @@
     "video": "runware-url:video"
   },
   "transport": {
-    "kind": "rest-sync",
-    "timeoutMs": 1200000,
-    "request": {
+    "kind": "rest-poll",
+    "submit": {
       "url": "https://api.runware.ai/v1",
       "method": "POST",
       "headers": {
@@ -120,9 +119,8 @@
       "body": [
         {
           "taskType": "videoInference",
-          "taskUUID": "a0d596bd-1123-42fc-9d5b-c36f2d12a2c4",
           "model": "bytedance:seedance@2.0",
-          "deliveryMethod": "sync",
+          "deliveryMethod": "async",
           "positivePrompt": {
             "$if": "{{params.prompt}}",
             "value": "{{params.prompt}}"
@@ -144,9 +142,8 @@
           "body": [
             {
               "taskType": "videoInference",
-              "taskUUID": "a0d596bd-1123-42fc-9d5b-c36f2d12a2c4",
               "model": "bytedance:seedance@2.0",
-              "deliveryMethod": "sync",
+              "deliveryMethod": "async",
               "positivePrompt": {
                 "$if": "{{params.prompt}}",
                 "value": "{{params.prompt}}"
@@ -183,9 +180,8 @@
           "body": [
             {
               "taskType": "videoInference",
-              "taskUUID": "a0d596bd-1123-42fc-9d5b-c36f2d12a2c4",
               "model": "bytedance:seedance@2.0",
-              "deliveryMethod": "sync",
+              "deliveryMethod": "async",
               "positivePrompt": {
                 "$if": "{{params.prompt}}",
                 "value": "{{params.prompt}}"
@@ -219,6 +215,25 @@
           ]
         }
       }
+    },
+    "poll": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "getResponse",
+          "taskUUID": "{{submit.data.0.taskUUID}}"
+        }
+      ],
+      "intervalMs": 5000,
+      "timeoutMs": 1200000,
+      "terminalSuccess": "data.0.status == 'success'",
+      "terminalFailure": "errors.0.status == 'error'",
+      "failureMessageFrom": "errors.0.message",
+      "progressFrom": "data.0.progress"
     },
     "outputs": {
       "video": "data.0.videoURL"

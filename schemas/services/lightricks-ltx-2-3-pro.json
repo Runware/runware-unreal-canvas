@@ -123,9 +123,8 @@
     "video": "runware-url:video"
   },
   "transport": {
-    "kind": "rest-sync",
-    "timeoutMs": 1200000,
-    "request": {
+    "kind": "rest-poll",
+    "submit": {
       "url": "https://api.runware.ai/v1",
       "method": "POST",
       "headers": {
@@ -134,9 +133,8 @@
       "body": [
         {
           "taskType": "videoInference",
-          "taskUUID": "d178ed62-cd7f-4c20-ae1c-8fc7db8a4a4f",
           "model": "lightricks:ltx@2.3-pro",
-          "deliveryMethod": "sync",
+          "deliveryMethod": "async",
           "positivePrompt": {
             "$if": "{{params.prompt}}",
             "value": "{{params.prompt}}"
@@ -165,9 +163,8 @@
           "body": [
             {
               "taskType": "videoInference",
-              "taskUUID": "d178ed62-cd7f-4c20-ae1c-8fc7db8a4a4f",
               "model": "lightricks:ltx@2.3-pro",
-              "deliveryMethod": "sync",
+              "deliveryMethod": "async",
               "positivePrompt": {
                 "$if": "{{params.prompt}}",
                 "value": "{{params.prompt}}"
@@ -204,6 +201,25 @@
           ]
         }
       }
+    },
+    "poll": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "getResponse",
+          "taskUUID": "{{submit.data.0.taskUUID}}"
+        }
+      ],
+      "intervalMs": 5000,
+      "timeoutMs": 1200000,
+      "terminalSuccess": "data.0.status == 'success'",
+      "terminalFailure": "errors.0.status == 'error'",
+      "failureMessageFrom": "errors.0.message",
+      "progressFrom": "data.0.progress"
     },
     "outputs": {
       "video": "data.0.videoURL"

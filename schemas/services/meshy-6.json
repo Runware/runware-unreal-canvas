@@ -200,9 +200,8 @@
     "mesh": "runware-url:mesh"
   },
   "transport": {
-    "kind": "rest-sync",
-    "timeoutMs": 900000,
-    "request": {
+    "kind": "rest-poll",
+    "submit": {
       "url": "https://api.runware.ai/v1",
       "method": "POST",
       "headers": {
@@ -211,8 +210,8 @@
       "body": [
         {
           "taskType": "3dInference",
-          "taskUUID": "06d5a215-835e-409f-8c3a-9cbe2a3e37f2",
           "model": "meshy:meshy@6",
+          "deliveryMethod": "async",
           "positivePrompt": {
             "$if": "{{params.prompt}}",
             "value": "{{params.prompt}}"
@@ -274,8 +273,8 @@
           "body": [
             {
               "taskType": "3dInference",
-              "taskUUID": "06d5a215-835e-409f-8c3a-9cbe2a3e37f2",
               "model": "meshy:meshy@6",
+              "deliveryMethod": "async",
               "inputs": {
                 "images": [
                   "{{inputs.image}}"
@@ -335,6 +334,25 @@
           ]
         }
       }
+    },
+    "poll": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "getResponse",
+          "taskUUID": "{{submit.data.0.taskUUID}}"
+        }
+      ],
+      "intervalMs": 5000,
+      "timeoutMs": 900000,
+      "terminalSuccess": "data.0.status == 'success'",
+      "terminalFailure": "errors.0.status == 'error'",
+      "failureMessageFrom": "errors.0.message",
+      "progressFrom": "data.0.progress"
     },
     "outputs": {
       "mesh": "data.0.outputs.files.0.url"

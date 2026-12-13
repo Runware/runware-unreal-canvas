@@ -369,9 +369,8 @@
     "image": "runware-url:image"
   },
   "transport": {
-    "kind": "rest-sync",
-    "timeoutMs": 300000,
-    "request": {
+    "kind": "rest-poll",
+    "submit": {
       "url": "https://api.runware.ai/v1",
       "method": "POST",
       "headers": {
@@ -380,8 +379,8 @@
       "body": [
         {
           "taskType": "imageInference",
-          "taskUUID": "01430cd0-0320-40dd-9017-e019b829668d",
           "model": "alibaba:qwen-image@layered",
+          "deliveryMethod": "async",
           "positivePrompt": "{{params.prompt}}",
           "negativePrompt": {
             "$if": "{{params.negativePrompt}}",
@@ -414,6 +413,25 @@
           "outputType": "URL"
         }
       ]
+    },
+    "poll": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "getResponse",
+          "taskUUID": "{{submit.data.0.taskUUID}}"
+        }
+      ],
+      "intervalMs": 2000,
+      "timeoutMs": 300000,
+      "terminalSuccess": "data.0.status == 'success'",
+      "terminalFailure": "errors.0.status == 'error'",
+      "failureMessageFrom": "errors.0.message",
+      "progressFrom": "data.0.progress"
     },
     "outputs": {
       "image": "data.0.imageURL"
