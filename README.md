@@ -8,6 +8,7 @@ request to the Runware API with your own key.
 
 - Unreal Canvas 1.1.0 or later. **Help ▸ About Unreal Canvas** shows the version.
 - A Runware API key. Create one in the [dashboard](https://runware.ai/api-keys).
+- Git on your computer, since Canvas installs the extension with it.
 
 ## Install
 
@@ -31,12 +32,13 @@ model.
 New models and parameter changes ship as new releases. In **Settings ▸ Extensions**, press
 **Check for updates**, then **Update to v...** on the Runware row.
 
-## Not included yet
+## Limits
 
-Models that need a mask, a video or an audio input, such as inpainting, video upscalers, lip sync
-and talking avatars.
+The extension leaves out models that need a mask, a video or an audio file as input, such as
+inpainting, video upscalers, lip sync and talking avatars.
 
 ## Links
 
+- [Unreal Canvas guide](https://runware.ai/docs/tools/unreal-canvas)
 - [Runware documentation](https://runware.ai/docs)
 - [Discord](https://discord.gg/aJ4UzvBqNU)
