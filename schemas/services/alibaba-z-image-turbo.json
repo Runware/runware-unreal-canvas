@@ -404,9 +404,8 @@
     "image": "runware-url:image"
   },
   "transport": {
-    "kind": "rest-sync",
-    "timeoutMs": 300000,
-    "request": {
+    "kind": "rest-poll",
+    "submit": {
       "url": "https://api.runware.ai/v1",
       "method": "POST",
       "headers": {
@@ -415,8 +414,8 @@
       "body": [
         {
           "taskType": "imageInference",
-          "taskUUID": "bbdb83b6-70ec-444a-9029-dff916aa945b",
           "model": "runware:z-image@turbo",
+          "deliveryMethod": "async",
           "positivePrompt": "{{params.prompt}}",
           "negativePrompt": {
             "$if": "{{params.negativePrompt}}",
@@ -455,8 +454,8 @@
           "body": [
             {
               "taskType": "imageInference",
-              "taskUUID": "bbdb83b6-70ec-444a-9029-dff916aa945b",
               "model": "runware:z-image@turbo",
+              "deliveryMethod": "async",
               "positivePrompt": "{{params.prompt}}",
               "negativePrompt": {
                 "$if": "{{params.negativePrompt}}",
@@ -495,6 +494,25 @@
           ]
         }
       }
+    },
+    "poll": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "getResponse",
+          "taskUUID": "{{submit.data.0.taskUUID}}"
+        }
+      ],
+      "intervalMs": 2000,
+      "timeoutMs": 300000,
+      "terminalSuccess": "data.0.status == 'success'",
+      "terminalFailure": "errors.0.status == 'error'",
+      "failureMessageFrom": "errors.0.message",
+      "progressFrom": "data.0.progress"
     },
     "outputs": {
       "image": "data.0.imageURL"

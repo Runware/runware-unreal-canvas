@@ -75,9 +75,8 @@
     "image": "runware-url:image"
   },
   "transport": {
-    "kind": "rest-sync",
-    "timeoutMs": 300000,
-    "request": {
+    "kind": "rest-poll",
+    "submit": {
       "url": "https://api.runware.ai/v1",
       "method": "POST",
       "headers": {
@@ -86,8 +85,8 @@
       "body": [
         {
           "taskType": "imageInference",
-          "taskUUID": "d7dbd766-912d-4a4d-8f64-baab008d6b66",
           "model": "ideogram:4@remix",
+          "deliveryMethod": "async",
           "positivePrompt": "{{params.prompt}}",
           "inputs": {
             "seedImage": "{{inputs.image.0}}"
@@ -110,6 +109,25 @@
           "outputFormat": "PNG"
         }
       ]
+    },
+    "poll": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "getResponse",
+          "taskUUID": "{{submit.data.0.taskUUID}}"
+        }
+      ],
+      "intervalMs": 2000,
+      "timeoutMs": 300000,
+      "terminalSuccess": "data.0.status == 'success'",
+      "terminalFailure": "errors.0.status == 'error'",
+      "failureMessageFrom": "errors.0.message",
+      "progressFrom": "data.0.progress"
     },
     "outputs": {
       "image": "data.0.imageURL"

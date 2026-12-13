@@ -56,9 +56,8 @@
     "video": "runware-url:video"
   },
   "transport": {
-    "kind": "rest-sync",
-    "timeoutMs": 1200000,
-    "request": {
+    "kind": "rest-poll",
+    "submit": {
       "url": "https://api.runware.ai/v1",
       "method": "POST",
       "headers": {
@@ -67,9 +66,8 @@
       "body": [
         {
           "taskType": "videoInference",
-          "taskUUID": "12238a3f-012e-441b-a3dd-05fe65355b26",
           "model": "minimax:2@3",
-          "deliveryMethod": "sync",
+          "deliveryMethod": "async",
           "positivePrompt": "{{params.prompt}}",
           "inputs": {
             "frameImages": {
@@ -93,6 +91,25 @@
           "outputFormat": "MP4"
         }
       ]
+    },
+    "poll": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "getResponse",
+          "taskUUID": "{{submit.data.0.taskUUID}}"
+        }
+      ],
+      "intervalMs": 5000,
+      "timeoutMs": 1200000,
+      "terminalSuccess": "data.0.status == 'success'",
+      "terminalFailure": "errors.0.status == 'error'",
+      "failureMessageFrom": "errors.0.message",
+      "progressFrom": "data.0.progress"
     },
     "outputs": {
       "video": "data.0.videoURL"
