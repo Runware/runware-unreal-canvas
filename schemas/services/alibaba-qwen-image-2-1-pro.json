@@ -106,7 +106,7 @@
             "promptExtend": "{{params.settings_promptExtend}}",
             "promptExtendMode": "{{params.settings_promptExtendMode}}",
             "thinking": {
-              "$if": "{{params.settings_thinking}}",
+              "$if": "{{params.settings_promptExtend}}",
               "value": "{{params.settings_thinking}}"
             }
           },
@@ -136,7 +136,7 @@
                 "promptExtend": "{{params.settings_promptExtend}}",
                 "promptExtendMode": "{{params.settings_promptExtendMode}}",
                 "thinking": {
-                  "$if": "{{params.settings_thinking}}",
+                  "$if": "{{params.settings_promptExtend}}",
                   "value": "{{params.settings_thinking}}"
                 }
               },

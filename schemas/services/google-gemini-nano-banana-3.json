@@ -46,29 +46,6 @@
       "default": 1024
     },
     {
-      "type": "select",
-      "key": "resolutionTier",
-      "label": "Resolution",
-      "options": [
-        {
-          "value": "1K",
-          "label": "1K"
-        },
-        {
-          "value": "2K",
-          "label": "2K"
-        },
-        {
-          "value": "4K",
-          "label": "4K"
-        },
-        {
-          "value": "8K",
-          "label": "8K"
-        }
-      ]
-    },
-    {
       "type": "textArea",
       "key": "settings_systemPrompt",
       "label": "System Prompt",
@@ -188,10 +165,6 @@
           },
           "width": "{{params.width}}",
           "height": "{{params.height}}",
-          "resolution": {
-            "$if": "{{params.resolutionTier}}",
-            "value": "{{params.resolutionTier}}"
-          },
           "settings": {
             "systemPrompt": {
               "$if": "{{params.settings_systemPrompt}}",
@@ -206,10 +179,6 @@
               "value": "{{params.settings_imageSearch}}"
             },
             "safetyTolerance": "{{params.settings_safetyTolerance}}",
-            "task": {
-              "$if": "{{params.settings_task}}",
-              "value": "{{params.settings_task}}"
-            },
             "thinkingLevel": "{{params.settings_thinkingLevel}}",
             "webSearch": {
               "$if": "{{params.settings_webSearch}}",
@@ -237,10 +206,6 @@
               },
               "width": "{{params.width}}",
               "height": "{{params.height}}",
-              "resolution": {
-                "$if": "{{params.resolutionTier}}",
-                "value": "{{params.resolutionTier}}"
-              },
               "settings": {
                 "systemPrompt": {
                   "$if": "{{params.settings_systemPrompt}}",
@@ -255,14 +220,14 @@
                   "value": "{{params.settings_imageSearch}}"
                 },
                 "safetyTolerance": "{{params.settings_safetyTolerance}}",
-                "task": {
-                  "$if": "{{params.settings_task}}",
-                  "value": "{{params.settings_task}}"
-                },
                 "thinkingLevel": "{{params.settings_thinkingLevel}}",
                 "webSearch": {
                   "$if": "{{params.settings_webSearch}}",
                   "value": "{{params.settings_webSearch}}"
+                },
+                "task": {
+                  "$if": "{{params.settings_task}}",
+                  "value": "{{params.settings_task}}"
                 }
               },
               "numberResults": 1,

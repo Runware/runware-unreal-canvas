@@ -245,10 +245,6 @@
               "value": "{{params.settings_decimation}}"
             },
             "geometryResolution": "{{params.settings_geometryResolution}}",
-            "imageEnhancement": {
-              "$if": "{{params.settings_imageEnhancement}}",
-              "value": "{{params.settings_imageEnhancement}}"
-            },
             "lowPoly": {
               "$if": "{{params.settings_lowPoly}}",
               "value": "{{params.settings_lowPoly}}"
@@ -279,15 +275,21 @@
               "value": "{{params.settings_remesh}}"
             },
             "texture": "{{params.settings_texture}}",
-            "textureModel": "{{params.settings_textureModel}}",
-            "texturePrompt": {
-              "$if": "{{params.settings_texturePrompt}}",
-              "value": "{{params.settings_texturePrompt}}"
+            "textureModel": {
+              "$if": "{{params.settings_texture}}",
+              "value": "{{params.settings_textureModel}}"
             },
-            "textureSize": "{{params.settings_textureSize}}",
+            "textureSize": {
+              "$if": "{{params.settings_texture}}",
+              "value": "{{params.settings_textureSize}}"
+            },
             "topology": {
               "$if": "{{params.settings_topology}}",
               "value": "{{params.settings_topology}}"
+            },
+            "texturePrompt": {
+              "$if": "{{params.settings_texturePrompt}}",
+              "value": "{{params.settings_texturePrompt}}"
             }
           },
           "numberResults": 1,
@@ -317,10 +319,6 @@
                   "value": "{{params.settings_decimation}}"
                 },
                 "geometryResolution": "{{params.settings_geometryResolution}}",
-                "imageEnhancement": {
-                  "$if": "{{params.settings_imageEnhancement}}",
-                  "value": "{{params.settings_imageEnhancement}}"
-                },
                 "lowPoly": {
                   "$if": "{{params.settings_lowPoly}}",
                   "value": "{{params.settings_lowPoly}}"
@@ -351,15 +349,21 @@
                   "value": "{{params.settings_remesh}}"
                 },
                 "texture": "{{params.settings_texture}}",
-                "textureModel": "{{params.settings_textureModel}}",
-                "texturePrompt": {
-                  "$if": "{{params.settings_texturePrompt}}",
-                  "value": "{{params.settings_texturePrompt}}"
+                "textureModel": {
+                  "$if": "{{params.settings_texture}}",
+                  "value": "{{params.settings_textureModel}}"
                 },
-                "textureSize": "{{params.settings_textureSize}}",
+                "textureSize": {
+                  "$if": "{{params.settings_texture}}",
+                  "value": "{{params.settings_textureSize}}"
+                },
                 "topology": {
                   "$if": "{{params.settings_topology}}",
                   "value": "{{params.settings_topology}}"
+                },
+                "imageEnhancement": {
+                  "$if": "{{params.settings_imageEnhancement}}",
+                  "value": "{{params.settings_imageEnhancement}}"
                 }
               },
               "numberResults": 1,

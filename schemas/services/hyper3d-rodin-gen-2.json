@@ -88,8 +88,8 @@
       "type": "number",
       "key": "settings_polyCount",
       "label": "Poly Count",
-      "min": 500,
-      "max": 1000000,
+      "min": 1000,
+      "max": 200000,
       "integer": true
     },
     {
@@ -171,10 +171,6 @@
             "taPose": {
               "$if": "{{params.settings_taPose}}",
               "value": "{{params.settings_taPose}}"
-            },
-            "useOriginalAlpha": {
-              "$if": "{{params.settings_useOriginalAlpha}}",
-              "value": "{{params.settings_useOriginalAlpha}}"
             }
           },
           "seed": {

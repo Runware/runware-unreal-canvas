@@ -104,7 +104,10 @@
           "height": "{{params.height}}",
           "settings": {
             "promptExtend": "{{params.settings_promptExtend}}",
-            "promptExtendMode": "{{params.settings_promptExtendMode}}"
+            "promptExtendMode": {
+              "$if": "{{params.settings_promptExtend}}",
+              "value": "{{params.settings_promptExtendMode}}"
+            }
           },
           "seed": {
             "$if": "{{params.seed}}",
@@ -134,7 +137,10 @@
               "height": "{{params.height}}",
               "settings": {
                 "promptExtend": "{{params.settings_promptExtend}}",
-                "promptExtendMode": "{{params.settings_promptExtendMode}}"
+                "promptExtendMode": {
+                  "$if": "{{params.settings_promptExtend}}",
+                  "value": "{{params.settings_promptExtendMode}}"
+                }
               },
               "seed": {
                 "$if": "{{params.seed}}",

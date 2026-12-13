@@ -73,6 +73,7 @@
       "type": "number",
       "key": "settings_remeshBand",
       "label": "Remesh Band",
+      "min": 0.01,
       "max": 16,
       "default": 1
     },
@@ -80,6 +81,7 @@
       "type": "number",
       "key": "settings_remeshProject",
       "label": "Remesh Project",
+      "min": 0.01,
       "max": 1
     },
     {

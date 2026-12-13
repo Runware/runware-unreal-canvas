@@ -69,7 +69,7 @@
       "key": "settings_faceLimit",
       "label": "Face Limit",
       "min": 1000,
-      "max": 5000000,
+      "max": 2000000,
       "integer": true
     },
     {
@@ -156,9 +156,9 @@
     },
     {
       "type": "toggle",
-      "key": "settings_pbr",
-      "label": "PBR",
-      "default": true
+      "key": "settings_pbrOff",
+      "label": "No PBR",
+      "default": false
     },
     {
       "type": "toggle",
@@ -269,33 +269,31 @@
               "value": "{{params.settings_generateParts}}"
             },
             "geometryQuality": "{{params.settings_geometryQuality}}",
-            "imageAutoFix": {
-              "$if": "{{params.settings_imageAutoFix}}",
-              "value": "{{params.settings_imageAutoFix}}"
-            },
-            "imageSeed": {
-              "$if": "{{params.settings_imageSeed}}",
-              "value": "{{params.settings_imageSeed}}"
-            },
             "imageUpscale": {
               "$if": "{{params.settings_imageUpscale}}",
               "value": "{{params.settings_imageUpscale}}"
             },
-            "orientation": "{{params.settings_orientation}}",
-            "pbr": "{{params.settings_pbr}}",
+            "pbr": {
+              "$if": "{{params.settings_pbrOff}}",
+              "value": false
+            },
             "removeLighting": {
               "$if": "{{params.settings_removeLighting}}",
               "value": "{{params.settings_removeLighting}}"
             },
-            "texture": "{{params.settings_texture}}",
-            "textureAlignment": {
-              "$if": "{{params.settings_textureAlignment}}",
-              "value": "{{params.settings_textureAlignment}}"
+            "texture": {
+              "$if": "{{params.settings_generateParts}}",
+              "value": false,
+              "else": "{{params.settings_texture}}"
             },
             "textureQuality": "{{params.settings_textureQuality}}",
             "textureSeed": {
               "$if": "{{params.settings_textureSeed}}",
               "value": "{{params.settings_textureSeed}}"
+            },
+            "imageSeed": {
+              "$if": "{{params.settings_imageSeed}}",
+              "value": "{{params.settings_imageSeed}}"
             }
           },
           "seed": {
@@ -339,33 +337,36 @@
                   "value": "{{params.settings_generateParts}}"
                 },
                 "geometryQuality": "{{params.settings_geometryQuality}}",
-                "imageAutoFix": {
-                  "$if": "{{params.settings_imageAutoFix}}",
-                  "value": "{{params.settings_imageAutoFix}}"
-                },
-                "imageSeed": {
-                  "$if": "{{params.settings_imageSeed}}",
-                  "value": "{{params.settings_imageSeed}}"
-                },
                 "imageUpscale": {
                   "$if": "{{params.settings_imageUpscale}}",
                   "value": "{{params.settings_imageUpscale}}"
                 },
-                "orientation": "{{params.settings_orientation}}",
-                "pbr": "{{params.settings_pbr}}",
+                "pbr": {
+                  "$if": "{{params.settings_pbrOff}}",
+                  "value": false
+                },
                 "removeLighting": {
                   "$if": "{{params.settings_removeLighting}}",
                   "value": "{{params.settings_removeLighting}}"
                 },
-                "texture": "{{params.settings_texture}}",
-                "textureAlignment": {
-                  "$if": "{{params.settings_textureAlignment}}",
-                  "value": "{{params.settings_textureAlignment}}"
+                "texture": {
+                  "$if": "{{params.settings_generateParts}}",
+                  "value": false,
+                  "else": "{{params.settings_texture}}"
                 },
                 "textureQuality": "{{params.settings_textureQuality}}",
                 "textureSeed": {
                   "$if": "{{params.settings_textureSeed}}",
                   "value": "{{params.settings_textureSeed}}"
+                },
+                "imageAutoFix": {
+                  "$if": "{{params.settings_imageAutoFix}}",
+                  "value": "{{params.settings_imageAutoFix}}"
+                },
+                "orientation": "{{params.settings_orientation}}",
+                "textureAlignment": {
+                  "$if": "{{params.settings_textureAlignment}}",
+                  "value": "{{params.settings_textureAlignment}}"
                 }
               },
               "seed": {

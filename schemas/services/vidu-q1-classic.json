@@ -46,17 +46,6 @@
       "default": 1080
     },
     {
-      "type": "select",
-      "key": "resolutionTier",
-      "label": "Resolution",
-      "options": [
-        {
-          "value": "1080p",
-          "label": "1080p"
-        }
-      ]
-    },
-    {
       "type": "seed",
       "key": "seed"
     }
@@ -96,10 +85,6 @@
           },
           "width": "{{params.width}}",
           "height": "{{params.height}}",
-          "resolution": {
-            "$if": "{{params.resolutionTier}}",
-            "value": "{{params.resolutionTier}}"
-          },
           "seed": {
             "$if": "{{params.seed}}",
             "value": "{{params.seed}}"

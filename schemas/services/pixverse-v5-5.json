@@ -120,10 +120,6 @@
           },
           "width": "{{params.width}}",
           "height": "{{params.height}}",
-          "resolution": {
-            "$if": "{{params.resolutionTier}}",
-            "value": "{{params.resolutionTier}}"
-          },
           "duration": "{{params.duration}}",
           "seed": {
             "$if": "{{params.seed}}",
@@ -157,6 +153,10 @@
                     }
                   ]
                 }
+              },
+              "resolution": {
+                "$if": "{{params.resolutionTier}}",
+                "value": "{{params.resolutionTier}}"
               },
               "duration": "{{params.duration}}",
               "seed": {

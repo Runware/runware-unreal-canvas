@@ -137,10 +137,6 @@
           "positivePrompt": "{{params.prompt}}",
           "width": "{{params.width}}",
           "height": "{{params.height}}",
-          "resolution": {
-            "$if": "{{params.resolutionTier}}",
-            "value": "{{params.resolutionTier}}"
-          },
           "duration": "{{params.duration}}",
           "settings": {
             "audio": {
@@ -180,6 +176,10 @@
                     }
                   ]
                 }
+              },
+              "resolution": {
+                "$if": "{{params.resolutionTier}}",
+                "value": "{{params.resolutionTier}}"
               },
               "duration": "{{params.duration}}",
               "settings": {

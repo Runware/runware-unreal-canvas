@@ -212,10 +212,6 @@
           },
           "width": "{{params.width}}",
           "height": "{{params.height}}",
-          "resolution": {
-            "$if": "{{params.resolutionTier}}",
-            "value": "{{params.resolutionTier}}"
-          },
           "duration": "{{params.duration}}",
           "settings": {
             "audio": {
@@ -269,6 +265,10 @@
                   "value": "{{inputs.referenceImages}}"
                 }
               },
+              "resolution": {
+                "$if": "{{params.resolutionTier}}",
+                "value": "{{params.resolutionTier}}"
+              },
               "duration": "{{params.duration}}",
               "settings": {
                 "audio": {
@@ -321,6 +321,10 @@
                   "$if": "{{inputs.referenceImages}}",
                   "value": "{{inputs.referenceImages}}"
                 }
+              },
+              "resolution": {
+                "$if": "{{params.resolutionTier}}",
+                "value": "{{params.resolutionTier}}"
               },
               "duration": "{{params.duration}}",
               "settings": {

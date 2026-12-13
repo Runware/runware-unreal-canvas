@@ -47,14 +47,6 @@
     },
     {
       "type": "number",
-      "key": "strength",
-      "label": "Strength",
-      "min": 0,
-      "max": 1,
-      "step": 0.01
-    },
-    {
-      "type": "number",
       "key": "settings_bpm",
       "label": "BPM",
       "min": 30,
@@ -86,20 +78,6 @@
       "type": "text",
       "key": "settings_lyrics",
       "label": "Lyrics"
-    },
-    {
-      "type": "number",
-      "key": "settings_repaintingEnd",
-      "label": "Repainting End",
-      "min": 0,
-      "max": 300
-    },
-    {
-      "type": "number",
-      "key": "settings_repaintingStart",
-      "label": "Repainting Start",
-      "min": -300,
-      "max": 300
     },
     {
       "type": "number",
@@ -373,10 +351,6 @@
           "duration": "{{params.audioDuration}}",
           "steps": "{{params.steps}}",
           "CFGScale": "{{params.CFGScale}}",
-          "strength": {
-            "$if": "{{params.strength}}",
-            "value": "{{params.strength}}"
-          },
           "settings": {
             "bpm": {
               "$if": "{{params.settings_bpm}}",
@@ -390,14 +364,6 @@
             "lyrics": {
               "$if": "{{params.settings_lyrics}}",
               "value": "{{params.settings_lyrics}}"
-            },
-            "repaintingEnd": {
-              "$if": "{{params.settings_repaintingEnd}}",
-              "value": "{{params.settings_repaintingEnd}}"
-            },
-            "repaintingStart": {
-              "$if": "{{params.settings_repaintingStart}}",
-              "value": "{{params.settings_repaintingStart}}"
             },
             "timeSignature": {
               "$if": "{{params.settings_timeSignature}}",

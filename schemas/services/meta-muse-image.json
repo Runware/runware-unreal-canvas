@@ -50,17 +50,6 @@
       "default": 1600
     },
     {
-      "type": "select",
-      "key": "resolutionTier",
-      "label": "Resolution",
-      "options": [
-        {
-          "value": "2K",
-          "label": "2K"
-        }
-      ]
-    },
-    {
       "type": "toggle",
       "key": "settings_imageSearch",
       "label": "Image Search",
@@ -131,10 +120,6 @@
           "positivePrompt": "{{params.prompt}}",
           "width": "{{params.width}}",
           "height": "{{params.height}}",
-          "resolution": {
-            "$if": "{{params.resolutionTier}}",
-            "value": "{{params.resolutionTier}}"
-          },
           "settings": {
             "imageSearch": "{{params.settings_imageSearch}}",
             "moderation": "{{params.settings_moderation}}",
@@ -160,10 +145,6 @@
               },
               "width": "{{params.width}}",
               "height": "{{params.height}}",
-              "resolution": {
-                "$if": "{{params.resolutionTier}}",
-                "value": "{{params.resolutionTier}}"
-              },
               "settings": {
                 "imageSearch": "{{params.settings_imageSearch}}",
                 "moderation": "{{params.settings_moderation}}",

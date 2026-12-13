@@ -128,14 +128,8 @@
     },
     {
       "type": "toggle",
-      "key": "settings_pbr",
-      "label": "PBR",
-      "default": true
-    },
-    {
-      "type": "toggle",
-      "key": "settings_quad",
-      "label": "Quad Mesh",
+      "key": "settings_pbrOff",
+      "label": "No PBR",
       "default": false
     },
     {
@@ -235,21 +229,19 @@
               "value": "{{params.settings_generateParts}}"
             },
             "geometryQuality": "{{params.settings_geometryQuality}}",
-            "imageAutoFix": {
-              "$if": "{{params.settings_imageAutoFix}}",
-              "value": "{{params.settings_imageAutoFix}}"
-            },
-            "orientation": "{{params.settings_orientation}}",
-            "pbr": "{{params.settings_pbr}}",
-            "quad": {
-              "$if": "{{params.settings_quad}}",
-              "value": "{{params.settings_quad}}"
+            "pbr": {
+              "$if": "{{params.settings_pbrOff}}",
+              "value": false
             },
             "smartLowPoly": {
               "$if": "{{params.settings_smartLowPoly}}",
               "value": "{{params.settings_smartLowPoly}}"
             },
-            "texture": "{{params.settings_texture}}",
+            "texture": {
+              "$if": "{{params.settings_generateParts}}",
+              "value": false,
+              "else": "{{params.settings_texture}}"
+            },
             "textureAlignment": {
               "$if": "{{params.settings_textureAlignment}}",
               "value": "{{params.settings_textureAlignment}}"
@@ -297,21 +289,19 @@
                   "value": "{{params.settings_generateParts}}"
                 },
                 "geometryQuality": "{{params.settings_geometryQuality}}",
-                "imageAutoFix": {
-                  "$if": "{{params.settings_imageAutoFix}}",
-                  "value": "{{params.settings_imageAutoFix}}"
-                },
-                "orientation": "{{params.settings_orientation}}",
-                "pbr": "{{params.settings_pbr}}",
-                "quad": {
-                  "$if": "{{params.settings_quad}}",
-                  "value": "{{params.settings_quad}}"
+                "pbr": {
+                  "$if": "{{params.settings_pbrOff}}",
+                  "value": false
                 },
                 "smartLowPoly": {
                   "$if": "{{params.settings_smartLowPoly}}",
                   "value": "{{params.settings_smartLowPoly}}"
                 },
-                "texture": "{{params.settings_texture}}",
+                "texture": {
+                  "$if": "{{params.settings_generateParts}}",
+                  "value": false,
+                  "else": "{{params.settings_texture}}"
+                },
                 "textureAlignment": {
                   "$if": "{{params.settings_textureAlignment}}",
                   "value": "{{params.settings_textureAlignment}}"
@@ -320,7 +310,12 @@
                 "textureSeed": {
                   "$if": "{{params.settings_textureSeed}}",
                   "value": "{{params.settings_textureSeed}}"
-                }
+                },
+                "imageAutoFix": {
+                  "$if": "{{params.settings_imageAutoFix}}",
+                  "value": "{{params.settings_imageAutoFix}}"
+                },
+                "orientation": "{{params.settings_orientation}}"
               },
               "seed": {
                 "$if": "{{params.seed}}",

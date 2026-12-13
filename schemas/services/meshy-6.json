@@ -230,10 +230,6 @@
               "$if": "{{params.settings_hdTexture}}",
               "value": "{{params.settings_hdTexture}}"
             },
-            "imageEnhancement": {
-              "$if": "{{params.settings_imageEnhancement}}",
-              "value": "{{params.settings_imageEnhancement}}"
-            },
             "meshType": "{{params.settings_meshType}}",
             "moderation": {
               "$if": "{{params.settings_moderation}}",
@@ -244,7 +240,7 @@
               "value": "{{params.settings_origin}}"
             },
             "pbr": {
-              "$if": "{{params.settings_pbr}}",
+              "$if": "{{params.settings_texture}}",
               "value": "{{params.settings_pbr}}"
             },
             "polyCount": {
@@ -259,13 +255,13 @@
             "removeLighting": "{{params.settings_removeLighting}}",
             "symmetry": "{{params.settings_symmetry}}",
             "texture": "{{params.settings_texture}}",
-            "texturePrompt": {
-              "$if": "{{params.settings_texturePrompt}}",
-              "value": "{{params.settings_texturePrompt}}"
-            },
             "topology": {
               "$if": "{{params.settings_topology}}",
               "value": "{{params.settings_topology}}"
+            },
+            "texturePrompt": {
+              "$if": "{{params.settings_texturePrompt}}",
+              "value": "{{params.settings_texturePrompt}}"
             }
           },
           "numberResults": 1,
@@ -298,10 +294,6 @@
                   "$if": "{{params.settings_hdTexture}}",
                   "value": "{{params.settings_hdTexture}}"
                 },
-                "imageEnhancement": {
-                  "$if": "{{params.settings_imageEnhancement}}",
-                  "value": "{{params.settings_imageEnhancement}}"
-                },
                 "meshType": "{{params.settings_meshType}}",
                 "moderation": {
                   "$if": "{{params.settings_moderation}}",
@@ -312,7 +304,7 @@
                   "value": "{{params.settings_origin}}"
                 },
                 "pbr": {
-                  "$if": "{{params.settings_pbr}}",
+                  "$if": "{{params.settings_texture}}",
                   "value": "{{params.settings_pbr}}"
                 },
                 "polyCount": {
@@ -327,13 +319,13 @@
                 "removeLighting": "{{params.settings_removeLighting}}",
                 "symmetry": "{{params.settings_symmetry}}",
                 "texture": "{{params.settings_texture}}",
-                "texturePrompt": {
-                  "$if": "{{params.settings_texturePrompt}}",
-                  "value": "{{params.settings_texturePrompt}}"
-                },
                 "topology": {
                   "$if": "{{params.settings_topology}}",
                   "value": "{{params.settings_topology}}"
+                },
+                "imageEnhancement": {
+                  "$if": "{{params.settings_imageEnhancement}}",
+                  "value": "{{params.settings_imageEnhancement}}"
                 }
               },
               "numberResults": 1,

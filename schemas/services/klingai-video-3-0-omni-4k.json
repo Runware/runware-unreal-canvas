@@ -130,10 +130,6 @@
           },
           "width": "{{params.width}}",
           "height": "{{params.height}}",
-          "resolution": {
-            "$if": "{{params.resolutionTier}}",
-            "value": "{{params.resolutionTier}}"
-          },
           "duration": "{{params.duration}}",
           "numberResults": 1,
           "outputType": "URL",
@@ -166,6 +162,10 @@
                   "$if": "{{inputs.referenceImages}}",
                   "value": "{{inputs.referenceImages}}"
                 }
+              },
+              "resolution": {
+                "$if": "{{params.resolutionTier}}",
+                "value": "{{params.resolutionTier}}"
               },
               "duration": "{{params.duration}}",
               "numberResults": 1,
@@ -202,10 +202,6 @@
               },
               "width": "{{params.width}}",
               "height": "{{params.height}}",
-              "resolution": {
-                "$if": "{{params.resolutionTier}}",
-                "value": "{{params.resolutionTier}}"
-              },
               "duration": "{{params.duration}}",
               "numberResults": 1,
               "outputType": "URL",

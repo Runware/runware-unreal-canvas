@@ -98,12 +98,6 @@
       "max": 1280,
       "integer": true,
       "default": 720
-    },
-    {
-      "type": "toggle",
-      "key": "settings_preserveAudio",
-      "label": "Preserve Audio",
-      "default": false
     }
   ],
   "outputMediaRequirements": {
@@ -131,12 +125,6 @@
           "width": "{{params.width}}",
           "height": "{{params.height}}",
           "duration": "{{params.duration}}",
-          "settings": {
-            "preserveAudio": {
-              "$if": "{{params.settings_preserveAudio}}",
-              "value": "{{params.settings_preserveAudio}}"
-            }
-          },
           "numberResults": 1,
           "outputType": "URL",
           "outputFormat": "MP4"
@@ -172,12 +160,6 @@
               "width": "{{params.width}}",
               "height": "{{params.height}}",
               "duration": "{{params.duration}}",
-              "settings": {
-                "preserveAudio": {
-                  "$if": "{{params.settings_preserveAudio}}",
-                  "value": "{{params.settings_preserveAudio}}"
-                }
-              },
               "numberResults": 1,
               "outputType": "URL",
               "outputFormat": "MP4"
@@ -213,12 +195,6 @@
               "width": "{{params.width}}",
               "height": "{{params.height}}",
               "duration": "{{params.duration}}",
-              "settings": {
-                "preserveAudio": {
-                  "$if": "{{params.settings_preserveAudio}}",
-                  "value": "{{params.settings_preserveAudio}}"
-                }
-              },
               "numberResults": 1,
               "outputType": "URL",
               "outputFormat": "MP4"

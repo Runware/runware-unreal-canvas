@@ -79,25 +79,6 @@
       "default": 720
     },
     {
-      "type": "select",
-      "key": "resolutionTier",
-      "label": "Resolution",
-      "options": [
-        {
-          "value": "480p",
-          "label": "480p"
-        },
-        {
-          "value": "720p",
-          "label": "720p"
-        },
-        {
-          "value": "1080p",
-          "label": "1080p"
-        }
-      ]
-    },
-    {
       "type": "toggle",
       "key": "settings_audio",
       "label": "Audio",
@@ -138,10 +119,6 @@
           },
           "width": "{{params.width}}",
           "height": "{{params.height}}",
-          "resolution": {
-            "$if": "{{params.resolutionTier}}",
-            "value": "{{params.resolutionTier}}"
-          },
           "settings": {
             "audio": "{{params.settings_audio}}",
             "promptExtend": "{{params.settings_promptExtend}}"
@@ -184,10 +161,6 @@
               },
               "width": "{{params.width}}",
               "height": "{{params.height}}",
-              "resolution": {
-                "$if": "{{params.resolutionTier}}",
-                "value": "{{params.resolutionTier}}"
-              },
               "settings": {
                 "audio": "{{params.settings_audio}}",
                 "promptExtend": "{{params.settings_promptExtend}}"
@@ -230,10 +203,6 @@
               },
               "width": "{{params.width}}",
               "height": "{{params.height}}",
-              "resolution": {
-                "$if": "{{params.resolutionTier}}",
-                "value": "{{params.resolutionTier}}"
-              },
               "settings": {
                 "audio": "{{params.settings_audio}}",
                 "promptExtend": "{{params.settings_promptExtend}}"
