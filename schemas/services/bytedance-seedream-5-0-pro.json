@@ -51,21 +51,6 @@
     },
     {
       "type": "select",
-      "key": "resolutionTier",
-      "label": "Resolution",
-      "options": [
-        {
-          "value": "1K",
-          "label": "1K"
-        },
-        {
-          "value": "2K",
-          "label": "2K"
-        }
-      ]
-    },
-    {
-      "type": "select",
       "key": "settings_background",
       "label": "Background",
       "options": [
@@ -116,12 +101,7 @@
           },
           "width": "{{params.width}}",
           "height": "{{params.height}}",
-          "resolution": {
-            "$if": "{{params.resolutionTier}}",
-            "value": "{{params.resolutionTier}}"
-          },
           "settings": {
-            "background": "{{params.settings_background}}",
             "layerDecomposition": {
               "$if": "{{params.settings_layerDecomposition}}",
               "value": "{{params.settings_layerDecomposition}}"
@@ -149,17 +129,13 @@
               },
               "width": "{{params.width}}",
               "height": "{{params.height}}",
-              "resolution": {
-                "$if": "{{params.resolutionTier}}",
-                "value": "{{params.resolutionTier}}"
-              },
               "settings": {
-                "background": "{{params.settings_background}}",
                 "layerDecomposition": {
                   "$if": "{{params.settings_layerDecomposition}}",
                   "value": "{{params.settings_layerDecomposition}}"
                 },
-                "thinking": "{{params.settings_thinking}}"
+                "thinking": "{{params.settings_thinking}}",
+                "background": "{{params.settings_background}}"
               },
               "numberResults": 1,
               "outputType": "URL",

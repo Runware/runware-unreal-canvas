@@ -51,21 +51,6 @@
     },
     {
       "type": "select",
-      "key": "resolutionTier",
-      "label": "Resolution",
-      "options": [
-        {
-          "value": "1K",
-          "label": "1K"
-        },
-        {
-          "value": "2K",
-          "label": "2K"
-        }
-      ]
-    },
-    {
-      "type": "select",
       "key": "settings_quality",
       "label": "Quality",
       "options": [
@@ -101,10 +86,6 @@
           "positivePrompt": "{{params.prompt}}",
           "width": "{{params.width}}",
           "height": "{{params.height}}",
-          "resolution": {
-            "$if": "{{params.resolutionTier}}",
-            "value": "{{params.resolutionTier}}"
-          },
           "settings": {
             "quality": "{{params.settings_quality}}"
           },
@@ -126,10 +107,6 @@
               },
               "width": "{{params.width}}",
               "height": "{{params.height}}",
-              "resolution": {
-                "$if": "{{params.resolutionTier}}",
-                "value": "{{params.resolutionTier}}"
-              },
               "settings": {
                 "quality": "{{params.settings_quality}}"
               },

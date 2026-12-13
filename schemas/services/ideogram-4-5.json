@@ -76,10 +76,6 @@
       "label": "Quality",
       "options": [
         {
-          "value": "very_low",
-          "label": "very_low"
-        },
-        {
           "value": "low",
           "label": "low"
         },

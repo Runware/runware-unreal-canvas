@@ -154,10 +154,6 @@
           "positivePrompt": "{{params.prompt}}",
           "width": "{{params.width}}",
           "height": "{{params.height}}",
-          "resolution": {
-            "$if": "{{params.resolutionTier}}",
-            "value": "{{params.resolutionTier}}"
-          },
           "duration": "{{params.duration}}",
           "settings": {
             "promptExpansion": "{{params.settings_promptExpansion}}"
@@ -194,6 +190,10 @@
                   "$if": "{{inputs.referenceImages}}",
                   "value": "{{inputs.referenceImages}}"
                 }
+              },
+              "resolution": {
+                "$if": "{{params.resolutionTier}}",
+                "value": "{{params.resolutionTier}}"
               },
               "duration": "{{params.duration}}",
               "settings": {
@@ -234,10 +234,6 @@
               },
               "width": "{{params.width}}",
               "height": "{{params.height}}",
-              "resolution": {
-                "$if": "{{params.resolutionTier}}",
-                "value": "{{params.resolutionTier}}"
-              },
               "duration": "{{params.duration}}",
               "settings": {
                 "promptExpansion": "{{params.settings_promptExpansion}}"

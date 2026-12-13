@@ -50,21 +50,6 @@
       "max": 16383
     },
     {
-      "type": "select",
-      "key": "resolutionTier",
-      "label": "Resolution",
-      "options": [
-        {
-          "value": "2K",
-          "label": "2K"
-        },
-        {
-          "value": "4K",
-          "label": "4K"
-        }
-      ]
-    },
-    {
       "type": "number",
       "key": "settings_maxSequentialImages",
       "label": "Max Sequential Images",
@@ -97,10 +82,6 @@
           "positivePrompt": "{{params.prompt}}",
           "width": "{{params.width}}",
           "height": "{{params.height}}",
-          "resolution": {
-            "$if": "{{params.resolutionTier}}",
-            "value": "{{params.resolutionTier}}"
-          },
           "settings": {
             "maxSequentialImages": {
               "$if": "{{params.settings_maxSequentialImages}}",
@@ -129,10 +110,6 @@
               },
               "width": "{{params.width}}",
               "height": "{{params.height}}",
-              "resolution": {
-                "$if": "{{params.resolutionTier}}",
-                "value": "{{params.resolutionTier}}"
-              },
               "settings": {
                 "maxSequentialImages": {
                   "$if": "{{params.settings_maxSequentialImages}}",

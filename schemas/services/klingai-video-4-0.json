@@ -111,25 +111,6 @@
     },
     {
       "type": "select",
-      "key": "resolutionTier",
-      "label": "Resolution",
-      "options": [
-        {
-          "value": "720p",
-          "label": "720p"
-        },
-        {
-          "value": "1080p",
-          "label": "1080p"
-        },
-        {
-          "value": "4k",
-          "label": "4k"
-        }
-      ]
-    },
-    {
-      "type": "select",
       "key": "settings_dynamicRange",
       "label": "Dynamic Range",
       "options": [
@@ -169,10 +150,6 @@
           },
           "width": "{{params.width}}",
           "height": "{{params.height}}",
-          "resolution": {
-            "$if": "{{params.resolutionTier}}",
-            "value": "{{params.resolutionTier}}"
-          },
           "duration": "{{params.duration}}",
           "settings": {
             "dynamicRange": "{{params.settings_dynamicRange}}"
@@ -211,10 +188,6 @@
               },
               "width": "{{params.width}}",
               "height": "{{params.height}}",
-              "resolution": {
-                "$if": "{{params.resolutionTier}}",
-                "value": "{{params.resolutionTier}}"
-              },
               "duration": "{{params.duration}}",
               "settings": {
                 "dynamicRange": "{{params.settings_dynamicRange}}"
@@ -253,10 +226,6 @@
               },
               "width": "{{params.width}}",
               "height": "{{params.height}}",
-              "resolution": {
-                "$if": "{{params.resolutionTier}}",
-                "value": "{{params.resolutionTier}}"
-              },
               "duration": "{{params.duration}}",
               "settings": {
                 "dynamicRange": "{{params.settings_dynamicRange}}"

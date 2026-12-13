@@ -69,21 +69,6 @@
       "default": 720
     },
     {
-      "type": "select",
-      "key": "resolutionTier",
-      "label": "Resolution",
-      "options": [
-        {
-          "value": "720p",
-          "label": "720p"
-        },
-        {
-          "value": "1080p",
-          "label": "1080p"
-        }
-      ]
-    },
-    {
       "type": "seed",
       "key": "seed"
     }
@@ -113,10 +98,6 @@
           },
           "width": "{{params.width}}",
           "height": "{{params.height}}",
-          "resolution": {
-            "$if": "{{params.resolutionTier}}",
-            "value": "{{params.resolutionTier}}"
-          },
           "duration": "{{params.duration}}",
           "seed": {
             "$if": "{{params.seed}}",
@@ -153,10 +134,6 @@
               },
               "width": "{{params.width}}",
               "height": "{{params.height}}",
-              "resolution": {
-                "$if": "{{params.resolutionTier}}",
-                "value": "{{params.resolutionTier}}"
-              },
               "duration": "{{params.duration}}",
               "seed": {
                 "$if": "{{params.seed}}",

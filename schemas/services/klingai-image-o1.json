@@ -48,21 +48,6 @@
       "max": 2720,
       "integer": true,
       "default": 1024
-    },
-    {
-      "type": "select",
-      "key": "resolutionTier",
-      "label": "Resolution",
-      "options": [
-        {
-          "value": "1K",
-          "label": "1K"
-        },
-        {
-          "value": "2K",
-          "label": "2K"
-        }
-      ]
     }
   ],
   "outputMediaRequirements": {
@@ -85,10 +70,6 @@
           "positivePrompt": "{{params.prompt}}",
           "width": "{{params.width}}",
           "height": "{{params.height}}",
-          "resolution": {
-            "$if": "{{params.resolutionTier}}",
-            "value": "{{params.resolutionTier}}"
-          },
           "numberResults": 1,
           "outputType": "URL",
           "outputFormat": "PNG"
@@ -107,10 +88,6 @@
               },
               "width": "{{params.width}}",
               "height": "{{params.height}}",
-              "resolution": {
-                "$if": "{{params.resolutionTier}}",
-                "value": "{{params.resolutionTier}}"
-              },
               "numberResults": 1,
               "outputType": "URL",
               "outputFormat": "PNG"

@@ -44,12 +44,6 @@
       "default": 0.8
     },
     {
-      "type": "toggle",
-      "key": "settings_includePrefix",
-      "label": "Include Prefix",
-      "default": false
-    },
-    {
       "type": "number",
       "key": "settings_topK",
       "label": "Top K",
@@ -113,10 +107,6 @@
           "settings": {
             "temperature": "{{params.settings_temperature}}",
             "audioTemperature": "{{params.settings_audioTemperature}}",
-            "includePrefix": {
-              "$if": "{{params.settings_includePrefix}}",
-              "value": "{{params.settings_includePrefix}}"
-            },
             "topK": "{{params.settings_topK}}"
           },
           "audioSettings": {

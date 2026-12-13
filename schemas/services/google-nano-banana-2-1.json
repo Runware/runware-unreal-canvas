@@ -50,25 +50,6 @@
       "default": 1024
     },
     {
-      "type": "select",
-      "key": "resolutionTier",
-      "label": "Resolution",
-      "options": [
-        {
-          "value": "1K",
-          "label": "1K"
-        },
-        {
-          "value": "2K",
-          "label": "2K"
-        },
-        {
-          "value": "4K",
-          "label": "4K"
-        }
-      ]
-    },
-    {
       "type": "textArea",
       "key": "settings_systemPrompt",
       "label": "System Prompt",
@@ -175,10 +156,6 @@
           "positivePrompt": "{{params.prompt}}",
           "width": "{{params.width}}",
           "height": "{{params.height}}",
-          "resolution": {
-            "$if": "{{params.resolutionTier}}",
-            "value": "{{params.resolutionTier}}"
-          },
           "settings": {
             "systemPrompt": {
               "$if": "{{params.settings_systemPrompt}}",
@@ -225,10 +202,6 @@
               },
               "width": "{{params.width}}",
               "height": "{{params.height}}",
-              "resolution": {
-                "$if": "{{params.resolutionTier}}",
-                "value": "{{params.resolutionTier}}"
-              },
               "settings": {
                 "systemPrompt": {
                   "$if": "{{params.settings_systemPrompt}}",

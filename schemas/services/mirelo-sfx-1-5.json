@@ -33,14 +33,6 @@
     },
     {
       "type": "number",
-      "key": "settings_startOffset",
-      "label": "Start Offset",
-      "min": 0,
-      "max": 10,
-      "integer": true
-    },
-    {
-      "type": "number",
       "key": "audioSettings_bitrate",
       "label": "Bitrate",
       "min": 8,
@@ -89,12 +81,6 @@
           },
           "duration": "{{params.audioDuration}}",
           "steps": "{{params.steps}}",
-          "settings": {
-            "startOffset": {
-              "$if": "{{params.settings_startOffset}}",
-              "value": "{{params.settings_startOffset}}"
-            }
-          },
           "audioSettings": {
             "bitrate": {
               "$if": "{{params.audioSettings_bitrate}}",

@@ -50,25 +50,6 @@
       "max": 7745
     },
     {
-      "type": "select",
-      "key": "resolutionTier",
-      "label": "Resolution",
-      "options": [
-        {
-          "value": "1K",
-          "label": "1K"
-        },
-        {
-          "value": "2K",
-          "label": "2K"
-        },
-        {
-          "value": "4K",
-          "label": "4K"
-        }
-      ]
-    },
-    {
       "type": "toggle",
       "key": "settings_promptOptimizer",
       "label": "Prompt Optimizer",
@@ -95,10 +76,6 @@
           "positivePrompt": "{{params.prompt}}",
           "width": "{{params.width}}",
           "height": "{{params.height}}",
-          "resolution": {
-            "$if": "{{params.resolutionTier}}",
-            "value": "{{params.resolutionTier}}"
-          },
           "settings": {
             "promptOptimizer": "{{params.settings_promptOptimizer}}"
           },
@@ -120,10 +97,6 @@
               },
               "width": "{{params.width}}",
               "height": "{{params.height}}",
-              "resolution": {
-                "$if": "{{params.resolutionTier}}",
-                "value": "{{params.resolutionTier}}"
-              },
               "settings": {
                 "promptOptimizer": "{{params.settings_promptOptimizer}}"
               },
