@@ -22,7 +22,7 @@
       "type": "number",
       "key": "steps",
       "label": "Steps",
-      "min": 1,
+      "min": 4,
       "max": 50,
       "integer": true,
       "default": 4
