@@ -96,7 +96,6 @@
       "body": [
         {
           "taskType": "textInference",
-          "taskUUID": "c59b799b-abb8-4e4f-8bf2-c923b3c1ca7c",
           "model": "xai:grok@4.3",
           "messages": [
             {
@@ -125,7 +124,6 @@
           "body": [
             {
               "taskType": "textInference",
-              "taskUUID": "c59b799b-abb8-4e4f-8bf2-c923b3c1ca7c",
               "model": "xai:grok@4.3",
               "messages": [
                 {
