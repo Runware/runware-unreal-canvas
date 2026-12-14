@@ -95,7 +95,6 @@
       "body": [
         {
           "taskType": "textInference",
-          "taskUUID": "2fd7b272-a0ac-4ce5-b193-b18b9b9a1e90",
           "model": "zai:glm@5.1",
           "messages": [
             {

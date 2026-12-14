@@ -104,7 +104,6 @@
       "body": [
         {
           "taskType": "textInference",
-          "taskUUID": "14629b31-0798-4d97-9b36-a4069480bb07",
           "model": "google:gemini@3-flash",
           "messages": [
             {
@@ -134,7 +133,6 @@
           "body": [
             {
               "taskType": "textInference",
-              "taskUUID": "14629b31-0798-4d97-9b36-a4069480bb07",
               "model": "google:gemini@3-flash",
               "messages": [
                 {

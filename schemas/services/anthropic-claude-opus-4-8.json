@@ -93,7 +93,6 @@
       "body": [
         {
           "taskType": "textInference",
-          "taskUUID": "3037d8cf-8828-4a0c-b37c-fc6f26ed76d0",
           "model": "anthropic:claude@opus-4.8",
           "messages": [
             {
@@ -120,7 +119,6 @@
           "body": [
             {
               "taskType": "textInference",
-              "taskUUID": "3037d8cf-8828-4a0c-b37c-fc6f26ed76d0",
               "model": "anthropic:claude@opus-4.8",
               "messages": [
                 {

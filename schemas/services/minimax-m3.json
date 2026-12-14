@@ -76,7 +76,6 @@
       "body": [
         {
           "taskType": "textInference",
-          "taskUUID": "cc54ddc0-df6b-47f2-9fe5-4d433b2d8854",
           "model": "minimax:m3@0",
           "messages": [
             {
@@ -101,7 +100,6 @@
           "body": [
             {
               "taskType": "textInference",
-              "taskUUID": "cc54ddc0-df6b-47f2-9fe5-4d433b2d8854",
               "model": "minimax:m3@0",
               "messages": [
                 {

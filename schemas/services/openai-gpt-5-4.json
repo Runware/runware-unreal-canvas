@@ -103,7 +103,6 @@
       "body": [
         {
           "taskType": "textInference",
-          "taskUUID": "c49ca6d9-7c94-4bae-8c7b-d67149e69d6c",
           "model": "openai:gpt@5.4",
           "messages": [
             {
@@ -136,7 +135,6 @@
           "body": [
             {
               "taskType": "textInference",
-              "taskUUID": "c49ca6d9-7c94-4bae-8c7b-d67149e69d6c",
               "model": "openai:gpt@5.4",
               "messages": [
                 {

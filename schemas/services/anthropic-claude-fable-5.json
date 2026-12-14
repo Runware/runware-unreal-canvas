@@ -95,7 +95,6 @@
       "body": [
         {
           "taskType": "textInference",
-          "taskUUID": "14546436-c45f-4e79-9c6a-b364c7a40832",
           "model": "anthropic:claude@fable-5",
           "messages": [
             {
@@ -123,7 +122,6 @@
           "body": [
             {
               "taskType": "textInference",
-              "taskUUID": "14546436-c45f-4e79-9c6a-b364c7a40832",
               "model": "anthropic:claude@fable-5",
               "messages": [
                 {

@@ -89,7 +89,6 @@
       "body": [
         {
           "taskType": "textInference",
-          "taskUUID": "434635e0-d665-4375-a405-7448eb06ae22",
           "model": "anthropic:claude@sonnet-4.6",
           "messages": [
             {
@@ -116,7 +115,6 @@
           "body": [
             {
               "taskType": "textInference",
-              "taskUUID": "434635e0-d665-4375-a405-7448eb06ae22",
               "model": "anthropic:claude@sonnet-4.6",
               "messages": [
                 {

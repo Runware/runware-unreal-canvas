@@ -81,7 +81,6 @@
       "body": [
         {
           "taskType": "textInference",
-          "taskUUID": "b556b1fd-f1de-4645-99ff-67fe651ac150",
           "model": "anthropic:claude@haiku-4.5",
           "messages": [
             {
@@ -108,7 +107,6 @@
           "body": [
             {
               "taskType": "textInference",
-              "taskUUID": "b556b1fd-f1de-4645-99ff-67fe651ac150",
               "model": "anthropic:claude@haiku-4.5",
               "messages": [
                 {
