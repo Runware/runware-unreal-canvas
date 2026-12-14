@@ -92,24 +92,12 @@
           "label": "Euler a"
         },
         {
-          "value": "Euler Trailing",
-          "label": "Euler Trailing"
-        },
-        {
           "value": "LCM",
           "label": "LCM"
         },
         {
           "value": "DDIM",
           "label": "DDIM"
-        },
-        {
-          "value": "DDPM",
-          "label": "DDPM"
-        },
-        {
-          "value": "PNDM",
-          "label": "PNDM"
         },
         {
           "value": "UniPC",

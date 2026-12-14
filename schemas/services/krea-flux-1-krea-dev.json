@@ -65,6 +65,14 @@
       "default": 28
     },
     {
+      "type": "number",
+      "key": "CFGScale",
+      "label": "CFG Scale",
+      "min": 0,
+      "max": 30,
+      "step": 0.01
+    },
+    {
       "type": "select",
       "key": "scheduler",
       "label": "Scheduler",
@@ -373,14 +381,6 @@
     },
     {
       "type": "number",
-      "key": "CFGScale",
-      "label": "CFG Scale",
-      "min": 0,
-      "max": 50,
-      "step": 0.01
-    },
-    {
-      "type": "number",
       "key": "strength",
       "label": "Strength",
       "min": 0,
@@ -440,13 +440,13 @@
           "width": "{{params.width}}",
           "height": "{{params.height}}",
           "steps": "{{params.steps}}",
-          "scheduler": {
-            "$if": "{{params.scheduler}}",
-            "value": "{{params.scheduler}}"
-          },
           "CFGScale": {
             "$if": "{{params.CFGScale}}",
             "value": "{{params.CFGScale}}"
+          },
+          "scheduler": {
+            "$if": "{{params.scheduler}}",
+            "value": "{{params.scheduler}}"
           },
           "strength": {
             "$if": "{{params.strength}}",
@@ -491,13 +491,13 @@
               "width": "{{params.width}}",
               "height": "{{params.height}}",
               "steps": "{{params.steps}}",
-              "scheduler": {
-                "$if": "{{params.scheduler}}",
-                "value": "{{params.scheduler}}"
-              },
               "CFGScale": {
                 "$if": "{{params.CFGScale}}",
                 "value": "{{params.CFGScale}}"
+              },
+              "scheduler": {
+                "$if": "{{params.scheduler}}",
+                "value": "{{params.scheduler}}"
               },
               "strength": {
                 "$if": "{{params.strength}}",

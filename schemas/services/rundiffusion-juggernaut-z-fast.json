@@ -234,10 +234,6 @@
           "label": "Euler Beta"
         },
         {
-          "value": "Euler Exponential",
-          "label": "Euler Exponential"
-        },
-        {
           "value": "Euler Karras",
           "label": "Euler Karras"
         },

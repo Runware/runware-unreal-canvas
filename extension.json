@@ -2,7 +2,7 @@
   "manifestVersion": 1,
   "id": "runware.canvas",
   "name": "Runware",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "publisher": "Runware",
   "description": "Runware's image, video, audio, 3D and text models in Unreal Canvas, with your Runware API key.",
   "unrealcanvas": ">=1.1.0"
