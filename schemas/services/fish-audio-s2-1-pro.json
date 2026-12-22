@@ -15,6 +15,34 @@
   "provider": "runware.canvas.runware",
   "params": [
     {
+      "type": "select",
+      "key": "contentMarking",
+      "label": "Content Marking",
+      "options": [
+        {
+          "value": "",
+          "label": "Workspace setting"
+        },
+        {
+          "value": "none",
+          "label": "Skip both Runware marks"
+        },
+        {
+          "value": "c2pa",
+          "label": "Add only a signed C2PA manifest"
+        },
+        {
+          "value": "watermark",
+          "label": "Embed only an invisible watermark"
+        },
+        {
+          "value": "full",
+          "label": "Apply every mark the output supports"
+        }
+      ],
+      "default": ""
+    },
+    {
       "type": "number",
       "key": "settings_temperature",
       "label": "Temperature",
@@ -62,15 +90,15 @@
       "options": [
         {
           "value": "low",
-          "label": "Fastest response, lower quality"
+          "label": "Lowest latency"
         },
         {
           "value": "normal",
-          "label": "Balanced default"
+          "label": "Best quality"
         },
         {
           "value": "balanced",
-          "label": "Highest quality, slower"
+          "label": "Lower latency than `normal`"
         }
       ],
       "default": "normal"
@@ -115,43 +143,9 @@
       "default": 1.2
     },
     {
-      "type": "select",
+      "type": "text",
       "key": "speech_voice",
-      "label": "Voice",
-      "options": [
-        {
-          "value": "98655a12fa944e26b274c535e5e03842",
-          "label": "Egirl, a cute e-girl to chat with you"
-        },
-        {
-          "value": "b347db033a6549378b48d00acb0d06cd",
-          "label": "Selene, a meditative female voice"
-        },
-        {
-          "value": "bf322df2096a46f18c579d0baa36f41d",
-          "label": "Adrian, a steady and reliable narrator"
-        },
-        {
-          "value": "933563129e564b19a115bedd57b7406a",
-          "label": "Sarah, an engaged speaker"
-        },
-        {
-          "value": "536d3a5e000945adb7038665781a4aca",
-          "label": "Ethan, a curious explainer"
-        },
-        {
-          "value": "e3cd384158934cc9a01029cd7d278634",
-          "label": "Laura, a confident female narrator"
-        },
-        {
-          "value": "79d0bd3e4e5444b18f7b6d89b5927bf1",
-          "label": "Jordan, a motivational speaker"
-        },
-        {
-          "value": "9a9cf47702da476aa4629e2506d4a857",
-          "label": "Hannah, a conversation specialist"
-        }
-      ]
+      "label": "Voice"
     },
     {
       "type": "number",
@@ -215,6 +209,10 @@
             },
             "volume": "{{params.speech_volume}}",
             "speed": "{{params.speech_speed}}"
+          },
+          "contentMarking": {
+            "$if": "{{params.contentMarking}}",
+            "value": "{{params.contentMarking}}"
           },
           "settings": {
             "temperature": "{{params.settings_temperature}}",

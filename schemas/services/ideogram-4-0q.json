@@ -49,6 +49,34 @@
     },
     {
       "type": "select",
+      "key": "contentMarking",
+      "label": "Content Marking",
+      "options": [
+        {
+          "value": "",
+          "label": "Workspace setting"
+        },
+        {
+          "value": "none",
+          "label": "Skip both Runware marks"
+        },
+        {
+          "value": "c2pa",
+          "label": "Add only a signed C2PA manifest"
+        },
+        {
+          "value": "watermark",
+          "label": "Embed only an invisible watermark"
+        },
+        {
+          "value": "full",
+          "label": "Apply every mark the output supports"
+        }
+      ],
+      "default": ""
+    },
+    {
+      "type": "select",
       "key": "settings_renderingSpeed",
       "label": "Rendering Speed",
       "options": [
@@ -101,6 +129,10 @@
           "CFGScale": {
             "$if": "{{params.CFGScale}}",
             "value": "{{params.CFGScale}}"
+          },
+          "contentMarking": {
+            "$if": "{{params.contentMarking}}",
+            "value": "{{params.contentMarking}}"
           },
           "settings": {
             "renderingSpeed": "{{params.settings_renderingSpeed}}"

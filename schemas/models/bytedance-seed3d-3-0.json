@@ -1,0 +1,9 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.bytedance-seed3d-3-0",
+  "displayName": "Seed3D 3.0",
+  "category": "mesh-generator",
+  "capabilities": [
+    "img2mesh"
+  ]
+}

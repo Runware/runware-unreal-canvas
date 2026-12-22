@@ -1,0 +1,180 @@
+{
+  "kind": "service",
+  "id": "runware.canvas.meta-muse-image-2-route",
+  "modelId": "runware.canvas.meta-muse-image-2",
+  "label": "Muse Image 2",
+  "category": "image-generator",
+  "mediaRequirements": {
+    "image": "data-url"
+  },
+  "maxImageSlots": 10,
+  "paramShape": {
+    "promptRequired": true,
+    "maxPromptLength": 200000
+  },
+  "capabilities": [
+    "txt2img",
+    "img2img"
+  ],
+  "defaultCapability": "txt2img",
+  "capabilitySelector": {
+    "kind": "fieldPresence",
+    "rules": [
+      {
+        "anyOf": [
+          "image"
+        ],
+        "use": "img2img"
+      }
+    ]
+  },
+  "auth": "runware.canvas.key",
+  "provider": "runware.canvas.runware",
+  "params": [
+    {
+      "type": "number",
+      "key": "width",
+      "label": "Width",
+      "integer": true,
+      "default": 1024,
+      "min": 241,
+      "max": 4288
+    },
+    {
+      "type": "number",
+      "key": "height",
+      "label": "Height",
+      "integer": true,
+      "default": 1024,
+      "min": 241,
+      "max": 4288
+    },
+    {
+      "type": "select",
+      "key": "contentMarking",
+      "label": "Content Marking",
+      "options": [
+        {
+          "value": "",
+          "label": "Workspace setting"
+        },
+        {
+          "value": "none",
+          "label": "Skip both Runware marks"
+        },
+        {
+          "value": "c2pa",
+          "label": "Add only a signed C2PA manifest"
+        },
+        {
+          "value": "watermark",
+          "label": "Embed only an invisible watermark"
+        },
+        {
+          "value": "full",
+          "label": "Apply every mark the output supports"
+        }
+      ],
+      "default": ""
+    },
+    {
+      "type": "select",
+      "key": "settings_thinkingLevel",
+      "label": "Thinking Level",
+      "options": [
+        {
+          "value": "high",
+          "label": "high"
+        },
+        {
+          "value": "low",
+          "label": "low"
+        }
+      ],
+      "default": "high"
+    }
+  ],
+  "outputMediaRequirements": {
+    "image": "runware-url:image"
+  },
+  "transport": {
+    "kind": "rest-poll",
+    "submit": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "imageInference",
+          "model": "meta:muse@image-2",
+          "deliveryMethod": "async",
+          "positivePrompt": "{{params.prompt}}",
+          "width": "{{params.width}}",
+          "height": "{{params.height}}",
+          "contentMarking": {
+            "$if": "{{params.contentMarking}}",
+            "value": "{{params.contentMarking}}"
+          },
+          "settings": {
+            "thinkingLevel": "{{params.settings_thinkingLevel}}"
+          },
+          "numberResults": 1,
+          "outputType": "URL",
+          "outputFormat": "PNG"
+        }
+      ],
+      "variants": {
+        "img2img": {
+          "body": [
+            {
+              "taskType": "imageInference",
+              "model": "meta:muse@image-2",
+              "deliveryMethod": "async",
+              "positivePrompt": "{{params.prompt}}",
+              "inputs": {
+                "referenceImages": "{{inputs.image}}"
+              },
+              "width": "{{params.width}}",
+              "height": "{{params.height}}",
+              "contentMarking": {
+                "$if": "{{params.contentMarking}}",
+                "value": "{{params.contentMarking}}"
+              },
+              "settings": {
+                "thinkingLevel": "{{params.settings_thinkingLevel}}"
+              },
+              "numberResults": 1,
+              "outputType": "URL",
+              "outputFormat": "PNG"
+            }
+          ]
+        }
+      }
+    },
+    "poll": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "getResponse",
+          "taskUUID": "{{submit.data.0.taskUUID}}"
+        }
+      ],
+      "intervalMs": 2000,
+      "timeoutMs": 300000,
+      "terminalSuccess": "data.0.status == 'success'",
+      "terminalFailure": "errors.0.status == 'error'",
+      "failureMessageFrom": "errors.0.message",
+      "progressFrom": "data.0.progress"
+    },
+    "outputs": {
+      "image": "data.0.imageURL"
+    }
+  },
+  "version": 1
+}

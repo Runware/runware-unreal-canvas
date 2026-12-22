@@ -111,6 +111,34 @@
     },
     {
       "type": "select",
+      "key": "contentMarking",
+      "label": "Content Marking",
+      "options": [
+        {
+          "value": "",
+          "label": "Workspace setting"
+        },
+        {
+          "value": "none",
+          "label": "Skip both Runware marks"
+        },
+        {
+          "value": "c2pa",
+          "label": "Add only a signed C2PA manifest"
+        },
+        {
+          "value": "watermark",
+          "label": "Embed only an invisible watermark"
+        },
+        {
+          "value": "full",
+          "label": "Apply every mark the output supports"
+        }
+      ],
+      "default": ""
+    },
+    {
+      "type": "select",
       "key": "settings_dynamicRange",
       "label": "Dynamic Range",
       "options": [
@@ -149,6 +177,10 @@
           "width": "{{params.width}}",
           "height": "{{params.height}}",
           "duration": "{{params.duration}}",
+          "contentMarking": {
+            "$if": "{{params.contentMarking}}",
+            "value": "{{params.contentMarking}}"
+          },
           "settings": {
             "dynamicRange": "{{params.settings_dynamicRange}}"
           },
@@ -186,6 +218,10 @@
               "width": "{{params.width}}",
               "height": "{{params.height}}",
               "duration": "{{params.duration}}",
+              "contentMarking": {
+                "$if": "{{params.contentMarking}}",
+                "value": "{{params.contentMarking}}"
+              },
               "settings": {
                 "dynamicRange": "{{params.settings_dynamicRange}}"
               },
@@ -223,6 +259,10 @@
               "width": "{{params.width}}",
               "height": "{{params.height}}",
               "duration": "{{params.duration}}",
+              "contentMarking": {
+                "$if": "{{params.contentMarking}}",
+                "value": "{{params.contentMarking}}"
+              },
               "settings": {
                 "dynamicRange": "{{params.settings_dynamicRange}}"
               },

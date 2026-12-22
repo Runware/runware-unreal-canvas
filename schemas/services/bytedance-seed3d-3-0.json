@@ -1,0 +1,172 @@
+{
+  "kind": "service",
+  "id": "runware.canvas.bytedance-seed3d-3-0-route",
+  "modelId": "runware.canvas.bytedance-seed3d-3-0",
+  "label": "Seed3D 3.0",
+  "category": "mesh-generator",
+  "mediaRequirements": {
+    "image": "data-url"
+  },
+  "meshMetadata": {
+    "segmentation": false,
+    "multiview": false
+  },
+  "imageSlots": [
+    {
+      "key": "image",
+      "label": "Image",
+      "semantic": "source_image",
+      "required": true
+    }
+  ],
+  "capabilities": [
+    "img2mesh"
+  ],
+  "auth": "runware.canvas.key",
+  "provider": "runware.canvas.runware",
+  "params": [
+    {
+      "type": "number",
+      "key": "settings_faceCount",
+      "label": "Face Count",
+      "min": 30000,
+      "max": 1000000,
+      "integer": true
+    },
+    {
+      "type": "select",
+      "key": "settings_geometryDetail",
+      "label": "Geometry Detail",
+      "options": [
+        {
+          "value": "smooth",
+          "label": "Regular, smoother surfaces, for clean topology"
+        },
+        {
+          "value": "micro",
+          "label": "More fine surface detail, for a realistic look. Used when left out"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "key": "settings_geometryQuality",
+      "label": "Geometry Quality",
+      "options": [
+        {
+          "value": "low",
+          "label": "Fastest, with the simplest geometry"
+        },
+        {
+          "value": "medium",
+          "label": "Balances detail with regular surfaces"
+        },
+        {
+          "value": "high",
+          "label": "Complex structures and local detail"
+        },
+        {
+          "value": "xhigh",
+          "label": "More fine detail across the model"
+        },
+        {
+          "value": "ultra",
+          "label": "Highest local precision, down to small lettering and intricate ornaments"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "toggle",
+      "key": "settings_preserveUV",
+      "label": "Preserve UV",
+      "default": false
+    },
+    {
+      "type": "toggle",
+      "key": "settings_texture",
+      "label": "Texture",
+      "default": true
+    },
+    {
+      "type": "number",
+      "key": "settings_textureSize",
+      "label": "Texture Size",
+      "min": 4096,
+      "max": 8192,
+      "integer": true,
+      "default": 4096
+    }
+  ],
+  "outputMediaRequirements": {
+    "mesh": "runware-url:mesh"
+  },
+  "transport": {
+    "kind": "rest-poll",
+    "submit": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "3dInference",
+          "model": "bytedance:seed3d@3.0",
+          "deliveryMethod": "async",
+          "inputs": {
+            "images": [
+              "{{inputs.image}}"
+            ]
+          },
+          "settings": {
+            "faceCount": {
+              "$if": "{{params.settings_faceCount}}",
+              "value": "{{params.settings_faceCount}}"
+            },
+            "geometryDetail": {
+              "$if": "{{params.settings_geometryDetail}}",
+              "value": "{{params.settings_geometryDetail}}"
+            },
+            "geometryQuality": "{{params.settings_geometryQuality}}",
+            "preserveUV": {
+              "$if": "{{params.settings_preserveUV}}",
+              "value": "{{params.settings_preserveUV}}"
+            },
+            "texture": "{{params.settings_texture}}",
+            "textureSize": {
+              "$if": "{{params.settings_texture}}",
+              "value": "{{params.settings_textureSize}}"
+            }
+          },
+          "numberResults": 1,
+          "outputType": "URL",
+          "outputFormat": "GLB"
+        }
+      ]
+    },
+    "poll": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "getResponse",
+          "taskUUID": "{{submit.data.0.taskUUID}}"
+        }
+      ],
+      "intervalMs": 5000,
+      "timeoutMs": 900000,
+      "terminalSuccess": "data.0.status == 'success'",
+      "terminalFailure": "errors.0.status == 'error'",
+      "failureMessageFrom": "errors.0.message",
+      "progressFrom": "data.0.progress"
+    },
+    "outputs": {
+      "mesh": "data.0.outputs.files.0.url"
+    }
+  },
+  "version": 1
+}

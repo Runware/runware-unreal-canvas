@@ -1,0 +1,207 @@
+{
+  "kind": "service",
+  "id": "runware.canvas.fish-audio-s3-pro-route",
+  "modelId": "runware.canvas.fish-audio-s3-pro",
+  "label": "Fish Audio S3 Pro",
+  "category": "audio-generator",
+  "paramShape": {
+    "promptRequired": true,
+    "maxPromptLength": 10000
+  },
+  "capabilities": [
+    "txt2audio"
+  ],
+  "auth": "runware.canvas.key",
+  "provider": "runware.canvas.runware",
+  "params": [
+    {
+      "type": "select",
+      "key": "contentMarking",
+      "label": "Content Marking",
+      "options": [
+        {
+          "value": "",
+          "label": "Workspace setting"
+        },
+        {
+          "value": "none",
+          "label": "Skip both Runware marks"
+        },
+        {
+          "value": "c2pa",
+          "label": "Add only a signed C2PA manifest"
+        },
+        {
+          "value": "watermark",
+          "label": "Embed only an invisible watermark"
+        },
+        {
+          "value": "full",
+          "label": "Apply every mark the output supports"
+        }
+      ],
+      "default": ""
+    },
+    {
+      "type": "select",
+      "key": "settings_latency",
+      "label": "Latency",
+      "options": [
+        {
+          "value": "low",
+          "label": "Lowest latency"
+        },
+        {
+          "value": "balanced",
+          "label": "Lower latency than `normal`"
+        },
+        {
+          "value": "normal",
+          "label": "Best quality"
+        }
+      ],
+      "default": "balanced"
+    },
+    {
+      "type": "toggle",
+      "key": "settings_normalize",
+      "label": "Normalize",
+      "default": true
+    },
+    {
+      "type": "toggle",
+      "key": "settings_normalizeLoudness",
+      "label": "Normalize Loudness",
+      "default": true
+    },
+    {
+      "type": "text",
+      "key": "speech_voice",
+      "label": "Voice"
+    },
+    {
+      "type": "text",
+      "key": "speech_language",
+      "label": "Language"
+    },
+    {
+      "type": "number",
+      "key": "speech_volume",
+      "label": "Volume",
+      "min": -20,
+      "max": 10,
+      "step": 0.1,
+      "default": 0
+    },
+    {
+      "type": "number",
+      "key": "speech_speed",
+      "label": "Speed",
+      "min": 0.5,
+      "max": 2,
+      "step": 0.01,
+      "default": 1
+    },
+    {
+      "type": "number",
+      "key": "audioSettings_bitrate",
+      "label": "Bitrate",
+      "min": 8,
+      "integer": true
+    },
+    {
+      "type": "number",
+      "key": "audioSettings_channels",
+      "label": "Channels",
+      "min": 1,
+      "max": 2,
+      "integer": true,
+      "default": 2
+    },
+    {
+      "type": "number",
+      "key": "audioSettings_sampleRate",
+      "label": "Sample Rate",
+      "integer": true
+    }
+  ],
+  "outputMediaRequirements": {
+    "audio": "runware-url:audio"
+  },
+  "transport": {
+    "kind": "rest-poll",
+    "submit": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "audioInference",
+          "model": "fishaudio:s3@pro",
+          "deliveryMethod": "async",
+          "speech": {
+            "text": "{{params.prompt}}",
+            "voice": {
+              "$if": "{{params.speech_voice}}",
+              "value": "{{params.speech_voice}}"
+            },
+            "language": {
+              "$if": "{{params.speech_language}}",
+              "value": "{{params.speech_language}}"
+            },
+            "volume": "{{params.speech_volume}}",
+            "speed": "{{params.speech_speed}}"
+          },
+          "contentMarking": {
+            "$if": "{{params.contentMarking}}",
+            "value": "{{params.contentMarking}}"
+          },
+          "settings": {
+            "latency": "{{params.settings_latency}}",
+            "normalize": "{{params.settings_normalize}}",
+            "normalizeLoudness": "{{params.settings_normalizeLoudness}}"
+          },
+          "audioSettings": {
+            "bitrate": {
+              "$if": "{{params.audioSettings_bitrate}}",
+              "value": "{{params.audioSettings_bitrate}}"
+            },
+            "channels": "{{params.audioSettings_channels}}",
+            "sampleRate": {
+              "$if": "{{params.audioSettings_sampleRate}}",
+              "value": "{{params.audioSettings_sampleRate}}"
+            }
+          },
+          "numberResults": 1,
+          "outputType": "URL",
+          "outputFormat": "MP3"
+        }
+      ]
+    },
+    "poll": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "getResponse",
+          "taskUUID": "{{submit.data.0.taskUUID}}"
+        }
+      ],
+      "intervalMs": 3000,
+      "timeoutMs": 600000,
+      "terminalSuccess": "data.0.status == 'success'",
+      "terminalFailure": "errors.0.status == 'error'",
+      "failureMessageFrom": "errors.0.message",
+      "progressFrom": "data.0.progress"
+    },
+    "outputs": {
+      "audio": "data.0.audioURL"
+    }
+  },
+  "version": 1
+}

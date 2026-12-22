@@ -396,6 +396,34 @@
       "integer": true
     },
     {
+      "type": "select",
+      "key": "contentMarking",
+      "label": "Content Marking",
+      "options": [
+        {
+          "value": "",
+          "label": "Workspace setting"
+        },
+        {
+          "value": "none",
+          "label": "Skip both Runware marks"
+        },
+        {
+          "value": "c2pa",
+          "label": "Add only a signed C2PA manifest"
+        },
+        {
+          "value": "watermark",
+          "label": "Embed only an invisible watermark"
+        },
+        {
+          "value": "full",
+          "label": "Apply every mark the output supports"
+        }
+      ],
+      "default": ""
+    },
+    {
       "type": "number",
       "key": "settings_trueCFGScale",
       "label": "True CFG Scale"
@@ -445,6 +473,10 @@
             "$if": "{{params.maskMargin}}",
             "value": "{{params.maskMargin}}"
           },
+          "contentMarking": {
+            "$if": "{{params.contentMarking}}",
+            "value": "{{params.contentMarking}}"
+          },
           "settings": {
             "trueCFGScale": {
               "$if": "{{params.settings_trueCFGScale}}",
@@ -493,6 +525,10 @@
               "maskMargin": {
                 "$if": "{{params.maskMargin}}",
                 "value": "{{params.maskMargin}}"
+              },
+              "contentMarking": {
+                "$if": "{{params.contentMarking}}",
+                "value": "{{params.contentMarking}}"
               },
               "settings": {
                 "trueCFGScale": {

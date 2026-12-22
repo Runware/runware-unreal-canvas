@@ -71,6 +71,34 @@
       "integer": true
     },
     {
+      "type": "select",
+      "key": "contentMarking",
+      "label": "Content Marking",
+      "options": [
+        {
+          "value": "",
+          "label": "Workspace setting"
+        },
+        {
+          "value": "none",
+          "label": "Skip both Runware marks"
+        },
+        {
+          "value": "c2pa",
+          "label": "Add only a signed C2PA manifest"
+        },
+        {
+          "value": "watermark",
+          "label": "Embed only an invisible watermark"
+        },
+        {
+          "value": "full",
+          "label": "Apply every mark the output supports"
+        }
+      ],
+      "default": ""
+    },
+    {
       "type": "toggle",
       "key": "settings_audio",
       "label": "Audio",
@@ -140,6 +168,10 @@
             "$if": "{{params.fps}}",
             "value": "{{params.fps}}"
           },
+          "contentMarking": {
+            "$if": "{{params.contentMarking}}",
+            "value": "{{params.contentMarking}}"
+          },
           "settings": {
             "audio": {
               "$if": "{{params.settings_audio}}",
@@ -180,6 +212,10 @@
               "fps": {
                 "$if": "{{params.fps}}",
                 "value": "{{params.fps}}"
+              },
+              "contentMarking": {
+                "$if": "{{params.contentMarking}}",
+                "value": "{{params.contentMarking}}"
               },
               "settings": {
                 "audio": {

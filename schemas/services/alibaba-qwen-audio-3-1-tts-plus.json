@@ -1,0 +1,253 @@
+{
+  "kind": "service",
+  "id": "runware.canvas.alibaba-qwen-audio-3-1-tts-plus-route",
+  "modelId": "runware.canvas.alibaba-qwen-audio-3-1-tts-plus",
+  "label": "Qwen-Audio-3.1-TTS-Plus",
+  "category": "audio-generator",
+  "paramShape": {
+    "promptRequired": true,
+    "maxPromptLength": 10000
+  },
+  "capabilities": [
+    "txt2audio"
+  ],
+  "auth": "runware.canvas.key",
+  "provider": "runware.canvas.runware",
+  "params": [
+    {
+      "type": "select",
+      "key": "contentMarking",
+      "label": "Content Marking",
+      "options": [
+        {
+          "value": "",
+          "label": "Workspace setting"
+        },
+        {
+          "value": "none",
+          "label": "Skip both Runware marks"
+        },
+        {
+          "value": "c2pa",
+          "label": "Add only a signed C2PA manifest"
+        },
+        {
+          "value": "watermark",
+          "label": "Embed only an invisible watermark"
+        },
+        {
+          "value": "full",
+          "label": "Apply every mark the output supports"
+        }
+      ],
+      "default": ""
+    },
+    {
+      "type": "select",
+      "key": "speech_voice",
+      "label": "Voice",
+      "options": [
+        {
+          "value": "longanlingxin_v3.1",
+          "label": "Long Anlingxin, a gentle and soothing female voice"
+        },
+        {
+          "value": "xunanchuan_v3.1",
+          "label": "Xu Nanchuan, a warm and magnetic male voice"
+        },
+        {
+          "value": "longanhuan_v3.1",
+          "label": "Long Anhuan, a cheerful and lively female voice"
+        },
+        {
+          "value": "longanfengyue_v3.1",
+          "label": "Long Anfengyue, a calm and even female voice"
+        }
+      ],
+      "default": "longanlingxin_v3.1"
+    },
+    {
+      "type": "select",
+      "key": "speech_language",
+      "label": "Language",
+      "options": [
+        {
+          "value": "ar",
+          "label": "ar"
+        },
+        {
+          "value": "de",
+          "label": "de"
+        },
+        {
+          "value": "en",
+          "label": "en"
+        },
+        {
+          "value": "es",
+          "label": "es"
+        },
+        {
+          "value": "fil",
+          "label": "fil"
+        },
+        {
+          "value": "fr",
+          "label": "fr"
+        },
+        {
+          "value": "id",
+          "label": "id"
+        },
+        {
+          "value": "it",
+          "label": "it"
+        },
+        {
+          "value": "ja",
+          "label": "ja"
+        },
+        {
+          "value": "ko",
+          "label": "ko"
+        },
+        {
+          "value": "ms",
+          "label": "ms"
+        },
+        {
+          "value": "pt",
+          "label": "pt"
+        },
+        {
+          "value": "ru",
+          "label": "ru"
+        },
+        {
+          "value": "th",
+          "label": "th"
+        },
+        {
+          "value": "vi",
+          "label": "vi"
+        },
+        {
+          "value": "zh",
+          "label": "zh"
+        }
+      ]
+    },
+    {
+      "type": "number",
+      "key": "speech_volume",
+      "label": "Volume",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "integer": true,
+      "default": 50
+    },
+    {
+      "type": "number",
+      "key": "speech_speed",
+      "label": "Speed",
+      "min": 0.5,
+      "max": 2,
+      "step": 0.01,
+      "default": 1
+    },
+    {
+      "type": "number",
+      "key": "audioSettings_bitrate",
+      "label": "Bitrate",
+      "min": 8,
+      "integer": true
+    },
+    {
+      "type": "number",
+      "key": "audioSettings_channels",
+      "label": "Channels",
+      "min": 1,
+      "max": 2,
+      "integer": true,
+      "default": 2
+    },
+    {
+      "type": "number",
+      "key": "audioSettings_sampleRate",
+      "label": "Sample Rate",
+      "integer": true
+    }
+  ],
+  "outputMediaRequirements": {
+    "audio": "runware-url:audio"
+  },
+  "transport": {
+    "kind": "rest-poll",
+    "submit": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "audioInference",
+          "model": "alibaba:qwen-audio@3.1-tts-plus",
+          "deliveryMethod": "async",
+          "speech": {
+            "text": "{{params.prompt}}",
+            "voice": "{{params.speech_voice}}",
+            "language": {
+              "$if": "{{params.speech_language}}",
+              "value": "{{params.speech_language}}"
+            },
+            "volume": "{{params.speech_volume}}",
+            "speed": "{{params.speech_speed}}"
+          },
+          "contentMarking": {
+            "$if": "{{params.contentMarking}}",
+            "value": "{{params.contentMarking}}"
+          },
+          "audioSettings": {
+            "bitrate": {
+              "$if": "{{params.audioSettings_bitrate}}",
+              "value": "{{params.audioSettings_bitrate}}"
+            },
+            "channels": "{{params.audioSettings_channels}}",
+            "sampleRate": {
+              "$if": "{{params.audioSettings_sampleRate}}",
+              "value": "{{params.audioSettings_sampleRate}}"
+            }
+          },
+          "numberResults": 1,
+          "outputType": "URL",
+          "outputFormat": "MP3"
+        }
+      ]
+    },
+    "poll": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "getResponse",
+          "taskUUID": "{{submit.data.0.taskUUID}}"
+        }
+      ],
+      "intervalMs": 3000,
+      "timeoutMs": 600000,
+      "terminalSuccess": "data.0.status == 'success'",
+      "terminalFailure": "errors.0.status == 'error'",
+      "failureMessageFrom": "errors.0.message",
+      "progressFrom": "data.0.progress"
+    },
+    "outputs": {
+      "audio": "data.0.audioURL"
+    }
+  },
+  "version": 1
+}

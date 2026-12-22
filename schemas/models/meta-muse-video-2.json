@@ -1,0 +1,10 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.meta-muse-video-2",
+  "displayName": "Muse Video 2",
+  "category": "video-generator",
+  "capabilities": [
+    "txt2video",
+    "vid2vid"
+  ]
+}

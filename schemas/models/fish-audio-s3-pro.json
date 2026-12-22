@@ -1,7 +1,7 @@
 {
   "kind": "model",
-  "id": "runware.canvas.dia2-2b",
-  "displayName": "Dia2 2B",
+  "id": "runware.canvas.fish-audio-s3-pro",
+  "displayName": "Fish Audio S3 Pro",
   "category": "audio-generator",
   "capabilities": [
     "txt2audio"

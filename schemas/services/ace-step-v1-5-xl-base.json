@@ -46,6 +46,34 @@
       "default": 10
     },
     {
+      "type": "select",
+      "key": "contentMarking",
+      "label": "Content Marking",
+      "options": [
+        {
+          "value": "",
+          "label": "Workspace setting"
+        },
+        {
+          "value": "none",
+          "label": "Skip both Runware marks"
+        },
+        {
+          "value": "c2pa",
+          "label": "Add only a signed C2PA manifest"
+        },
+        {
+          "value": "watermark",
+          "label": "Embed only an invisible watermark"
+        },
+        {
+          "value": "full",
+          "label": "Apply every mark the output supports"
+        }
+      ],
+      "default": ""
+    },
+    {
       "type": "number",
       "key": "settings_bpm",
       "label": "BPM",
@@ -368,6 +396,10 @@
           "duration": "{{params.audioDuration}}",
           "steps": "{{params.steps}}",
           "CFGScale": "{{params.CFGScale}}",
+          "contentMarking": {
+            "$if": "{{params.contentMarking}}",
+            "value": "{{params.contentMarking}}"
+          },
           "settings": {
             "bpm": {
               "$if": "{{params.settings_bpm}}",

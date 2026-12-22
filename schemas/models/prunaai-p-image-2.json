@@ -1,0 +1,10 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.prunaai-p-image-2",
+  "displayName": "P-Image-2",
+  "category": "image-generator",
+  "capabilities": [
+    "txt2img",
+    "img2img"
+  ]
+}

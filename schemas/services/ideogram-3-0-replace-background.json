@@ -17,7 +17,36 @@
   ],
   "auth": "runware.canvas.key",
   "provider": "runware.canvas.runware",
-  "params": [],
+  "params": [
+    {
+      "type": "select",
+      "key": "contentMarking",
+      "label": "Content Marking",
+      "options": [
+        {
+          "value": "",
+          "label": "Workspace setting"
+        },
+        {
+          "value": "none",
+          "label": "Skip both Runware marks"
+        },
+        {
+          "value": "c2pa",
+          "label": "Add only a signed C2PA manifest"
+        },
+        {
+          "value": "watermark",
+          "label": "Embed only an invisible watermark"
+        },
+        {
+          "value": "full",
+          "label": "Apply every mark the output supports"
+        }
+      ],
+      "default": ""
+    }
+  ],
   "outputMediaRequirements": {
     "image": "runware-url:image"
   },
@@ -37,6 +66,10 @@
           "positivePrompt": "{{params.prompt}}",
           "inputs": {
             "seedImage": "{{inputs.image.0}}"
+          },
+          "contentMarking": {
+            "$if": "{{params.contentMarking}}",
+            "value": "{{params.contentMarking}}"
           },
           "numberResults": 1,
           "outputType": "URL",

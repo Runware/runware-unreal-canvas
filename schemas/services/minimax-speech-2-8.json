@@ -16,6 +16,34 @@
   "params": [
     {
       "type": "select",
+      "key": "contentMarking",
+      "label": "Content Marking",
+      "options": [
+        {
+          "value": "",
+          "label": "Workspace setting"
+        },
+        {
+          "value": "none",
+          "label": "Skip both Runware marks"
+        },
+        {
+          "value": "c2pa",
+          "label": "Add only a signed C2PA manifest"
+        },
+        {
+          "value": "watermark",
+          "label": "Embed only an invisible watermark"
+        },
+        {
+          "value": "full",
+          "label": "Apply every mark the output supports"
+        }
+      ],
+      "default": ""
+    },
+    {
+      "type": "select",
       "key": "settings_languageBoost",
       "label": "Language Boost",
       "options": [
@@ -1645,6 +1673,10 @@
               "$if": "{{params.speech_emotion}}",
               "value": "{{params.speech_emotion}}"
             }
+          },
+          "contentMarking": {
+            "$if": "{{params.contentMarking}}",
+            "value": "{{params.contentMarking}}"
           },
           "settings": {
             "languageBoost": "{{params.settings_languageBoost}}",

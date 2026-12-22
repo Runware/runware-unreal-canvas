@@ -14,6 +14,34 @@
   "provider": "runware.canvas.runware",
   "params": [
     {
+      "type": "select",
+      "key": "contentMarking",
+      "label": "Content Marking",
+      "options": [
+        {
+          "value": "",
+          "label": "Workspace setting"
+        },
+        {
+          "value": "none",
+          "label": "Skip both Runware marks"
+        },
+        {
+          "value": "c2pa",
+          "label": "Add only a signed C2PA manifest"
+        },
+        {
+          "value": "watermark",
+          "label": "Embed only an invisible watermark"
+        },
+        {
+          "value": "full",
+          "label": "Apply every mark the output supports"
+        }
+      ],
+      "default": ""
+    },
+    {
       "type": "number",
       "key": "audioSettings_bitrate",
       "label": "Bitrate",
@@ -53,6 +81,10 @@
           "model": "google:lyria@3-pro",
           "deliveryMethod": "async",
           "positivePrompt": "{{params.prompt}}",
+          "contentMarking": {
+            "$if": "{{params.contentMarking}}",
+            "value": "{{params.contentMarking}}"
+          },
           "audioSettings": {
             "bitrate": {
               "$if": "{{params.audioSettings_bitrate}}",

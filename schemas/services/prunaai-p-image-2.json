@@ -1,0 +1,275 @@
+{
+  "kind": "service",
+  "id": "runware.canvas.prunaai-p-image-2-route",
+  "modelId": "runware.canvas.prunaai-p-image-2",
+  "label": "P-Image-2",
+  "category": "image-generator",
+  "mediaRequirements": {
+    "image": "data-url"
+  },
+  "maxImageSlots": 10,
+  "paramShape": {
+    "promptRequired": true,
+    "maxPromptLength": 3000
+  },
+  "capabilities": [
+    "txt2img",
+    "img2img"
+  ],
+  "defaultCapability": "txt2img",
+  "capabilitySelector": {
+    "kind": "fieldPresence",
+    "rules": [
+      {
+        "anyOf": [
+          "image"
+        ],
+        "use": "img2img"
+      }
+    ]
+  },
+  "auth": "runware.canvas.key",
+  "provider": "runware.canvas.runware",
+  "params": [
+    {
+      "type": "number",
+      "key": "width",
+      "label": "Width",
+      "integer": true,
+      "default": 1024,
+      "min": 256,
+      "max": 3584,
+      "step": 32
+    },
+    {
+      "type": "number",
+      "key": "height",
+      "label": "Height",
+      "integer": true,
+      "default": 1024,
+      "min": 256,
+      "max": 3584,
+      "step": 32
+    },
+    {
+      "type": "select",
+      "key": "contentMarking",
+      "label": "Content Marking",
+      "options": [
+        {
+          "value": "",
+          "label": "Workspace setting"
+        },
+        {
+          "value": "none",
+          "label": "Skip both Runware marks"
+        },
+        {
+          "value": "c2pa",
+          "label": "Add only a signed C2PA manifest"
+        },
+        {
+          "value": "watermark",
+          "label": "Embed only an invisible watermark"
+        },
+        {
+          "value": "full",
+          "label": "Apply every mark the output supports"
+        }
+      ],
+      "default": ""
+    },
+    {
+      "type": "select",
+      "key": "settings_background",
+      "label": "Background",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Background drawn by the model"
+        },
+        {
+          "value": "transparent",
+          "label": "Cut-out on a fully transparent background"
+        }
+      ],
+      "default": "auto"
+    },
+    {
+      "type": "toggle",
+      "key": "settings_copyrightFilter",
+      "label": "Copyright Filter",
+      "default": false
+    },
+    {
+      "type": "number",
+      "key": "settings_creativity",
+      "label": "Creativity",
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "type": "select",
+      "key": "settings_mode",
+      "label": "Mode",
+      "options": [
+        {
+          "value": "quality",
+          "label": "High quality at standard speed and price"
+        },
+        {
+          "value": "speed",
+          "label": "Fastest results"
+        },
+        {
+          "value": "cost",
+          "label": "Lowest price, with longer waits when the service is busy. A text-to-image prompt under 20 words is expanded before generating, and longer prompts and edits are used as written"
+        },
+        {
+          "value": "max",
+          "label": "Highest quality. Each image is generated, reviewed and generated again, about 20 to 40 seconds slower than `quality`"
+        }
+      ],
+      "default": "quality"
+    },
+    {
+      "type": "select",
+      "key": "settings_precision",
+      "label": "Precision",
+      "options": [
+        {
+          "value": "balanced",
+          "label": "Standard edit"
+        },
+        {
+          "value": "high",
+          "label": "Precise edit that changes only the edited area. The output takes the reference image's resolution, scaled down above about 4.4 megapixels"
+        }
+      ],
+      "default": "balanced"
+    },
+    {
+      "type": "toggle",
+      "key": "settings_promptUpsampling",
+      "label": "Prompt Upsampling",
+      "default": true
+    },
+    {
+      "type": "toggle",
+      "key": "settings_safetyFilter",
+      "label": "Safety Filter",
+      "default": true
+    },
+    {
+      "type": "seed",
+      "key": "seed"
+    }
+  ],
+  "outputMediaRequirements": {
+    "image": "runware-url:image"
+  },
+  "transport": {
+    "kind": "rest-poll",
+    "submit": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "imageInference",
+          "model": "prunaai:p-image@2",
+          "deliveryMethod": "async",
+          "positivePrompt": "{{params.prompt}}",
+          "width": "{{params.width}}",
+          "height": "{{params.height}}",
+          "contentMarking": {
+            "$if": "{{params.contentMarking}}",
+            "value": "{{params.contentMarking}}"
+          },
+          "settings": {
+            "background": "{{params.settings_background}}",
+            "copyrightFilter": {
+              "$if": "{{params.settings_copyrightFilter}}",
+              "value": "{{params.settings_copyrightFilter}}"
+            },
+            "creativity": "{{params.settings_creativity}}",
+            "mode": "{{params.settings_mode}}",
+            "promptUpsampling": "{{params.settings_promptUpsampling}}",
+            "safetyFilter": "{{params.settings_safetyFilter}}"
+          },
+          "seed": {
+            "$if": "{{params.seed}}",
+            "value": "{{params.seed}}"
+          },
+          "numberResults": 1,
+          "outputType": "URL",
+          "outputFormat": "PNG"
+        }
+      ],
+      "variants": {
+        "img2img": {
+          "body": [
+            {
+              "taskType": "imageInference",
+              "model": "prunaai:p-image@2",
+              "deliveryMethod": "async",
+              "positivePrompt": "{{params.prompt}}",
+              "inputs": {
+                "referenceImages": "{{inputs.image}}"
+              },
+              "contentMarking": {
+                "$if": "{{params.contentMarking}}",
+                "value": "{{params.contentMarking}}"
+              },
+              "settings": {
+                "background": "{{params.settings_background}}",
+                "copyrightFilter": {
+                  "$if": "{{params.settings_copyrightFilter}}",
+                  "value": "{{params.settings_copyrightFilter}}"
+                },
+                "creativity": "{{params.settings_creativity}}",
+                "mode": "{{params.settings_mode}}",
+                "promptUpsampling": "{{params.settings_promptUpsampling}}",
+                "safetyFilter": "{{params.settings_safetyFilter}}",
+                "precision": "{{params.settings_precision}}"
+              },
+              "seed": {
+                "$if": "{{params.seed}}",
+                "value": "{{params.seed}}"
+              },
+              "numberResults": 1,
+              "outputType": "URL",
+              "outputFormat": "PNG"
+            }
+          ]
+        }
+      }
+    },
+    "poll": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "getResponse",
+          "taskUUID": "{{submit.data.0.taskUUID}}"
+        }
+      ],
+      "intervalMs": 2000,
+      "timeoutMs": 300000,
+      "terminalSuccess": "data.0.status == 'success'",
+      "terminalFailure": "errors.0.status == 'error'",
+      "failureMessageFrom": "errors.0.message",
+      "progressFrom": "data.0.progress"
+    },
+    "outputs": {
+      "image": "data.0.imageURL"
+    }
+  },
+  "version": 1
+}
