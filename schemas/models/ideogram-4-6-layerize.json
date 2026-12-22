@@ -1,0 +1,9 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.ideogram-4-6-layerize",
+  "displayName": "Ideogram 4.6 Layerize",
+  "category": "image-generator",
+  "capabilities": [
+    "img2img"
+  ]
+}

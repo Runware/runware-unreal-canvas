@@ -1,0 +1,281 @@
+{
+  "kind": "service",
+  "id": "runware.canvas.tencent-hunyuan-3d-3-6-route",
+  "modelId": "runware.canvas.tencent-hunyuan-3d-3-6",
+  "label": "Hy3D 3.6",
+  "category": "mesh-generator",
+  "mediaRequirements": {
+    "image": "data-url"
+  },
+  "meshMetadata": {
+    "segmentation": false,
+    "multiview": false
+  },
+  "imageSlots": [
+    {
+      "key": "image",
+      "label": "Image",
+      "semantic": "source_image",
+      "required": false
+    }
+  ],
+  "paramShape": {
+    "promptRequired": false,
+    "maxPromptLength": 1024
+  },
+  "capabilities": [
+    "txt2mesh",
+    "img2mesh"
+  ],
+  "defaultCapability": "txt2mesh",
+  "capabilitySelector": {
+    "kind": "fieldPresence",
+    "rules": [
+      {
+        "anyOf": [
+          "image"
+        ],
+        "use": "img2mesh"
+      }
+    ]
+  },
+  "auth": "runware.canvas.key",
+  "provider": "runware.canvas.runware",
+  "params": [
+    {
+      "type": "number",
+      "key": "settings_ambientOcclusion",
+      "label": "Ambient Occlusion",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "type": "number",
+      "key": "settings_faceCount",
+      "label": "Face Count",
+      "min": 1000,
+      "max": 2000000,
+      "integer": true,
+      "default": 2000000
+    },
+    {
+      "type": "toggle",
+      "key": "settings_pbr",
+      "label": "PBR",
+      "default": false
+    },
+    {
+      "type": "toggle",
+      "key": "settings_removeLighting",
+      "label": "Remove Lighting",
+      "default": true
+    },
+    {
+      "type": "toggle",
+      "key": "settings_seamless",
+      "label": "Seamless",
+      "default": false
+    },
+    {
+      "type": "toggle",
+      "key": "settings_strictFaceCount",
+      "label": "Strict Face Count",
+      "default": false
+    },
+    {
+      "type": "select",
+      "key": "settings_style",
+      "label": "Style",
+      "options": [
+        {
+          "value": "porcelain",
+          "label": "Blue-and-white porcelain"
+        },
+        {
+          "value": "chinese",
+          "label": "Traditional Chinese style"
+        },
+        {
+          "value": "sculpture",
+          "label": "Carved sculpture"
+        },
+        {
+          "value": "cartoon",
+          "label": "Cartoon"
+        },
+        {
+          "value": "cyberpunk",
+          "label": "Cyberpunk"
+        }
+      ]
+    },
+    {
+      "type": "toggle",
+      "key": "settings_texture",
+      "label": "Texture",
+      "default": true
+    },
+    {
+      "type": "select",
+      "key": "settings_textureFormat",
+      "label": "Texture Format",
+      "options": [
+        {
+          "value": "JPG",
+          "label": "JPG"
+        },
+        {
+          "value": "PNG",
+          "label": "PNG"
+        },
+        {
+          "value": "WEBP",
+          "label": "WEBP"
+        }
+      ],
+      "default": "JPG"
+    },
+    {
+      "type": "number",
+      "key": "settings_textureSize",
+      "label": "Texture Size",
+      "min": 2048,
+      "max": 8192,
+      "integer": true,
+      "default": 4096
+    }
+  ],
+  "outputMediaRequirements": {
+    "mesh": "runware-url:mesh"
+  },
+  "transport": {
+    "kind": "rest-poll",
+    "submit": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "3dInference",
+          "model": "tencent:hunyuan-3d@3.6",
+          "deliveryMethod": "async",
+          "positivePrompt": {
+            "$if": "{{params.prompt}}",
+            "value": "{{params.prompt}}"
+          },
+          "settings": {
+            "faceCount": "{{params.settings_faceCount}}",
+            "pbr": {
+              "$if": "{{params.settings_texture}}",
+              "value": "{{params.settings_pbr}}"
+            },
+            "removeLighting": {
+              "$if": "{{params.settings_texture}}",
+              "value": "{{params.settings_removeLighting}}"
+            },
+            "seamless": {
+              "$if": "{{params.settings_texture}}",
+              "value": "{{params.settings_seamless}}"
+            },
+            "strictFaceCount": {
+              "$if": "{{params.settings_strictFaceCount}}",
+              "value": "{{params.settings_strictFaceCount}}"
+            },
+            "texture": "{{params.settings_texture}}",
+            "textureFormat": {
+              "$if": "{{params.settings_texture}}",
+              "value": "{{params.settings_textureFormat}}"
+            },
+            "textureSize": {
+              "$if": "{{params.settings_texture}}",
+              "value": "{{params.settings_textureSize}}"
+            },
+            "style": {
+              "$if": "{{params.settings_style}}",
+              "value": "{{params.settings_style}}"
+            }
+          },
+          "numberResults": 1,
+          "outputType": "URL",
+          "outputFormat": "GLB"
+        }
+      ],
+      "variants": {
+        "img2mesh": {
+          "body": [
+            {
+              "taskType": "3dInference",
+              "model": "tencent:hunyuan-3d@3.6",
+              "deliveryMethod": "async",
+              "inputs": {
+                "images": [
+                  "{{inputs.image}}"
+                ]
+              },
+              "settings": {
+                "faceCount": "{{params.settings_faceCount}}",
+                "pbr": {
+                  "$if": "{{params.settings_texture}}",
+                  "value": "{{params.settings_pbr}}"
+                },
+                "removeLighting": {
+                  "$if": "{{params.settings_texture}}",
+                  "value": "{{params.settings_removeLighting}}"
+                },
+                "seamless": {
+                  "$if": "{{params.settings_texture}}",
+                  "value": "{{params.settings_seamless}}"
+                },
+                "strictFaceCount": {
+                  "$if": "{{params.settings_strictFaceCount}}",
+                  "value": "{{params.settings_strictFaceCount}}"
+                },
+                "texture": "{{params.settings_texture}}",
+                "textureFormat": {
+                  "$if": "{{params.settings_texture}}",
+                  "value": "{{params.settings_textureFormat}}"
+                },
+                "textureSize": {
+                  "$if": "{{params.settings_texture}}",
+                  "value": "{{params.settings_textureSize}}"
+                },
+                "ambientOcclusion": {
+                  "$if": "{{params.settings_ambientOcclusion}}",
+                  "value": "{{params.settings_ambientOcclusion}}"
+                }
+              },
+              "numberResults": 1,
+              "outputType": "URL",
+              "outputFormat": "GLB"
+            }
+          ]
+        }
+      }
+    },
+    "poll": {
+      "url": "https://api.runware.ai/v1",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "taskType": "getResponse",
+          "taskUUID": "{{submit.data.0.taskUUID}}"
+        }
+      ],
+      "intervalMs": 5000,
+      "timeoutMs": 900000,
+      "terminalSuccess": "data.0.status == 'success'",
+      "terminalFailure": "errors.0.status == 'error'",
+      "failureMessageFrom": "errors.0.message",
+      "progressFrom": "data.0.progress"
+    },
+    "outputs": {
+      "mesh": "data.0.outputs.files.0.url"
+    }
+  },
+  "version": 1
+}

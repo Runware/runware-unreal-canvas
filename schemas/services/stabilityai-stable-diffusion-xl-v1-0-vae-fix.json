@@ -424,6 +424,34 @@
       ]
     },
     {
+      "type": "select",
+      "key": "contentMarking",
+      "label": "Content Marking",
+      "options": [
+        {
+          "value": "",
+          "label": "Workspace setting"
+        },
+        {
+          "value": "none",
+          "label": "Skip both Runware marks"
+        },
+        {
+          "value": "c2pa",
+          "label": "Add only a signed C2PA manifest"
+        },
+        {
+          "value": "watermark",
+          "label": "Embed only an invisible watermark"
+        },
+        {
+          "value": "full",
+          "label": "Apply every mark the output supports"
+        }
+      ],
+      "default": ""
+    },
+    {
       "type": "seed",
       "key": "seed"
     }
@@ -480,6 +508,10 @@
             "$if": "{{params.promptWeighting}}",
             "value": "{{params.promptWeighting}}"
           },
+          "contentMarking": {
+            "$if": "{{params.contentMarking}}",
+            "value": "{{params.contentMarking}}"
+          },
           "seed": {
             "$if": "{{params.seed}}",
             "value": "{{params.seed}}"
@@ -534,6 +566,10 @@
               "promptWeighting": {
                 "$if": "{{params.promptWeighting}}",
                 "value": "{{params.promptWeighting}}"
+              },
+              "contentMarking": {
+                "$if": "{{params.contentMarking}}",
+                "value": "{{params.contentMarking}}"
               },
               "seed": {
                 "$if": "{{params.seed}}",

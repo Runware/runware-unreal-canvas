@@ -28,6 +28,34 @@
       "min": 1,
       "max": 6,
       "integer": true
+    },
+    {
+      "type": "select",
+      "key": "contentMarking",
+      "label": "Content Marking",
+      "options": [
+        {
+          "value": "",
+          "label": "Workspace setting"
+        },
+        {
+          "value": "none",
+          "label": "Skip both Runware marks"
+        },
+        {
+          "value": "c2pa",
+          "label": "Add only a signed C2PA manifest"
+        },
+        {
+          "value": "watermark",
+          "label": "Embed only an invisible watermark"
+        },
+        {
+          "value": "full",
+          "label": "Apply every mark the output supports"
+        }
+      ],
+      "default": ""
     }
   ],
   "outputMediaRequirements": {
@@ -52,6 +80,10 @@
           "upscaleFactor": {
             "$if": "{{params.upscaleFactor}}",
             "value": "{{params.upscaleFactor}}"
+          },
+          "contentMarking": {
+            "$if": "{{params.contentMarking}}",
+            "value": "{{params.contentMarking}}"
           },
           "outputType": "URL",
           "outputFormat": "PNG"

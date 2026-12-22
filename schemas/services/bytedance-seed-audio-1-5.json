@@ -1,12 +1,12 @@
 {
   "kind": "service",
-  "id": "runware.canvas.dia2-2b-route",
-  "modelId": "runware.canvas.dia2-2b",
-  "label": "Dia2 2B",
+  "id": "runware.canvas.bytedance-seed-audio-1-5-route",
+  "modelId": "runware.canvas.bytedance-seed-audio-1-5",
+  "label": "Seed Audio 1.5",
   "category": "audio-generator",
   "paramShape": {
-    "promptRequired": true,
-    "maxPromptLength": 3000
+    "promptRequired": false,
+    "maxPromptLength": 10000
   },
   "capabilities": [
     "txt2audio"
@@ -15,42 +15,68 @@
   "provider": "runware.canvas.runware",
   "params": [
     {
-      "type": "negativePrompt",
-      "key": "negativePrompt"
+      "type": "select",
+      "key": "contentMarking",
+      "label": "Content Marking",
+      "options": [
+        {
+          "value": "",
+          "label": "Workspace setting"
+        },
+        {
+          "value": "none",
+          "label": "Skip both Runware marks"
+        },
+        {
+          "value": "c2pa",
+          "label": "Add only a signed C2PA manifest"
+        },
+        {
+          "value": "watermark",
+          "label": "Embed only an invisible watermark"
+        },
+        {
+          "value": "full",
+          "label": "Apply every mark the output supports"
+        }
+      ],
+      "default": ""
+    },
+    {
+      "type": "toggle",
+      "key": "settings_subtitles",
+      "label": "Subtitles",
+      "default": false
     },
     {
       "type": "number",
-      "key": "CFGScale",
-      "label": "CFG Scale",
-      "min": 1,
-      "max": 30,
-      "step": 0.01,
-      "default": 3
-    },
-    {
-      "type": "number",
-      "key": "settings_temperature",
-      "label": "Temperature",
-      "min": 0,
-      "max": 5,
-      "default": 0.6
-    },
-    {
-      "type": "number",
-      "key": "settings_audioTemperature",
-      "label": "Audio Temperature",
-      "min": 0,
-      "max": 5,
-      "default": 0.8
-    },
-    {
-      "type": "number",
-      "key": "settings_topK",
-      "label": "Top K",
-      "min": 1,
-      "max": 500,
+      "key": "speech_volume",
+      "label": "Volume",
+      "min": -50,
+      "max": 100,
+      "step": 1,
       "integer": true,
-      "default": 50
+      "default": 0
+    },
+    {
+      "type": "number",
+      "key": "speech_speed",
+      "label": "Speed",
+      "min": -50,
+      "max": 100,
+      "step": 1,
+      "integer": true,
+      "default": 0
+    },
+    {
+      "type": "number",
+      "key": "speech_pitch",
+      "label": "Pitch",
+      "min": -12,
+      "max": 12,
+      "step": 1,
+      "integer": true,
+      "default": 0
     },
     {
       "type": "number",
@@ -73,10 +99,6 @@
       "key": "audioSettings_sampleRate",
       "label": "Sample Rate",
       "integer": true
-    },
-    {
-      "type": "seed",
-      "key": "seed"
     }
   ],
   "outputMediaRequirements": {
@@ -93,20 +115,26 @@
       "body": [
         {
           "taskType": "audioInference",
-          "model": "runware:dia2@2b",
+          "model": "bytedance:seed-audio@1.5",
           "deliveryMethod": "async",
-          "negativePrompt": {
-            "$if": "{{params.negativePrompt}}",
-            "value": "{{params.negativePrompt}}"
+          "positivePrompt": {
+            "$if": "{{params.prompt}}",
+            "value": "{{params.prompt}}"
           },
           "speech": {
-            "text": "{{params.prompt}}"
+            "volume": "{{params.speech_volume}}",
+            "speed": "{{params.speech_speed}}",
+            "pitch": "{{params.speech_pitch}}"
           },
-          "CFGScale": "{{params.CFGScale}}",
+          "contentMarking": {
+            "$if": "{{params.contentMarking}}",
+            "value": "{{params.contentMarking}}"
+          },
           "settings": {
-            "temperature": "{{params.settings_temperature}}",
-            "audioTemperature": "{{params.settings_audioTemperature}}",
-            "topK": "{{params.settings_topK}}"
+            "subtitles": {
+              "$if": "{{params.settings_subtitles}}",
+              "value": "{{params.settings_subtitles}}"
+            }
           },
           "audioSettings": {
             "bitrate": {
@@ -118,10 +146,6 @@
               "$if": "{{params.audioSettings_sampleRate}}",
               "value": "{{params.audioSettings_sampleRate}}"
             }
-          },
-          "seed": {
-            "$if": "{{params.seed}}",
-            "value": "{{params.seed}}"
           },
           "numberResults": 1,
           "outputType": "URL",

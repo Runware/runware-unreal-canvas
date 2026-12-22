@@ -1,0 +1,9 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.alibaba-qwen-audio-3-1-tts-plus",
+  "displayName": "Qwen-Audio-3.1-TTS-Plus",
+  "category": "audio-generator",
+  "capabilities": [
+    "txt2audio"
+  ]
+}

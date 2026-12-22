@@ -112,6 +112,34 @@
       "default": 4
     },
     {
+      "type": "select",
+      "key": "contentMarking",
+      "label": "Content Marking",
+      "options": [
+        {
+          "value": "",
+          "label": "Workspace setting"
+        },
+        {
+          "value": "none",
+          "label": "Skip both Runware marks"
+        },
+        {
+          "value": "c2pa",
+          "label": "Add only a signed C2PA manifest"
+        },
+        {
+          "value": "watermark",
+          "label": "Embed only an invisible watermark"
+        },
+        {
+          "value": "full",
+          "label": "Apply every mark the output supports"
+        }
+      ],
+      "default": ""
+    },
+    {
       "type": "toggle",
       "key": "settings_enhancePrompt",
       "label": "Enhance Prompt",
@@ -145,6 +173,10 @@
           "fps": "{{params.fps}}",
           "steps": "{{params.steps}}",
           "CFGScale": "{{params.CFGScale}}",
+          "contentMarking": {
+            "$if": "{{params.contentMarking}}",
+            "value": "{{params.contentMarking}}"
+          },
           "settings": {
             "enhancePrompt": "{{params.settings_enhancePrompt}}"
           },
@@ -182,6 +214,10 @@
               "fps": "{{params.fps}}",
               "steps": "{{params.steps}}",
               "CFGScale": "{{params.CFGScale}}",
+              "contentMarking": {
+                "$if": "{{params.contentMarking}}",
+                "value": "{{params.contentMarking}}"
+              },
               "settings": {
                 "enhancePrompt": "{{params.settings_enhancePrompt}}"
               },

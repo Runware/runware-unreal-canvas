@@ -1,0 +1,9 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.bytedance-seed-audio-1-5",
+  "displayName": "Seed Audio 1.5",
+  "category": "audio-generator",
+  "capabilities": [
+    "txt2audio"
+  ]
+}

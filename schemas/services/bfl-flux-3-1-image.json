@@ -51,6 +51,34 @@
     },
     {
       "type": "select",
+      "key": "contentMarking",
+      "label": "Content Marking",
+      "options": [
+        {
+          "value": "",
+          "label": "Workspace setting"
+        },
+        {
+          "value": "none",
+          "label": "Skip both Runware marks"
+        },
+        {
+          "value": "c2pa",
+          "label": "Add only a signed C2PA manifest"
+        },
+        {
+          "value": "watermark",
+          "label": "Embed only an invisible watermark"
+        },
+        {
+          "value": "full",
+          "label": "Apply every mark the output supports"
+        }
+      ],
+      "default": ""
+    },
+    {
+      "type": "select",
       "key": "settings_grounding",
       "label": "Grounding",
       "options": [
@@ -114,6 +142,10 @@
           "positivePrompt": "{{params.prompt}}",
           "width": "{{params.width}}",
           "height": "{{params.height}}",
+          "contentMarking": {
+            "$if": "{{params.contentMarking}}",
+            "value": "{{params.contentMarking}}"
+          },
           "settings": {
             "grounding": "{{params.settings_grounding}}",
             "mode": "{{params.settings_mode}}",
@@ -137,6 +169,10 @@
               },
               "width": "{{params.width}}",
               "height": "{{params.height}}",
+              "contentMarking": {
+                "$if": "{{params.contentMarking}}",
+                "value": "{{params.contentMarking}}"
+              },
               "settings": {
                 "grounding": "{{params.settings_grounding}}",
                 "mode": "{{params.settings_mode}}",

@@ -1,0 +1,10 @@
+{
+  "kind": "model",
+  "id": "runware.canvas.meta-muse-image-2",
+  "displayName": "Muse Image 2",
+  "category": "image-generator",
+  "capabilities": [
+    "txt2img",
+    "img2img"
+  ]
+}
